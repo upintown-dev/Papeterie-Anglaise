@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload';
+import { revalidateCategories } from '../lib/revalidate';
 
 export const Categories: CollectionConfig = {
   slug: 'categories',
@@ -14,6 +15,8 @@ export const Categories: CollectionConfig = {
     delete: ({ req: { user } }) => user?.role === 'admin',
   },
   hooks: {
+    afterChange: [() => revalidateCategories()],
+    afterDelete: [() => revalidateCategories()],
     beforeDelete: [
       async ({ req, id }) => {
         // Check if any products are using this category

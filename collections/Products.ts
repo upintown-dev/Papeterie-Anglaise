@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload';
+import { revalidateProducts } from '../lib/revalidate';
 
 export const Products: CollectionConfig = {
   slug: 'products',
@@ -184,6 +185,8 @@ export const Products: CollectionConfig = {
     },
   ],
   hooks: {
+    afterChange: [() => revalidateProducts()],
+    afterDelete: [() => revalidateProducts()],
     beforeChange: [
       ({ data }) => {
         // Validate that if hasVariants is true, at least one variant exists
