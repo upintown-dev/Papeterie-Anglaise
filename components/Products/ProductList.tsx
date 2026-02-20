@@ -4,30 +4,31 @@ import { useState, useEffect, useRef, useCallback, Suspense } from 'react';
 import { useRouter } from 'next/navigation';
 import type { Product } from '@/payload-types';
 import type { NavCategory } from '@/lib/categories';
+import { PRODUCTS_PER_PAGE } from '@/lib/products';
 import { ProductCard } from './ProductCard';
 import { CategoryFilter } from './CategoryFilter';
-import { ProductSkeleton } from './ProductSkeleton';
 import { ProductsEmptyState } from './ProductsEmptyState';
-
-const ITEMS_PER_PAGE = 12;
 
 type ProductListProps = {
   categories?: NavCategory[];
-  products?: Product[];
+  initialProducts?: Product[];
+  initialHasNextPage?: boolean;
   activeCategoryId?: string | null;
 };
 
 export default function ProductList({
   categories = [],
-  products = [],
+  initialProducts = [],
+  initialHasNextPage = false,
   activeCategoryId: initialCategoryId = null,
 }: ProductListProps) {
   return (
-    <Suspense fallback={<div>Chargement...</div>}>
+    <Suspense fallback={null}>
       <ProductListContent
         key={initialCategoryId ?? 'all'}
         categories={categories}
-        products={products}
+        initialProducts={initialProducts}
+        initialHasNextPage={initialHasNextPage}
         activeCategoryId={initialCategoryId}
       />
     </Suspense>
@@ -36,43 +37,47 @@ export default function ProductList({
 
 function ProductListContent({
   categories,
-  products,
+  initialProducts,
+  initialHasNextPage,
   activeCategoryId,
 }: {
   categories: NavCategory[];
-  products: Product[];
+  initialProducts: Product[];
+  initialHasNextPage: boolean;
   activeCategoryId: string | null;
 }) {
   const router = useRouter();
-  const initialProducts = products.slice(0, ITEMS_PER_PAGE);
   const [displayedProducts, setDisplayedProducts] =
     useState<Product[]>(initialProducts);
   const [loading, setLoading] = useState(false);
-  const [hasMore, setHasMore] = useState(
-    () => products.length > ITEMS_PER_PAGE
-  );
+  const [hasMore, setHasMore] = useState(initialHasNextPage);
+  const [page, setPage] = useState(1);
   const observerRef = useRef<HTMLDivElement>(null);
-  const currentPageRef = useRef(1);
 
-  const loadMore = useCallback(() => {
+  const loadMore = useCallback(async () => {
     if (loading || !hasMore) return;
     setLoading(true);
-    setTimeout(() => {
-      const nextPage = currentPageRef.current + 1;
-      const startIndex = (nextPage - 1) * ITEMS_PER_PAGE;
-      const endIndex = startIndex + ITEMS_PER_PAGE;
-      const newProducts = products.slice(startIndex, endIndex);
+    try {
+      const nextPage = page + 1;
+      const params = new URLSearchParams({
+        page: String(nextPage),
+        limit: String(PRODUCTS_PER_PAGE),
+      });
+      if (activeCategoryId) params.set('category', activeCategoryId);
 
-      if (newProducts.length > 0) {
-        setDisplayedProducts((prev) => [...prev, ...newProducts]);
-        currentPageRef.current = nextPage;
-        setHasMore(products.length > endIndex);
-      } else {
-        setHasMore(false);
-      }
+      const res = await fetch(`/api/products?${params}`);
+      if (!res.ok) throw new Error(`${res.status}`);
+
+      const data = await res.json();
+      setDisplayedProducts((prev) => [...prev, ...data.docs]);
+      setHasMore(data.hasNextPage);
+      setPage(nextPage);
+    } catch (err) {
+      console.error('[loadMore]', err);
+    } finally {
       setLoading(false);
-    }, 400);
-  }, [products, hasMore, loading]);
+    }
+  }, [loading, hasMore, page, activeCategoryId]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -109,13 +114,7 @@ function ProductListContent({
       </div>
 
       <div className="w-full">
-        {loading && displayedProducts.length === 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-16">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <ProductSkeleton key={i} />
-            ))}
-          </div>
-        ) : displayedProducts.length > 0 ? (
+        {displayedProducts.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-16">
             {displayedProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
@@ -128,12 +127,13 @@ function ProductListContent({
           />
         )}
 
+        {/* Sentinel + loading indicator */}
         <div
           ref={observerRef}
           className="w-full flex justify-center items-center py-12 mt-8 min-h-[100px]"
         >
-          {loading && displayedProducts.length > 0 && (
-            <div className="flex items-center gap-2 text-zinc-400 text-sm animate-pulse">
+          {loading && (
+            <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-zinc-400 rounded-full animate-bounce [animation-delay:-0.3s]" />
               <div className="w-2 h-2 bg-zinc-400 rounded-full animate-bounce [animation-delay:-0.15s]" />
               <div className="w-2 h-2 bg-zinc-400 rounded-full animate-bounce" />

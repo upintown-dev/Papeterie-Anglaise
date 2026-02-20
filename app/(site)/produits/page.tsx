@@ -18,10 +18,12 @@ export default async function ProductsPage({
   searchParams,
 }: ProductsPageProps) {
   const { category: categoryId } = await searchParams;
-  const [categories, products] = await Promise.all([
-    getCategories(),
-    getProducts(categoryId ?? null),
-  ]);
+
+  const [categories, { docs: initialProducts, hasNextPage }] =
+    await Promise.all([
+      getCategories(),
+      getProducts({ categoryId: categoryId ?? null }),
+    ]);
 
   return (
     <main className="min-h-screen bg-zinc-50 pb-20">
@@ -30,7 +32,8 @@ export default async function ProductsPage({
         <div className="px-4 md:px-8 lg:px-12">
           <ProductList
             categories={categories}
-            products={products}
+            initialProducts={initialProducts}
+            initialHasNextPage={hasNextPage}
             activeCategoryId={categoryId ?? null}
           />
         </div>

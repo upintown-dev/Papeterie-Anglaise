@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { getProductBySlug, getProducts } from '@/lib/products';
+import { getProductBySlug, getAllProductSlugs } from '@/lib/products';
 import { ProductImageGallery } from '@/components/Products/ProductImageGallery';
 
 type Props = {
@@ -9,8 +9,8 @@ type Props = {
 };
 
 export async function generateStaticParams() {
-  const products = await getProducts();
-  return products.map((p) => ({ slug: p.slug }));
+  const slugs = await getAllProductSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
