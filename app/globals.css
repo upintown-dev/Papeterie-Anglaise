@@ -28,3 +28,12 @@
   background-color: var(--color-primary);
   color: var(--color-primary-foreground);
 }
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}

@@ -35,7 +35,7 @@ export default function Navbar({ categories = [] }: NavbarProps) {
 
   return (
     <>
-      <header className="fixed top-0 z-50 w-full bg-zinc-50 backdrop-blur-md border-b border-zinc-100">
+      <header className="sticky top-0 z-50 w-full bg-zinc-50 border-b border-zinc-100">
         <nav
           className="relative flex items-center justify-between px-6 md:px-10 py-5 max-w-[1440px] mx-auto"
           onMouseLeave={() => setActiveMenu(null)}
