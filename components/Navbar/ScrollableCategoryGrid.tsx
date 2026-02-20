@@ -4,15 +4,19 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { NavCategory } from '@/lib/categories';
+import { NAV_CATEGORY_LIMIT } from '@/lib/constants';
 
 export function ScrollableCategoryGrid({ items }: { items: NavCategory[] }) {
+  const visible = items.slice(0, NAV_CATEGORY_LIMIT);
+  const hasMore = items.length > NAV_CATEGORY_LIMIT;
+
   const [hoveredId, setHoveredId] = useState<string | null>(
-    items[0]?.id ?? null
+    visible[0]?.id ?? null
   );
 
-  if (items.length === 0) return null;
+  if (visible.length === 0) return null;
 
-  const activeId = hoveredId ?? items[0].id;
+  const activeId = hoveredId ?? visible[0].id;
 
   return (
     <div className="flex h-[360px]">
@@ -23,8 +27,8 @@ export function ScrollableCategoryGrid({ items }: { items: NavCategory[] }) {
             Collections
           </p>
 
-          <ul className="overflow-y-auto space-y-0.5 pr-2">
-            {items.map((category) => {
+          <ul className="space-y-0.5">
+            {visible.map((category) => {
               const isActive = activeId === category.id;
               return (
                 <li key={category.id}>
@@ -68,7 +72,7 @@ export function ScrollableCategoryGrid({ items }: { items: NavCategory[] }) {
           href="/produits"
           className="inline-flex items-center gap-1.5 text-[10px] tracking-[0.18em] uppercase text-zinc-400 hover:text-zinc-800 transition-colors duration-200 shrink-0 mt-4 group"
         >
-          Voir tous les produits
+          {hasMore ? 'Voir toutes les collections' : 'Voir tous les produits'}
           <svg
             className="w-2.5 h-2.5 group-hover:translate-x-0.5 transition-transform duration-200"
             fill="none"
@@ -87,7 +91,7 @@ export function ScrollableCategoryGrid({ items }: { items: NavCategory[] }) {
 
       {/* Right — preview image */}
       <div className="w-[45%] shrink-0 relative bg-zinc-100 overflow-hidden">
-        {items.map((category, i) => (
+        {visible.map((category, i) => (
           <div
             key={category.id}
             className={`absolute inset-0 transition-opacity duration-500 ease-out ${
@@ -120,7 +124,7 @@ export function ScrollableCategoryGrid({ items }: { items: NavCategory[] }) {
             Collection
           </p>
           <p className="text-white font-serif text-xl tracking-tight leading-tight">
-            {items.find((c) => c.id === activeId)?.name ?? items[0].name}
+            {visible.find((c) => c.id === activeId)?.name ?? visible[0].name}
           </p>
         </div>
       </div>
