@@ -21,16 +21,33 @@ export default function Navbar({ categories = [] }: NavbarProps) {
   const navLinks = getNavLinks(categories);
 
   useEffect(() => {
-    const links = document.querySelectorAll('.nav-item');
-    links.forEach((link) => {
-      const content = link.querySelector('.nav-content');
-      link.addEventListener('mouseenter', () =>
-        gsap.to(content, { y: '-50%', duration: 0.4, ease: 'power3.out' })
-      );
-      link.addEventListener('mouseleave', () =>
-        gsap.to(content, { y: '0%', duration: 0.4, ease: 'power3.out' })
-      );
+    const ctx = gsap.context(() => {
+      const links = document.querySelectorAll('.nav-item');
+      links.forEach((link) => {
+        const content = link.querySelector('.nav-content');
+        if (!content) return;
+
+        const enterHandler = () =>
+          gsap.to(content, {
+            y: '-50%',
+            duration: 0.4,
+            ease: 'power3.out',
+            force3D: true,
+          });
+        const leaveHandler = () =>
+          gsap.to(content, {
+            y: '0%',
+            duration: 0.4,
+            ease: 'power3.out',
+            force3D: true,
+          });
+
+        link.addEventListener('mouseenter', enterHandler);
+        link.addEventListener('mouseleave', leaveHandler);
+      });
     });
+
+    return () => ctx.revert();
   }, []);
 
   return (
@@ -67,7 +84,7 @@ export default function Navbar({ categories = [] }: NavbarProps) {
                 >
                   <Link
                     href={link.href}
-                    className="nav-item relative h-5 overflow-hidden flex flex-col group"
+                    className="nav-item relative h-5 overflow-hidden flex flex-col group will-change-transform"
                   >
                     <div
                       className={`nav-content flex flex-col transition-colors duration-300 ${isActive ? 'text-primary' : 'text-zinc-500 hover:text-primary'}`}
