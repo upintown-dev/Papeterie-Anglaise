@@ -7,8 +7,9 @@ import { unstable_cache } from 'next/cache';
 import { getPayload } from 'payload';
 import config from '@/payload.config';
 import type { Product } from '@/payload-types';
+import { PRODUCTS_PER_PAGE } from './constants';
 
-export const PRODUCTS_PER_PAGE = 12;
+export { PRODUCTS_PER_PAGE } from './constants';
 
 export type ProductsPage = {
   docs: Product[];

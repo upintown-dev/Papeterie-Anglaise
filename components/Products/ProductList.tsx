@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, useCallback, Suspense } from 'react';
 import { useRouter } from 'next/navigation';
 import type { Product } from '@/payload-types';
 import type { NavCategory } from '@/lib/categories';
-import { PRODUCTS_PER_PAGE } from '@/lib/products';
+import { PRODUCTS_PER_PAGE } from '@/lib/constants';
 import { ProductCard } from './ProductCard';
 import { CategoryFilter } from './CategoryFilter';
 import { ProductsEmptyState } from './ProductsEmptyState';

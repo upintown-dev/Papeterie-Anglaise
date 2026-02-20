@@ -1,5 +1,6 @@
 import { type NextRequest } from 'next/server';
-import { getProducts, PRODUCTS_PER_PAGE } from '@/lib/products';
+import { getProducts } from '@/lib/products';
+import { PRODUCTS_PER_PAGE } from '@/lib/constants';
 
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
