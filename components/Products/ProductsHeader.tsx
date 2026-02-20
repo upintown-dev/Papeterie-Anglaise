@@ -29,7 +29,7 @@ export default function ProductsHeader() {
   return (
     <header
       ref={headerRef}
-      className="pt-24 pb-8 md:pt-32 md:pb-12 lg:py-40 lg:pb-16 text-center relative overflow-hidden mt-6"
+      className="pt-24 pb-8 md:pt-32 md:pb-12 lg:py-40 lg:pb-16 text-center relative overflow-hidden"
     >
       <div className="container mx-auto px-6 relative z-10">
         <h1

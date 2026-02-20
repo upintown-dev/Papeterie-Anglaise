@@ -73,16 +73,7 @@ export default function NotFound() {
   }, []);
 
   return (
-    <main className="flex flex-col h-screen items-center justify-center px-4 sm:px-6 relative overflow-hidden pt-16 sm:pt-20 md:pt-28 lg:pt-32 min-h-[calc(100vh-200px)]">
-      <div
-        className="absolute inset-0 pointer-events-none opacity-[0.03]"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle at 1px 1px, black 1px, transparent 0)',
-          backgroundSize: '40px 40px',
-        }}
-      />
-
+    <main className="flex flex-col h-screen items-center justify-center px-4 sm:px-6 relative overflow-hidden min-h-[calc(100vh-200px)]">
       <div className="relative z-10 text-center max-w-2xl mx-auto flex flex-col items-center gap-5 sm:gap-6 md:gap-8">
         <h1
           ref={titleRef}
