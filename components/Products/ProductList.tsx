@@ -128,7 +128,6 @@ function ProductListContent({
           />
         )}
 
-
         <div
           ref={observerRef}
           className="w-full flex justify-center items-center py-12 mt-8 min-h-[100px]"

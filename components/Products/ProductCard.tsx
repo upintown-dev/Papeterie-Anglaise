@@ -105,8 +105,8 @@ export function ProductCard({ product }: ProductCardProps) {
 
           {/* Hover Reveal Overlay */}
           <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
-          
-          <div 
+
+          <div
             ref={revealRef}
             className="absolute bottom-6 left-6 right-6 opacity-0 translate-y-2 pointer-events-none hidden md:block"
           >
@@ -119,7 +119,10 @@ export function ProductCard({ product }: ProductCardProps) {
         </div>
 
         {/* Product Info */}
-        <div ref={infoRef} className="flex flex-col pt-6 pb-2 border-b border-zinc-200/60">
+        <div
+          ref={infoRef}
+          className="flex flex-col pt-6 pb-2 border-b border-zinc-200/60"
+        >
           <div className="flex justify-between items-start gap-4">
             <div className="flex-1">
               <h3 className="text-xl md:text-2xl font-serif text-zinc-900 leading-tight tracking-tight">
@@ -147,4 +150,3 @@ export function ProductCard({ product }: ProductCardProps) {
     </div>
   );
 }
-

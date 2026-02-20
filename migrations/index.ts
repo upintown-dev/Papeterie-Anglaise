@@ -10,6 +10,6 @@ export const migrations = [
   {
     up: migration_20260219_222916_fix_db_sync.up,
     down: migration_20260219_222916_fix_db_sync.down,
-    name: '20260219_222916_fix_db_sync'
+    name: '20260219_222916_fix_db_sync',
   },
 ];
