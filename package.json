@@ -1,6 +1,7 @@
 {
   "name": "web",
   "version": "0.1.0",
+  "type": "module",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -8,14 +9,22 @@
     "start": "next start",
     "lint": "eslint",
     "format": "prettier --write .",
-    "lint:fix": "eslint --fix"
+    "lint:fix": "eslint --fix",
+    "payload": "payload",
+    "generate:types": "payload generate:types",
+    "generate:importmap": "payload generate:importmap"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.97.0",
+    "@payloadcms/db-postgres": "^3.77.0",
+    "@payloadcms/next": "^3.77.0",
+    "@payloadcms/richtext-lexical": "^3.77.0",
+    "graphql": "^16.12.0",
     "gsap": "^3.14.2",
-    "next": "16.1.6",
+    "next": "^16.1.6",
+    "payload": "^3.77.0",
     "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "react-dom": "19.2.3",
+    "sharp": "^0.34.5"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
