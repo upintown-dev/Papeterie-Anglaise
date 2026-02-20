@@ -2,9 +2,9 @@ export function ProductSkeleton() {
   return (
     <div className="flex flex-col gap-3 animate-pulse">
       {/* Image Skeleton */}
-      <div className="relative aspect-[3/4] w-full bg-zinc-200 rounded-sm overflow-hidden">
+      <div className="relative aspect-3/4 w-full bg-zinc-200 rounded-sm overflow-hidden">
         <div
-          className="absolute inset-0 bg-gradient-to-r from-zinc-200 via-zinc-100 to-zinc-200 animate-shimmer"
+          className="absolute inset-0 bg-linear-to-r from-zinc-200 via-zinc-100 to-zinc-200 animate-shimmer"
           style={{ backgroundSize: '200% 100%' }}
         />
       </div>
