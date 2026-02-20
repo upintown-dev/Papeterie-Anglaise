@@ -54,7 +54,13 @@ export const getProducts = unstable_cache(
       };
     } catch (error) {
       console.error('[getProducts]', error);
-      return { docs: [], hasNextPage: false, totalDocs: 0, totalPages: 0, page: 1 };
+      return {
+        docs: [],
+        hasNextPage: false,
+        totalDocs: 0,
+        totalPages: 0,
+        page: 1,
+      };
     }
   },
   ['products'],

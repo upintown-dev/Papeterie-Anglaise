@@ -9,7 +9,10 @@ export async function GET(request: NextRequest) {
   const category = searchParams.get('category') || null;
   const limit = Math.min(
     48,
-    Math.max(1, parseInt(searchParams.get('limit') ?? String(PRODUCTS_PER_PAGE), 10))
+    Math.max(
+      1,
+      parseInt(searchParams.get('limit') ?? String(PRODUCTS_PER_PAGE), 10)
+    )
   );
 
   const result = await getProducts({ categoryId: category, page, limit });
