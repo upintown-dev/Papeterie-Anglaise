@@ -100,7 +100,7 @@ function ProductListContent({
 
   return (
     <div className="flex flex-col min-h-screen">
-      <div className="sticky top-[85px] z-40 bg-zinc-50/80 backdrop-blur-md border-b border-zinc-200/50 py-2 mb-12">
+      <div className="sticky top-[80px] z-40 bg-zinc-50/80 backdrop-blur-md border-b border-zinc-200/50 mb-12">
         <CategoryFilter
           categories={categories}
           activeCategoryId={activeCategoryId}
@@ -108,15 +108,15 @@ function ProductListContent({
         />
       </div>
 
-      <div className="w-full pb-32">
+      <div className="w-full">
         {loading && displayedProducts.length === 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-20">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-16">
             {Array.from({ length: 6 }).map((_, i) => (
               <ProductSkeleton key={i} />
             ))}
           </div>
         ) : displayedProducts.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-20">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-16">
             {displayedProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
