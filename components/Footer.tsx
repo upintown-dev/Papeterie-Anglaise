@@ -49,7 +49,7 @@ export default async function Footer() {
             {/* Social */}
             <div className="flex gap-3">
               <a
-                href="#"
+                href="https://www.instagram.com/papeterieanglaise/"
                 className="w-9 h-9 rounded-full border border-zinc-200 flex items-center justify-center text-zinc-400 hover:text-black hover:border-zinc-400 transition-colors duration-200"
                 aria-label="Instagram"
               >
@@ -70,7 +70,7 @@ export default async function Footer() {
                 </svg>
               </a>
               <a
-                href="#"
+                href="https://www.facebook.com/people/Papeterie-Anglaise/100054532476203/"
                 className="w-9 h-9 rounded-full border border-zinc-200 flex items-center justify-center text-zinc-400 hover:text-black hover:border-zinc-400 transition-colors duration-200"
                 aria-label="Facebook"
               >

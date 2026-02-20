@@ -152,7 +152,7 @@ export function NavMobileMenu({ navLinks, isOpen, onClose }: Props) {
         <div className="pb-10 flex flex-col items-center gap-4 text-zinc-400 text-sm font-light">
           <div className="flex gap-6">
             <a
-              href="#"
+              href="https://www.instagram.com/papeterieanglaise/"
               className="hover:text-primary transition-colors"
               aria-label="Instagram"
             >
@@ -174,7 +174,7 @@ export function NavMobileMenu({ navLinks, isOpen, onClose }: Props) {
               </svg>
             </a>
             <a
-              href="#"
+              href="https://www.facebook.com/people/Papeterie-Anglaise/100054532476203/"
               className="hover:text-primary transition-colors"
               aria-label="Facebook"
             >
