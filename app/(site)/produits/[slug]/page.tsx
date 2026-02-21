@@ -17,9 +17,46 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
   if (!product) return {};
+
+  const firstImageEntry = product.images?.[0];
+  const firstImage =
+    firstImageEntry && typeof firstImageEntry.image !== 'number'
+      ? firstImageEntry.image
+      : null;
+
+  const title = product.name;
+  const description =
+    product.description.length > 155
+      ? product.description.slice(0, 152) + '…'
+      : product.description;
+
+  const ogImages = firstImage?.url
+    ? [
+        {
+          url: firstImage.url,
+          width: firstImage.width ?? undefined,
+          height: firstImage.height ?? undefined,
+          alt: firstImageEntry?.alt ?? product.name,
+        },
+      ]
+    : undefined;
+
   return {
-    title: `${product.name} — Papeterie Anglaise`,
-    description: product.description,
+    title,
+    description,
+    openGraph: {
+      title: `${product.name} — Papeterie Anglaise`,
+      description,
+      url: `/produits/${slug}`,
+      type: 'website',
+      ...(ogImages && { images: ogImages }),
+    },
+    twitter: {
+      card: firstImage ? 'summary_large_image' : 'summary',
+      title: `${product.name} — Papeterie Anglaise`,
+      description,
+      ...(firstImage?.url && { images: [firstImage.url] }),
+    },
   };
 }
 

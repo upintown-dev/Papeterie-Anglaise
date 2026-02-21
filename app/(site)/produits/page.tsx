@@ -5,9 +5,21 @@ import { getCategories } from '@/lib/categories';
 import { getProducts } from '@/lib/products';
 
 export const metadata: Metadata = {
-  title: 'Nos Produits - Papeterie Anglaise',
+  title: 'Nos Produits — Carnets, Stylos & Fournitures de Bureau',
   description:
-    'Découvrez notre collection exclusive de papeterie fine, carnets, stylos et accessoires de bureau.',
+    'Explorez notre catalogue de papeterie fine : carnets, stylos, agendas et accessoires de bureau. Disponibles en boutique à Woluwe-Saint-Lambert, Bruxelles.',
+  openGraph: {
+    title: 'Nos Produits — Papeterie Anglaise',
+    description:
+      'Explorez notre catalogue de papeterie fine : carnets, stylos, agendas et accessoires de bureau. En boutique à Woluwe-Saint-Lambert, Bruxelles.',
+    url: '/produits',
+    type: 'website',
+  },
+  twitter: {
+    title: 'Nos Produits — Papeterie Anglaise',
+    description:
+      'Explorez notre catalogue de papeterie fine : carnets, stylos, agendas et accessoires de bureau.',
+  },
 };
 
 type ProductsPageProps = {

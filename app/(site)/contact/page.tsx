@@ -1,3 +1,23 @@
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Contact & Localisation',
+  description:
+    "Contactez Papeterie Anglaise à Woluwe-Saint-Lambert, Bruxelles. Adresse, horaires d'ouverture et formulaire de contact pour toute question ou demande de service.",
+  openGraph: {
+    title: 'Contact — Papeterie Anglaise',
+    description:
+      "Contactez-nous ou rendez-nous visite à Woluwe-Saint-Lambert, Bruxelles. Adresse, horaires et formulaire de contact.",
+    url: '/contact',
+    type: 'website',
+  },
+  twitter: {
+    title: 'Contact — Papeterie Anglaise',
+    description:
+      "Contactez Papeterie Anglaise à Woluwe-Saint-Lambert, Bruxelles. Adresse, horaires et formulaire de contact.",
+  },
+};
+
 export default function ContactPage() {
   return (
     <main className="min-h-screen bg-zinc-50 pb-20">
