@@ -12,7 +12,8 @@ export const Categories: CollectionConfig = {
       ['admin', 'client'].includes(user?.role || ''),
     update: ({ req: { user } }) =>
       ['admin', 'client'].includes(user?.role || ''),
-    delete: ({ req: { user } }) => user?.role === 'admin',
+    delete: ({ req: { user } }) =>
+      ['admin', 'client'].includes(user?.role || ''),
   },
   hooks: {
     afterChange: [() => revalidateCategories()],

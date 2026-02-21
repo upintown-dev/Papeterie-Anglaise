@@ -13,6 +13,12 @@ import { Media } from './collections/Media';
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
+const payloadSecret = process.env.PAYLOAD_SECRET;
+if (!payloadSecret) {
+  throw new Error(
+    'FATAL ERROR: PAYLOAD_SECRET environment variable is missing.'
+  );
+}
 
 export default buildConfig({
   admin: {
@@ -23,7 +29,7 @@ export default buildConfig({
   },
   collections: [Users, Products, Categories, Media],
   editor: lexicalEditor({}),
-  secret: process.env.PAYLOAD_SECRET || 'changeme',
+  secret: payloadSecret,
   db: postgresAdapter({
     pool: {
       connectionString: process.env.DATABASE_URI || '',
