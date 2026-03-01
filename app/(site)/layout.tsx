@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Inter, Playfair_Display } from 'next/font/google';
 import '../globals.css';
 import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
+import Footer from '@/components/layout/Footer';
 import { getCategories } from '@/lib/categories';
 
 const inter = Inter({
@@ -70,6 +70,60 @@ export const metadata: Metadata = {
   },
 };
 
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': `${SITE_URL}/#localbusiness`,
+  name: 'Papeterie Anglaise',
+  description:
+    'Papeterie fine et impressions artisanales à Woluwe-Saint-Lambert, Bruxelles. Faire-part, cartes de visite, typographie, taille douce depuis 1870.',
+  url: SITE_URL,
+  telephone: '+3225121871',
+  email: 'info@papeterieanglaise.com',
+  foundingDate: '1870',
+  priceRange: '€€',
+  image: `${SITE_URL}/og-default.jpg`,
+  logo: `${SITE_URL}/images/logo.svg`,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Avenue de Tervueren',
+    addressLocality: 'Woluwe-Saint-Lambert',
+    addressRegion: 'Bruxelles',
+    postalCode: '1200',
+    addressCountry: 'BE',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 50.8503,
+    longitude: 4.4036,
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: '11:00',
+      closes: '13:00',
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: '14:00',
+      closes: '18:00',
+    },
+  ],
+  sameAs: [
+    'https://www.instagram.com/papeterieanglaise',
+    'https://www.facebook.com/papeterieanglaise',
+  ],
+  hasMap: 'https://maps.google.com/?q=Papeterie+Anglaise+Woluwe-Saint-Lambert',
+  currenciesAccepted: 'EUR',
+  paymentAccepted: 'Cash, Credit Card',
+  areaServed: {
+    '@type': 'City',
+    name: 'Bruxelles',
+  },
+};
+
 export default async function SiteLayout({
   children,
 }: Readonly<{
@@ -83,6 +137,14 @@ export default async function SiteLayout({
       className={`${inter.variable} ${playfair.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(localBusinessSchema),
+          }}
+        />
+      </head>
       <body className="antialiased font-sans" suppressHydrationWarning>
         <div className="bg-zinc-50 text-zinc-900">
           <Navbar categories={categories} />
