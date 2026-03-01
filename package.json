@@ -15,6 +15,7 @@
     "generate:importmap": "payload generate:importmap"
   },
   "dependencies": {
+    "@gsap/react": "^2.1.2",
     "@payloadcms/db-postgres": "^3.77.0",
     "@payloadcms/next": "^3.77.0",
     "@payloadcms/richtext-lexical": "^3.77.0",
@@ -24,6 +25,7 @@
     "payload": "^3.77.0",
     "react": "19.2.3",
     "react-dom": "19.2.3",
+    "resend": "^6.9.3",
     "sharp": "^0.34.5"
   },
   "devDependencies": {
