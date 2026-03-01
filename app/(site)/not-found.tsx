@@ -1,8 +1,11 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+
+gsap.registerPlugin(useGSAP);
 
 export default function NotFound() {
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -11,7 +14,7 @@ export default function NotFound() {
   const circleRef = useRef<HTMLDivElement>(null);
   const btnTextRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  const { contextSafe } = useGSAP(() => {
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
     tl.fromTo(
@@ -32,45 +35,33 @@ export default function NotFound() {
         '-=0.6'
       );
 
-    const btn = buttonRef.current;
-    const circle = circleRef.current;
-    const txt = btnTextRef.current;
+    gsap.set(circleRef.current, { y: '101%', borderRadius: '50% 50% 0 0' });
+  });
 
-    if (btn && circle && txt) {
-      gsap.set(circle, { y: '101%', borderRadius: '50% 50% 0 0' });
+  // eslint-disable-next-line react-hooks/refs
+  const handleMouseEnter = contextSafe(() => {
+    gsap.to(circleRef.current, {
+      y: '0%',
+      borderRadius: '0%',
+      duration: 0.5,
+      ease: 'power4.out',
+    });
+    gsap.to(btnTextRef.current, { y: -24, duration: 0.4, ease: 'power3.out' });
+  });
 
-      const onEnter = () => {
-        gsap.to(circle, {
-          y: '0%',
-          borderRadius: '0%',
-          duration: 0.5,
-          ease: 'power4.out',
-        });
-        gsap.to(txt, { y: -24, duration: 0.4, ease: 'power3.out' });
-      };
-
-      const onLeave = () => {
-        gsap.to(circle, {
-          y: '-101%',
-          borderRadius: '0 0 50% 50%',
-          duration: 0.5,
-          ease: 'power2.in',
-          onComplete: () => {
-            gsap.set(circle, { y: '101%', borderRadius: '50% 50% 0 0' });
-          },
-        });
-        gsap.set(txt, { y: 0, delay: 0.2 });
-      };
-
-      btn.addEventListener('mouseenter', onEnter);
-      btn.addEventListener('mouseleave', onLeave);
-
-      return () => {
-        btn.removeEventListener('mouseenter', onEnter);
-        btn.removeEventListener('mouseleave', onLeave);
-      };
-    }
-  }, []);
+  // eslint-disable-next-line react-hooks/refs
+  const handleMouseLeave = contextSafe(() => {
+    gsap.to(circleRef.current, {
+      y: '-101%',
+      borderRadius: '0 0 50% 50%',
+      duration: 0.5,
+      ease: 'power2.in',
+      onComplete: () => {
+        gsap.set(circleRef.current, { y: '101%', borderRadius: '50% 50% 0 0' });
+      },
+    });
+    gsap.set(btnTextRef.current, { y: 0, delay: 0.2 });
+  });
 
   return (
     <main className="flex flex-col h-screen items-center justify-center px-4 sm:px-6 relative overflow-hidden min-h-[calc(100vh-200px)]">
@@ -92,6 +83,8 @@ export default function NotFound() {
         <Link
           ref={buttonRef}
           href="/"
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
           className="relative overflow-hidden bg-black text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full text-sm font-medium inline-block z-50 opacity-0 mt-2 sm:mt-4 group"
         >
           <div
