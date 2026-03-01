@@ -26,13 +26,12 @@ type GetProductsOptions = {
 };
 
 /** Fetches a paginated list of products. Use in Server Components and Route Handlers. */
-export const getProducts = unstable_cache(
-  async ({
-    categoryId = null,
-    page = 1,
-    limit = PRODUCTS_PER_PAGE,
-  }: GetProductsOptions = {}): Promise<ProductsPage> => {
-    try {
+export function getProducts(
+  opts: GetProductsOptions = {}
+): Promise<ProductsPage> {
+  const { categoryId = null, page = 1, limit = PRODUCTS_PER_PAGE } = opts;
+  return unstable_cache(
+    async () => {
       const payload = await getPayload({ config });
       const result = await payload.find({
         collection: 'products',
@@ -52,25 +51,17 @@ export const getProducts = unstable_cache(
         totalPages: result.totalPages ?? 1,
         page: result.page ?? page,
       };
-    } catch (error) {
-      console.error('[getProducts]', error);
-      return {
-        docs: [],
-        hasNextPage: false,
-        totalDocs: 0,
-        totalPages: 0,
-        page: 1,
-      };
-    }
-  },
-  ['products'],
-  { revalidate: 300, tags: ['products'] }
-);
+    },
+    // Cache key includes all query params to avoid cross-contamination
+    ['products', String(categoryId), String(page), String(limit)],
+    { revalidate: 300, tags: ['products'] }
+  )();
+}
 
 /** Fetches a single product by slug. Use in Server Components. */
-export const getProductBySlug = unstable_cache(
-  async (slug: string): Promise<Product | null> => {
-    try {
+export function getProductBySlug(slug: string): Promise<Product | null> {
+  return unstable_cache(
+    async () => {
       const payload = await getPayload({ config });
       const result = await payload.find({
         collection: 'products',
@@ -79,31 +70,24 @@ export const getProductBySlug = unstable_cache(
         where: { slug: { equals: slug } },
       });
       return (result.docs[0] as Product) ?? null;
-    } catch (error) {
-      console.error('[getProductBySlug]', error);
-      return null;
-    }
-  },
-  ['product-by-slug'],
-  { revalidate: 300, tags: ['products'] }
-);
+    },
+    // Slug is part of the key so each product gets its own cache entry
+    [`product-by-slug-${slug}`],
+    { revalidate: 300, tags: ['products'] }
+  )();
+}
 
 /** Fetches all product slugs for generateStaticParams. */
 export const getAllProductSlugs = unstable_cache(
   async (): Promise<string[]> => {
-    try {
-      const payload = await getPayload({ config });
-      const result = await payload.find({
-        collection: 'products',
-        depth: 0,
-        limit: 1000,
-        pagination: false,
-      });
-      return (result.docs as Product[]).map((p) => p.slug);
-    } catch (error) {
-      console.error('[getAllProductSlugs]', error);
-      return [];
-    }
+    const payload = await getPayload({ config });
+    const result = await payload.find({
+      collection: 'products',
+      depth: 0,
+      limit: 1000,
+      pagination: false,
+    });
+    return (result.docs as Product[]).map((p) => p.slug);
   },
   ['product-slugs'],
   { revalidate: 3600, tags: ['products'] }

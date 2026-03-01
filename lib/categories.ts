@@ -37,20 +37,15 @@ function toNavCategory(cat: Category): NavCategory {
 /** Fetches all categories from Payload for nav/filters. Use in Server Components. */
 export const getCategories = unstable_cache(
   async (): Promise<NavCategory[]> => {
-    try {
-      const payload = await getPayload({ config });
-      const result = await payload.find({
-        collection: 'categories',
-        depth: 1,
-        limit: 100,
-        sort: 'name',
-        pagination: false,
-      });
-      return (result.docs as Category[]).map(toNavCategory);
-    } catch (error) {
-      console.error('[getCategories]', error);
-      return [];
-    }
+    const payload = await getPayload({ config });
+    const result = await payload.find({
+      collection: 'categories',
+      depth: 1,
+      limit: 100,
+      sort: 'name',
+      pagination: false,
+    });
+    return (result.docs as Category[]).map(toNavCategory);
   },
   ['categories'],
   { revalidate: 3600, tags: ['categories'] }
