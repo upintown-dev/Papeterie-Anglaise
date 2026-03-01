@@ -11,6 +11,7 @@
   --color-primary-foreground: #ffffff;
 
   --animate-fade-in-up: fade-in-up 0.8s ease-out forwards;
+  --animate-marquee: marquee 28s linear infinite;
 
   @keyframes fade-in-up {
     from {
@@ -20,6 +21,19 @@
     to {
       opacity: 1;
       transform: translateY(0);
+    }
+  }
+
+  --animate-marquee: marquee 28s linear infinite;
+
+  @keyframes marquee {
+    from {
+      /* translateZ(0) est le "secret" pour une animation fluide sur Chrome */
+      transform: translateX(0) translateZ(0);
+    }
+    to {
+      /* On s'arrête à -50% car la liste est doublée */
+      transform: translateX(-50%) translateZ(0);
     }
   }
 }
