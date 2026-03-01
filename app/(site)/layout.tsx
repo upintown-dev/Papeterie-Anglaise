@@ -31,16 +31,6 @@ export const metadata: Metadata = {
     template: '%s | Papeterie Anglaise',
   },
   description: defaultDescription,
-  keywords: [
-    'papeterie',
-    'Bruxelles',
-    'Woluwe-Saint-Lambert',
-    'carnets',
-    'stylos',
-    'fournitures bureau',
-    'papeterie fine',
-    'accessoires bureau',
-  ],
   authors: [{ name: 'Papeterie Anglaise' }],
   openGraph: {
     type: 'website',

@@ -3,6 +3,10 @@ import ProductList from '@/components/Products/ProductList';
 import ProductsHeader from '@/components/Products/ProductsHeader';
 import { getCategories } from '@/lib/categories';
 import { getProducts } from '@/lib/products';
+import type { Media } from '@/payload-types';
+
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://papeterieanglaise.be';
 
 export const metadata: Metadata = {
   title: 'Nos Produits — Carnets, Stylos & Fournitures de Bureau',
@@ -37,19 +41,57 @@ export default async function ProductsPage({
       getProducts({ categoryId: categoryId ?? null }),
     ]);
 
+  const itemListSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Catalogue de papeterie fine — Papeterie Anglaise',
+    description:
+      'Carnets, stylos, agendas et accessoires de bureau disponibles en boutique à Woluwe-Saint-Lambert, Bruxelles.',
+    url: `${SITE_URL}/produits`,
+    numberOfItems: initialProducts.length,
+    itemListElement: initialProducts.map((product, index) => {
+      const firstImage = product.images?.[0]?.image;
+      const imageUrl =
+        firstImage && typeof firstImage !== 'number'
+          ? ((firstImage as Media).sizes?.card?.url ??
+            (firstImage as Media).url ??
+            null)
+          : null;
+      return {
+        '@type': 'ListItem',
+        position: index + 1,
+        name: product.name,
+        url: `${SITE_URL}/produits/${product.slug}`,
+        ...(imageUrl && { image: imageUrl }),
+        offers: {
+          '@type': 'Offer',
+          price: product.price,
+          priceCurrency: 'EUR',
+          availability: 'https://schema.org/InStoreOnly',
+        },
+      };
+    }),
+  };
+
   return (
-    <main className="min-h-screen bg-zinc-50 pb-20">
-      <div className="container mx-auto max-w-[1920px]">
-        <ProductsHeader />
-        <div className="px-4 md:px-8 lg:px-12">
-          <ProductList
-            categories={categories}
-            initialProducts={initialProducts}
-            initialHasNextPage={hasNextPage}
-            activeCategoryId={categoryId ?? null}
-          />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
+      />
+      <main className="min-h-screen bg-zinc-50 pb-20">
+        <div className="container mx-auto max-w-[1920px]">
+          <ProductsHeader />
+          <div className="px-4 md:px-8 lg:px-12">
+            <ProductList
+              categories={categories}
+              initialProducts={initialProducts}
+              initialHasNextPage={hasNextPage}
+              activeCategoryId={categoryId ?? null}
+            />
+          </div>
         </div>
-      </div>
-    </main>
+      </main>
+    </>
   );
 }
