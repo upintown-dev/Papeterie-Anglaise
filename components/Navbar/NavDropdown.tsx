@@ -1,8 +1,11 @@
 'use client';
 
-import { useRef, useEffect } from 'react';
+import { useRef } from 'react';
 import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 import { type NavLink } from './navLinks';
+
+gsap.registerPlugin(useGSAP);
 
 type Props = {
   activeMenu: number | null;
@@ -15,80 +18,80 @@ export function NavDropdown({ activeMenu, navLinks }: Props) {
   const prevActiveMenuRef = useRef<number | null>(null);
   const isInitialized = useRef(false);
 
-  useEffect(() => {
-    const dropdown = dropdownRef.current;
-    const content = dropdownContentRef.current;
-    if (!dropdown || !content) return;
+  useGSAP(
+    () => {
+      const dropdown = dropdownRef.current;
+      const content = dropdownContentRef.current;
+      if (!dropdown || !content) return;
 
-    // Kill running tweens manually — without ctx.revert() which would reset all GSAP props
-    gsap.killTweensOf([dropdown, content]);
+      if (activeMenu !== null) {
+        const isSwitching = prevActiveMenuRef.current !== null;
 
-    if (activeMenu !== null) {
-      const isSwitching = prevActiveMenuRef.current !== null;
-
-      if (!isSwitching) {
-        // First open: full entry animation
-        gsap.set(dropdown, { display: 'block' });
-        gsap.fromTo(
-          dropdown,
-          { height: 0, opacity: 0 },
-          {
+        if (!isSwitching) {
+          // First open: full entry animation
+          gsap.set(dropdown, { display: 'block' });
+          gsap.fromTo(
+            dropdown,
+            { height: 0, opacity: 0 },
+            {
+              height: 'auto',
+              opacity: 1,
+              duration: 0.5,
+              ease: 'power3.out',
+              force3D: true,
+            }
+          );
+          gsap.fromTo(
+            content,
+            { opacity: 0, y: 15 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.45,
+              ease: 'power3.out',
+              delay: 0.08,
+              force3D: true,
+            }
+          );
+        } else {
+          // Switching: adjust container height + crossfade content
+          gsap.to(dropdown, {
             height: 'auto',
-            opacity: 1,
-            duration: 0.5,
-            ease: 'power3.out',
+            duration: 0.3,
+            ease: 'power2.inOut',
             force3D: true,
-          }
-        );
-        gsap.fromTo(
-          content,
-          { opacity: 0, y: 15 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.45,
-            ease: 'power3.out',
-            delay: 0.08,
-            force3D: true,
-          }
-        );
-      } else {
-        // Switching: adjust container height + crossfade content
+          });
+          gsap.fromTo(
+            content,
+            { opacity: 0, y: 8 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.25,
+              ease: 'power2.out',
+              force3D: true,
+            }
+          );
+        }
+      } else if (isInitialized.current) {
+        // Close
         gsap.to(dropdown, {
-          height: 'auto',
-          duration: 0.3,
-          ease: 'power2.inOut',
+          height: 0,
+          opacity: 0,
+          duration: 0.35,
+          ease: 'power3.inOut',
           force3D: true,
+          onComplete: () => {
+            if (dropdown) dropdown.style.display = 'none';
+          },
         });
-        gsap.fromTo(
-          content,
-          { opacity: 0, y: 8 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.25,
-            ease: 'power2.out',
-            force3D: true,
-          }
-        );
       }
-    } else if (isInitialized.current) {
-      // Close
-      gsap.to(dropdown, {
-        height: 0,
-        opacity: 0,
-        duration: 0.35,
-        ease: 'power3.inOut',
-        force3D: true,
-        onComplete: () => {
-          if (dropdown) dropdown.style.display = 'none';
-        },
-      });
-    }
 
-    prevActiveMenuRef.current = activeMenu;
-    isInitialized.current = true;
-  }, [activeMenu]);
+      prevActiveMenuRef.current = activeMenu;
+      isInitialized.current = true;
+    },
+    { dependencies: [activeMenu], revertOnUpdate: false }
+  );
 
   return (
     <div

@@ -3,10 +3,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
+import Image from 'next/image';
 import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 import { NavCta } from './NavCta';
 import { usePathname } from 'next/navigation';
 import { type NavLink } from './navLinks';
+
+gsap.registerPlugin(useGSAP);
 
 type Props = {
   navLinks: NavLink[];
@@ -21,75 +25,122 @@ export function NavMobileMenu({ navLinks, isOpen, onClose }: Props) {
   const linksRef = useRef<HTMLDivElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
   const tl = useRef<gsap.core.Timeline | null>(null);
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
 
   useEffect(() => {
-    // eslint-disable-next-line
-    setMounted(true);
-    return () => setMounted(false);
+    setMounted(true); // eslint-disable-line react-hooks/set-state-in-effect
   }, []);
 
-  useEffect(() => {
-    if (!mounted) return;
+  useGSAP(
+    () => {
+      if (!mounted) return;
 
-    const container = containerRef.current;
-    const links = linksRef.current?.children;
-    const cta = ctaRef.current;
+      const container = containerRef.current;
+      const links = linksRef.current?.children;
+      const cta = ctaRef.current;
 
-    if (!container || !links || !cta) return;
+      if (!container || !links || !cta) return;
 
-    // Set initial state
-    gsap.set(container, {
-      clipPath: 'circle(0% at calc(100% - 2rem) 2rem)',
-      visibility: 'hidden',
-    });
+      gsap.set(container, {
+        clipPath: 'circle(0% at calc(100% - 2rem) 2rem)',
+        visibility: 'hidden',
+      });
 
-    // Create timeline
-    tl.current = gsap.timeline({ paused: true });
+      tl.current = gsap.timeline({ paused: true });
 
-    tl.current
-      .to(container, {
-        visibility: 'visible',
-        duration: 0,
-      })
-      .to(container, {
-        clipPath: 'circle(150% at calc(100% - 2rem) 2rem)',
-        duration: 0.8,
-        ease: 'power3.inOut',
-      })
-      .from(
-        links,
-        {
-          y: 60,
-          opacity: 0,
-          duration: 0.6,
-          stagger: 0.1,
-          ease: 'power3.out',
-        },
-        '-=0.4'
-      )
-      .from(
-        cta,
-        {
-          y: 20,
-          opacity: 0,
-          duration: 0.5,
-          ease: 'power3.out',
-        },
-        '-=0.3'
-      );
+      tl.current
+        .to(container, {
+          visibility: 'visible',
+          duration: 0,
+        })
+        .to(container, {
+          clipPath: 'circle(150% at calc(100% - 2rem) 2rem)',
+          duration: 0.8,
+          ease: 'power3.inOut',
+        })
+        .from(
+          links,
+          {
+            y: 60,
+            opacity: 0,
+            duration: 0.6,
+            stagger: 0.1,
+            ease: 'power3.out',
+          },
+          '-=0.4'
+        )
+        .from(
+          cta,
+          {
+            y: 20,
+            opacity: 0,
+            duration: 0.5,
+            ease: 'power3.out',
+          },
+          '-=0.3'
+        );
+    },
+    { dependencies: [mounted] }
+  );
 
-    return () => {
-      tl.current?.kill();
-    };
-  }, [mounted]);
-
-  // Control animation
+  // Control animation + focus trap
   useEffect(() => {
     if (!mounted) return;
 
     if (isOpen) {
       tl.current?.play();
       document.body.style.overflow = 'hidden';
+
+      const previouslyFocused = document.activeElement as HTMLElement | null;
+
+      const rafId = requestAnimationFrame(() => {
+        const focusable = containerRef.current?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        focusable?.[0]?.focus();
+      });
+
+      const handleKeyDown = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') {
+          onCloseRef.current();
+          return;
+        }
+        if (e.key !== 'Tab') return;
+
+        const focusable = Array.from(
+          containerRef.current?.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          ) ?? []
+        );
+        if (!focusable.length) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (e.shiftKey) {
+          if (document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      };
+
+      document.addEventListener('keydown', handleKeyDown);
+
+      return () => {
+        cancelAnimationFrame(rafId);
+        document.removeEventListener('keydown', handleKeyDown);
+        previouslyFocused?.focus();
+        document.body.style.overflow = '';
+      };
     } else {
       tl.current?.reverse();
       document.body.style.overflow = '';
@@ -101,7 +152,10 @@ export function NavMobileMenu({ navLinks, isOpen, onClose }: Props) {
   return createPortal(
     <div
       ref={containerRef}
-      className="fixed inset-0 bg-white z-60 flex flex-col md:hidden overflow-hidden invisible"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Menu de navigation"
+      className="fixed inset-0 bg-white z-60 flex flex-col lg:hidden overflow-hidden invisible"
     >
       <button
         onClick={onClose}
@@ -113,6 +167,19 @@ export function NavMobileMenu({ navLinks, isOpen, onClose }: Props) {
       </button>
 
       <div className="relative z-10 flex flex-col items-center h-full w-full">
+        {/* Logo */}
+        <div className="absolute top-5 left-6">
+          <Link href="/" onClick={onClose}>
+            <Image
+              src="/images/logo.svg"
+              alt="Papeterie Anglaise"
+              width={180}
+              height={52}
+              className="h-10 w-auto object-contain"
+            />
+          </Link>
+        </div>
+
         <div className="flex-1 flex flex-col items-center justify-center gap-16 w-full">
           <div ref={linksRef} className="flex flex-col items-center gap-6">
             {navLinks.map((link) => {
@@ -194,7 +261,7 @@ export function NavMobileMenu({ navLinks, isOpen, onClose }: Props) {
               </svg>
             </a>
           </div>
-          <p>Papeterie Anglaise &copy; {new Date().getFullYear()}</p>
+          <p>&copy; {new Date().getFullYear()} Papeterie Anglaise</p>
         </div>
       </div>
     </div>,

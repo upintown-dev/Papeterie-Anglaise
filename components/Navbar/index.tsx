@@ -9,6 +9,7 @@ import type { NavCategory } from '@/lib/categories';
 import { NavCta } from './NavCta';
 import { NavDropdown } from './NavDropdown';
 import { NavMobileMenu } from './NavMobileMenu';
+import Image from 'next/image';
 
 type NavbarProps = {
   categories?: NavCategory[];
@@ -54,20 +55,24 @@ export default function Navbar({ categories = [] }: NavbarProps) {
     <>
       <header className="sticky top-0 z-50 w-full bg-zinc-50 border-b border-zinc-100">
         <nav
-          className="relative flex items-center justify-between px-6 md:px-10 py-5 max-w-[1440px] mx-auto"
+          className="relative flex items-center justify-between px-6 md:px-10 py-3 max-w-[1440px] mx-auto"
           onMouseLeave={() => setActiveMenu(null)}
         >
           {/* Logo */}
           <Link
             href="/"
-            className="text-xl font-bold tracking-tight z-61 text-black"
+            className="relative z-10 shrink-0 block w-[12.8rem] h-14 lg:w-66 lg:h-18 text-black"
           >
-            Papeterie{' '}
-            <span className="font-normal text-zinc-400 italic">Anglaise</span>
+            <Image
+              src="/images/logo.svg"
+              alt="Papeterie Anglaise"
+              fill
+              className="object-contain object-left"
+            />
           </Link>
 
           {/* Navigation Desktop */}
-          <div className="hidden md:flex items-center gap-10">
+          <div className="hidden lg:flex items-center gap-10">
             {navLinks.map((link, index) => {
               const isActive =
                 pathname === link.href ||
@@ -111,13 +116,13 @@ export default function Navbar({ categories = [] }: NavbarProps) {
 
           {/* Bouton CTA & Mobile Toggle */}
           <div className="flex items-center gap-4">
-            <div className="hidden md:block">
+            <div className="hidden lg:block">
               <NavCta />
             </div>
 
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden z-61 relative w-10 h-10 flex flex-col justify-center items-center gap-1.5 group"
+              className="lg:hidden z-61 relative w-10 h-10 flex flex-col justify-center items-center gap-1.5 group"
               aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
             >
               <span
