@@ -26,6 +26,16 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
+    components: {
+      graphics: {
+        Logo: '@/components/admin/Logo',
+        Icon: '@/components/admin/Icon',
+      },
+    },
+    meta: {
+      titleSuffix: '— Papeterie Anglaise',
+    },
+    theme: 'light',
   },
   collections: [Users, Products, Categories, Media],
   editor: lexicalEditor({}),

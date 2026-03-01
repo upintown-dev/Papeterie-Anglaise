@@ -1,0 +1,82 @@
+/* ─────────────────────────────────────────────────────────────
+   Papeterie Anglaise — Custom Admin UI
+   Surcharge des variables CSS de Payload CMS
+───────────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+/* ── Typographie globale ─────────────────────────────────── */
+:root {
+  font-family:
+    'Inter',
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.02em;
+}
+
+/* ── Couleur primaire : #343aed ──────────────────────────── */
+/*
+  Payload v3 utilise une palette "blue" pour tous les éléments
+  interactifs (boutons, liens, focus, nav active, etc.).
+  On remplace cette palette par le bleu Papeterie Anglaise.
+*/
+:root {
+  --color-blue-50: #eef0fd;
+  --color-blue-100: #ced2f9;
+  --color-blue-200: #9ea6f4;
+  --color-blue-300: #6d79ef;
+  --color-blue-400: #4b55ed;
+  --color-blue-500: #343aed;
+  --color-blue-600: #2b30d1;
+  --color-blue-700: #2227af;
+  --color-blue-800: #191d8d;
+  --color-blue-900: #10146b;
+
+  --color-blue-350: #5c67f0;
+  --color-blue-450: #3e46ee;
+  --color-blue-550: #2f34db;
+  --color-blue-650: #2529bc;
+  --color-blue-750: #1e2299;
+  --color-blue-850: #151876;
+  --color-blue-950: #0c1053;
+}
+
+/* ── Fonds light theme : zinc-50 ─────────────────────────── */
+[data-theme='light'] {
+  --theme-elevation-0: #fafafa;
+  --theme-elevation-50: #f4f4f5;
+  --theme-elevation-100: #e4e4e7;
+  --theme-elevation-150: #d4d4d8;
+  --theme-bg: #fafafa;
+}
+
+/* ── Sidebar nav : lien actif en bleu Papeterie ──────────── */
+[data-theme='light'] .nav__link--active,
+[data-theme='light'] .nav__link--active * {
+  color: #343aed;
+}
+
+/* ── Logo admin responsive ───────────────────────────────── */
+.admin-logo {
+  height: 24px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+@media (min-width: 640px) {
+  .admin-logo {
+    height: 28px;
+  }
+}
+@media (min-width: 1024px) {
+  .admin-logo {
+    height: 32px;
+  }
+}
