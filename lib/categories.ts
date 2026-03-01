@@ -34,6 +34,41 @@ function toNavCategory(cat: Category): NavCategory {
   };
 }
 
+/** Fetches all category slugs for generateStaticParams. */
+export const getAllCategorySlugs = unstable_cache(
+  async (): Promise<string[]> => {
+    const payload = await getPayload({ config });
+    const result = await payload.find({
+      collection: 'categories',
+      depth: 0,
+      limit: 1000,
+      pagination: false,
+    });
+    return (result.docs as Category[]).map((c) => c.slug);
+  },
+  ['category-slugs'],
+  { revalidate: 3600, tags: ['categories'] }
+);
+
+/** Fetches a single category by slug. Use in Server Components. */
+export function getCategoryBySlug(slug: string): Promise<NavCategory | null> {
+  return unstable_cache(
+    async () => {
+      const payload = await getPayload({ config });
+      const result = await payload.find({
+        collection: 'categories',
+        depth: 1,
+        limit: 1,
+        where: { slug: { equals: slug } },
+      });
+      const cat = result.docs[0] as Category | undefined;
+      return cat ? toNavCategory(cat) : null;
+    },
+    [`category-by-slug-${slug}`],
+    { revalidate: 3600, tags: ['categories'] }
+  )();
+}
+
 /** Fetches all categories from Payload for nav/filters. Use in Server Components. */
 export const getCategories = unstable_cache(
   async (): Promise<NavCategory[]> => {

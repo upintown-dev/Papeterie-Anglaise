@@ -1,16 +1,27 @@
 import type { MetadataRoute } from 'next';
 import { getAllProductSlugs } from '@/lib/products';
+import { getAllCategorySlugs } from '@/lib/categories';
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? 'https://papeterieanglaise.be';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const slugs = await getAllProductSlugs();
+  const [productSlugs, categorySlugs] = await Promise.all([
+    getAllProductSlugs(),
+    getAllCategorySlugs(),
+  ]);
 
-  const productEntries: MetadataRoute.Sitemap = slugs.map((slug) => ({
+  const categoryEntries: MetadataRoute.Sitemap = categorySlugs.map((slug) => ({
     url: `${BASE_URL}/produits/${slug}`,
     lastModified: new Date(),
-    changeFrequency: 'weekly',
+    changeFrequency: 'weekly' as const,
+    priority: 0.8,
+  }));
+
+  const productEntries: MetadataRoute.Sitemap = productSlugs.map((slug) => ({
+    url: `${BASE_URL}/produits/${slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly' as const,
     priority: 0.7,
   }));
 
@@ -39,6 +50,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'monthly',
       priority: 0.5,
     },
+    ...categoryEntries,
     ...productEntries,
   ];
 }

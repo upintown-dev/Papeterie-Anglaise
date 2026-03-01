@@ -1,8 +1,19 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { getProductBySlug, getAllProductSlugs } from '@/lib/products';
+import {
+  getProductBySlug,
+  getAllProductSlugs,
+  getProducts,
+} from '@/lib/products';
+import {
+  getCategoryBySlug,
+  getAllCategorySlugs,
+  getCategories,
+} from '@/lib/categories';
 import { ProductImageGallery } from '@/components/Products/ProductImageGallery';
+import ProductList from '@/components/Products/ProductList';
+import ProductsHeader from '@/components/Products/ProductsHeader';
 import type { Media, Category } from '@/payload-types';
 
 const SITE_URL =
@@ -13,12 +24,37 @@ type Props = {
 };
 
 export async function generateStaticParams() {
-  const slugs = await getAllProductSlugs();
-  return slugs.map((slug) => ({ slug }));
+  const [productSlugs, categorySlugs] = await Promise.all([
+    getAllProductSlugs(),
+    getAllCategorySlugs(),
+  ]);
+  const allSlugs = [...new Set([...categorySlugs, ...productSlugs])];
+  return allSlugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+
+  // Category takes priority in the resolution order
+  const category = await getCategoryBySlug(slug);
+  if (category) {
+    const name = category.name;
+    return {
+      title: name,
+      description: `Découvrez notre sélection de ${name.toLowerCase()} disponibles en boutique à Woluwe-Saint-Lambert, Bruxelles. Papeterie fine et accessoires de qualité.`,
+      openGraph: {
+        title: `${name} — Papeterie Anglaise`,
+        description: `Notre sélection de ${name.toLowerCase()} en boutique à Woluwe-Saint-Lambert, Bruxelles.`,
+        url: `/produits/${slug}`,
+        type: 'website',
+      },
+      twitter: {
+        title: `${name} — Papeterie Anglaise`,
+        description: `Notre sélection de ${name.toLowerCase()} en boutique à Woluwe-Saint-Lambert, Bruxelles.`,
+      },
+    };
+  }
+
   const product = await getProductBySlug(slug);
   if (!product) return {};
 
@@ -64,12 +100,101 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function ProductPage({ params }: Props) {
+export default async function ProductOrCategoryPage({ params }: Props) {
   const { slug } = await params;
+
+  // ── Category page ──────────────────────────────────────────────────────────
+  const category = await getCategoryBySlug(slug);
+
+  if (category) {
+    const [categories, { docs: initialProducts, hasNextPage }] =
+      await Promise.all([
+        getCategories(),
+        getProducts({ categoryId: category.id }),
+      ]);
+
+    const itemListSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: `${category.name} — Papeterie Anglaise`,
+      url: `${SITE_URL}/produits/${slug}`,
+      numberOfItems: initialProducts.length,
+      itemListElement: initialProducts.map((product, index) => {
+        const firstImage = product.images?.[0]?.image;
+        const imageUrl =
+          firstImage && typeof firstImage !== 'number'
+            ? ((firstImage as Media).sizes?.card?.url ??
+              (firstImage as Media).url ??
+              null)
+            : null;
+        return {
+          '@type': 'ListItem',
+          position: index + 1,
+          name: product.name,
+          url: `${SITE_URL}/produits/${product.slug}`,
+          ...(imageUrl && { image: imageUrl }),
+          offers: {
+            '@type': 'Offer',
+            price: product.price,
+            priceCurrency: 'EUR',
+            availability: 'https://schema.org/InStoreOnly',
+          },
+        };
+      }),
+    };
+
+    const breadcrumbSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE_URL },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Nos produits',
+          item: `${SITE_URL}/produits`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: category.name,
+          item: `${SITE_URL}/produits/${slug}`,
+        },
+      ],
+    };
+
+    return (
+      <>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        />
+        <main className="min-h-screen bg-zinc-50 pb-20">
+          <div className="container mx-auto max-w-[1920px]">
+            <ProductsHeader categoryName={category.name} />
+            <div className="px-4 md:px-8 lg:px-12">
+              <ProductList
+                categories={categories}
+                initialProducts={initialProducts}
+                initialHasNextPage={hasNextPage}
+                activeCategoryId={category.id}
+              />
+            </div>
+          </div>
+        </main>
+      </>
+    );
+  }
+
+  // ── Product page ───────────────────────────────────────────────────────────
   const product = await getProductBySlug(slug);
   if (!product) notFound();
 
-  const category =
+  const productCategory =
     typeof product.category !== 'number' ? product.category : null;
   const hasVariants =
     product.hasVariants && (product.variants?.length ?? 0) > 0;
@@ -114,10 +239,10 @@ export default async function ProductPage({ params }: Props) {
     { name: 'Accueil', url: SITE_URL },
     { name: 'Nos produits', url: `${SITE_URL}/produits` },
   ];
-  if (category) {
+  if (productCategory) {
     breadcrumbItems.push({
-      name: (category as Category).name,
-      url: `${SITE_URL}/produits?category=${(category as Category).id}`,
+      name: (productCategory as Category).name,
+      url: `${SITE_URL}/produits/${(productCategory as Category).slug}`,
     });
   }
   breadcrumbItems.push({
@@ -166,14 +291,14 @@ export default async function ProductPage({ params }: Props) {
             >
               Nos produits
             </Link>
-            {category && (
+            {productCategory && (
               <>
                 <span className="text-zinc-300">/</span>
                 <Link
-                  href={`/produits?category=${category.id}`}
+                  href={`/produits/${(productCategory as Category).slug}`}
                   className="text-zinc-400 hover:text-zinc-700 transition-colors duration-200"
                 >
-                  {category.name}
+                  {(productCategory as Category).name}
                 </Link>
               </>
             )}
@@ -191,9 +316,9 @@ export default async function ProductPage({ params }: Props) {
 
             {/* Right: Product details */}
             <div className="flex flex-col lg:pt-4">
-              {category && (
+              {productCategory && (
                 <p className="text-[10px] tracking-[0.2em] uppercase text-zinc-400 mb-5">
-                  {category.name}
+                  {(productCategory as Category).name}
                 </p>
               )}
 

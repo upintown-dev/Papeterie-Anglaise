@@ -94,7 +94,8 @@ function ProductListContent({
 
   const handleCategoryChange = (id: string | null) => {
     if (id) {
-      router.push(`/produits?category=${id}`, { scroll: false });
+      const cat = categories.find((c) => c.id === id);
+      if (cat) router.push(`/produits/${cat.slug}`, { scroll: false });
     } else {
       router.push('/produits', { scroll: false });
     }

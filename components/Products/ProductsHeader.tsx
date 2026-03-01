@@ -3,7 +3,11 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 
-export default function ProductsHeader() {
+export default function ProductsHeader({
+  categoryName,
+}: {
+  categoryName?: string;
+} = {}) {
   const headerRef = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const textRef = useRef<HTMLParagraphElement>(null);
@@ -36,9 +40,17 @@ export default function ProductsHeader() {
           ref={titleRef}
           className="text-6xl md:text-8xl lg:text-9xl font-serif font-bold tracking-tighter mb-6 text-zinc-900 leading-[0.9]"
         >
-          Collection
-          <br />
-          <span className="italic font-light text-zinc-800">Papeterie</span>
+          {categoryName ? (
+            <span className="italic font-light text-zinc-800">
+              {categoryName}
+            </span>
+          ) : (
+            <>
+              Collection
+              <br />
+              <span className="italic font-light text-zinc-800">Papeterie</span>
+            </>
+          )}
         </h1>
         <p
           ref={textRef}
