@@ -205,7 +205,7 @@ export function FooterContent({ categories }: FooterContentProps) {
                 {categories.slice(0, 8).map((cat) => (
                   <li key={cat.id}>
                     <Link
-                      href={`/produits?category=${cat.id}`}
+                      href={`/produits/${cat.slug}`}
                       className="text-sm text-zinc-600 hover:text-black transition-colors duration-200"
                     >
                       {cat.name}

@@ -33,7 +33,7 @@ export function ScrollableCategoryGrid({ items }: { items: NavCategory[] }) {
               return (
                 <li key={category.id}>
                   <Link
-                    href={`/produits?category=${category.id}`}
+                    href={`/produits/${category.slug}`}
                     onMouseEnter={() => setHoveredId(category.id)}
                     className="group flex items-center justify-between py-2.5 border-b border-zinc-100 last:border-0"
                   >
