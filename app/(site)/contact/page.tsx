@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { ContactForm } from '@/components/contact/ContactForm';
+import { ContactInfo } from '@/components/contact/ContactInfo';
 
 export const metadata: Metadata = {
   title: 'Contact & Localisation',
@@ -7,34 +9,27 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Contact — Papeterie Anglaise',
     description:
-      "Contactez-nous ou rendez-nous visite à Woluwe-Saint-Lambert, Bruxelles. Adresse, horaires et formulaire de contact.",
+      'Contactez-nous ou rendez-nous visite à Woluwe-Saint-Lambert, Bruxelles. Adresse, horaires et formulaire de contact.',
     url: '/contact',
     type: 'website',
   },
   twitter: {
     title: 'Contact — Papeterie Anglaise',
     description:
-      "Contactez Papeterie Anglaise à Woluwe-Saint-Lambert, Bruxelles. Adresse, horaires et formulaire de contact.",
+      'Contactez Papeterie Anglaise à Woluwe-Saint-Lambert, Bruxelles. Adresse, horaires et formulaire de contact.',
   },
 };
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen bg-zinc-50 pb-20">
-      <div className="container mx-auto max-w-[1920px]">
-        <h1>Contact</h1>
-        <p>
-          Nous sommes à votre écoute pour toute question ou demande de service.
-          Vous pouvez nous contacter par email, par téléphone ou par formulaire
-          de contact.
-        </p>
-        <form>
-          <input type="text" placeholder="Nom" />
-          <input type="email" placeholder="Email" />
-          <textarea placeholder="Message" />
-          <button type="submit">Envoyer</button>
-        </form>
-      </div>
+    <main className="min-h-[90vh] bg-zinc-50">
+      {/* Main content */}
+      <section className="max-w-[1440px] mx-auto px-6 md:px-10 pt-12 md:pt-16">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_420px] xl:grid-cols-[1fr_480px] gap-16 xl:gap-24 items-start">
+          <ContactForm />
+          <ContactInfo />
+        </div>
+      </section>
     </main>
   );
 }
