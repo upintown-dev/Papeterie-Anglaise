@@ -3,6 +3,10 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getProductBySlug, getAllProductSlugs } from '@/lib/products';
 import { ProductImageGallery } from '@/components/Products/ProductImageGallery';
+import type { Media, Category } from '@/payload-types';
+
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://papeterieanglaise.be';
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -76,129 +80,195 @@ export default async function ProductPage({ params }: Props) {
       currency: 'EUR',
     }).format(amount);
 
+  const productImages = (product.images ?? [])
+    .map((entry) => {
+      const img = entry.image;
+      return img && typeof img !== 'number' ? (img as Media).url : null;
+    })
+    .filter(Boolean) as string[];
+
+  const productSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    description: product.description,
+    ...(productImages.length > 0 && { image: productImages }),
+    brand: {
+      '@type': 'Brand',
+      name: 'Papeterie Anglaise',
+    },
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'EUR',
+      price: product.price,
+      availability: 'https://schema.org/InStoreOnly',
+      seller: {
+        '@type': 'LocalBusiness',
+        name: 'Papeterie Anglaise',
+        '@id': `${SITE_URL}/#localbusiness`,
+      },
+    },
+  };
+
+  const breadcrumbItems: Array<{ name: string; url: string }> = [
+    { name: 'Accueil', url: SITE_URL },
+    { name: 'Nos produits', url: `${SITE_URL}/produits` },
+  ];
+  if (category) {
+    breadcrumbItems.push({
+      name: (category as Category).name,
+      url: `${SITE_URL}/produits?category=${(category as Category).id}`,
+    });
+  }
+  breadcrumbItems.push({
+    name: product.name,
+    url: `${SITE_URL}/produits/${slug}`,
+  });
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbItems.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+
   return (
-    <main className="min-h-screen bg-zinc-50">
-      <div className="container mx-auto max-w-[1400px] px-4 md:px-8 lg:px-12 pt-8 pb-24 md:pt-32">
-        {/* Breadcrumb */}
-        <nav
-          aria-label="Fil d'Ariane"
-          className="flex items-center gap-2.5 text-[10px] tracking-[0.12em] uppercase mb-10"
-        >
-          <Link
-            href="/"
-            className="text-zinc-400 hover:text-zinc-700 transition-colors duration-200"
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <main className="min-h-screen bg-zinc-50">
+        <div className="container mx-auto max-w-[1400px] px-4 md:px-8 lg:px-12 pt-8 pb-24">
+          {/* Breadcrumb */}
+          <nav
+            aria-label="Fil d'Ariane"
+            className="flex items-center gap-2.5 text-[10px] tracking-[0.12em] uppercase mb-10"
           >
-            Accueil
-          </Link>
-          <span className="text-zinc-300">/</span>
-          <Link
-            href="/produits"
-            className="text-zinc-400 hover:text-zinc-700 transition-colors duration-200"
-          >
-            Nos produits
-          </Link>
-          {category && (
-            <>
-              <span className="text-zinc-300">/</span>
-              <Link
-                href={`/produits?category=${category.id}`}
-                className="text-zinc-400 hover:text-zinc-700 transition-colors duration-200"
-              >
-                {category.name}
-              </Link>
-            </>
-          )}
-          <span className="text-zinc-300">/</span>
-          <span className="text-zinc-700 truncate max-w-[180px]">
-            {product.name}
-          </span>
-        </nav>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-8 lg:gap-16 xl:gap-20 items-start">
-          {/* Left: Image gallery */}
-          <div className="lg:sticky lg:top-[100px]">
-            <ProductImageGallery product={product} />
-          </div>
-
-          {/* Right: Product details */}
-          <div className="flex flex-col lg:pt-4">
+            <Link
+              href="/"
+              className="text-zinc-400 hover:text-zinc-700 transition-colors duration-200"
+            >
+              Accueil
+            </Link>
+            <span className="text-zinc-300">/</span>
+            <Link
+              href="/produits"
+              className="text-zinc-400 hover:text-zinc-700 transition-colors duration-200"
+            >
+              Nos produits
+            </Link>
             {category && (
-              <p className="text-[10px] tracking-[0.2em] uppercase text-zinc-400 mb-5">
-                {category.name}
-              </p>
+              <>
+                <span className="text-zinc-300">/</span>
+                <Link
+                  href={`/produits?category=${category.id}`}
+                  className="text-zinc-400 hover:text-zinc-700 transition-colors duration-200"
+                >
+                  {category.name}
+                </Link>
+              </>
             )}
-
-            <h1 className="font-serif text-4xl md:text-5xl lg:text-[3.25rem] text-zinc-900 tracking-tight leading-[1.05] mb-6">
+            <span className="text-zinc-300">/</span>
+            <span className="text-zinc-700 truncate max-w-[180px]">
               {product.name}
-            </h1>
+            </span>
+          </nav>
 
-            <div className="h-px w-10 bg-zinc-300 mb-7" />
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-8 lg:gap-16 xl:gap-20 items-start">
+            {/* Left: Image gallery */}
+            <div className="lg:sticky lg:top-[100px]">
+              <ProductImageGallery product={product} />
+            </div>
 
-            {/* Price */}
-            <div className="mb-7">
-              {hasVariants ? (
-                <div>
-                  <p className="text-[10px] tracking-[0.18em] uppercase text-zinc-400 mb-1">
-                    À partir de
-                  </p>
+            {/* Right: Product details */}
+            <div className="flex flex-col lg:pt-4">
+              {category && (
+                <p className="text-[10px] tracking-[0.2em] uppercase text-zinc-400 mb-5">
+                  {category.name}
+                </p>
+              )}
+
+              <h1 className="font-serif text-4xl md:text-5xl lg:text-[3.25rem] text-zinc-900 tracking-tight leading-[1.05] mb-6">
+                {product.name}
+              </h1>
+
+              <div className="h-px w-10 bg-zinc-300 mb-7" />
+
+              {/* Price */}
+              <div className="mb-7">
+                {hasVariants ? (
+                  <div>
+                    <p className="text-[10px] tracking-[0.18em] uppercase text-zinc-400 mb-1">
+                      À partir de
+                    </p>
+                    <p className="font-serif text-2xl text-zinc-900">
+                      {formatPrice(product.price)}
+                    </p>
+                  </div>
+                ) : (
                   <p className="font-serif text-2xl text-zinc-900">
                     {formatPrice(product.price)}
                   </p>
-                </div>
-              ) : (
-                <p className="font-serif text-2xl text-zinc-900">
-                  {formatPrice(product.price)}
-                </p>
-              )}
-            </div>
-
-            {/* Description */}
-            <p className="text-sm text-zinc-600 leading-relaxed mb-8">
-              {product.description}
-            </p>
-
-            {/* Variants */}
-            {hasVariants && product.variants && (
-              <div className="mb-8">
-                <p className="text-[10px] tracking-[0.2em] uppercase text-zinc-400 mb-3">
-                  Déclinaisons
-                </p>
-                <div className="divide-y divide-zinc-100 border-t border-b border-zinc-100">
-                  {product.variants.map((variant, i) => (
-                    <div
-                      key={variant.id ?? i}
-                      className="flex items-center justify-between py-3.5"
-                    >
-                      <span className="text-sm text-zinc-700">
-                        {variant.name}
-                      </span>
-                      <span className="text-sm text-zinc-500 tabular-nums">
-                        {formatPrice(variant.price)}
-                      </span>
-                    </div>
-                  ))}
-                </div>
+                )}
               </div>
-            )}
 
-            <div className="h-px bg-zinc-100 mb-8" />
+              {/* Description */}
+              <p className="text-sm text-zinc-600 leading-relaxed mb-8">
+                {product.description}
+              </p>
 
-            {/* Disponible en boutique */}
-            <div className="flex items-start gap-4 p-5 bg-white border border-zinc-100">
-              <div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
-              <div>
-                <p className="text-sm font-medium text-zinc-800 mb-1">
-                  Disponible en boutique
-                </p>
-                <p className="text-xs text-zinc-500 leading-relaxed">
-                  Retrouvez ce produit dans notre boutique. N&apos;hésitez pas à
-                  nous contacter pour toute question.
-                </p>
+              {/* Variants */}
+              {hasVariants && product.variants && (
+                <div className="mb-8">
+                  <p className="text-[10px] tracking-[0.2em] uppercase text-zinc-400 mb-3">
+                    Déclinaisons
+                  </p>
+                  <div className="divide-y divide-zinc-100 border-t border-b border-zinc-100">
+                    {product.variants.map((variant, i) => (
+                      <div
+                        key={variant.id ?? i}
+                        className="flex items-center justify-between py-3.5"
+                      >
+                        <span className="text-sm text-zinc-700">
+                          {variant.name}
+                        </span>
+                        <span className="text-sm text-zinc-500 tabular-nums">
+                          {formatPrice(variant.price)}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="h-px bg-zinc-100 mb-8" />
+
+              {/* Disponible en boutique */}
+              <div className="flex items-start gap-4 p-5 bg-white border border-zinc-100">
+                <div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+                <div>
+                  <p className="text-sm font-medium text-zinc-800 mb-1">
+                    Disponible en boutique
+                  </p>
+                  <p className="text-xs text-zinc-500 leading-relaxed">
+                    Retrouvez ce produit dans notre boutique. N&apos;hésitez pas
+                    à nous contacter pour toute question.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
-    </main>
+      </main>
+    </>
   );
 }
