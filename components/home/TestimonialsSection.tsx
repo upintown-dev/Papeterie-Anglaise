@@ -12,17 +12,17 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 const reviews = [
   {
     name: 'Isabelle M.',
-    photo: 'https://randomuser.me/api/portraits/women/44.jpg',
+    photo: '/testimonials/44.webp',
     text: "J'ai découvert un endroit merveilleux, où l'on trouve des articles d'une grande qualité et d'une belle élégance, et où les propriétaires vous accueillent avec une gentillesse et un professionnalisme remarquables. J'ai été ravie de ma visite et ne manquerai pas d'y retourner !",
   },
   {
     name: 'Camille L.',
-    photo: 'https://randomuser.me/api/portraits/women/68.jpg',
+    photo: '/testimonials/68.webp',
     text: 'Je suis absolument ravie de mes invitations de mariage ! Le résultat a dépassé toutes mes attentes : élégant, raffiné, et parfaitement en accord avec le thème de notre mariage.',
   },
   {
     name: 'Thomas B.',
-    photo: 'https://randomuser.me/api/portraits/men/32.jpg',
+    photo: '/testimonials/32.webp',
     text: "Une boutique incontournable pour les amateurs de stylos. J'y ai trouvé un stylo plume et une bouteille d'encre magnifiques. Le propriétaire est accueillant et passionné — il m'a guidé avec enthousiasme vers la plume idéale. Je recommande vivement !",
   },
 ];
