@@ -21,6 +21,7 @@ export type ProductsPage = {
 
 type GetProductsOptions = {
   categoryId?: string | null;
+  search?: string | null;
   page?: number;
   limit?: number;
 };
@@ -29,7 +30,30 @@ type GetProductsOptions = {
 export function getProducts(
   opts: GetProductsOptions = {}
 ): Promise<ProductsPage> {
-  const { categoryId = null, page = 1, limit = PRODUCTS_PER_PAGE } = opts;
+  const {
+    categoryId = null,
+    search = null,
+    page = 1,
+    limit = PRODUCTS_PER_PAGE,
+  } = opts;
+
+  const hasCategory = Boolean(categoryId && !Number.isNaN(Number(categoryId)));
+  const hasSearch = Boolean(search?.trim());
+
+  const where =
+    hasCategory && hasSearch
+      ? {
+          and: [
+            { category: { equals: Number(categoryId) } },
+            { name: { like: search } },
+          ],
+        }
+      : hasCategory
+        ? { category: { equals: Number(categoryId) } }
+        : hasSearch
+          ? { name: { like: search } }
+          : undefined;
+
   return unstable_cache(
     async () => {
       const payload = await getPayload({ config });
@@ -39,10 +63,7 @@ export function getProducts(
         limit,
         page,
         sort: '-createdAt',
-        where:
-          categoryId && !Number.isNaN(Number(categoryId))
-            ? { category: { equals: Number(categoryId) } }
-            : undefined,
+        where,
       });
       return {
         docs: result.docs as Product[],
@@ -53,7 +74,13 @@ export function getProducts(
       };
     },
     // Cache key includes all query params to avoid cross-contamination
-    ['products', String(categoryId), String(page), String(limit)],
+    [
+      'products',
+      String(categoryId),
+      String(search),
+      String(page),
+      String(limit),
+    ],
     { revalidate: 300, tags: ['products'] }
   )();
 }

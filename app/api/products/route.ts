@@ -7,6 +7,7 @@ export async function GET(request: NextRequest) {
 
   const page = Math.max(1, parseInt(searchParams.get('page') ?? '1', 10));
   const category = searchParams.get('category') || null;
+  const search = searchParams.get('q')?.trim() || null;
   const limit = Math.min(
     48,
     Math.max(
@@ -15,7 +16,12 @@ export async function GET(request: NextRequest) {
     )
   );
 
-  const result = await getProducts({ categoryId: category, page, limit });
+  const result = await getProducts({
+    categoryId: category,
+    search,
+    page,
+    limit,
+  });
 
   return Response.json(result);
 }

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback, Suspense } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import type { Product } from '@/payload-types';
 import type { NavCategory } from '@/lib/categories';
 import { PRODUCTS_PER_PAGE } from '@/lib/constants';
@@ -14,6 +14,7 @@ type ProductListProps = {
   initialProducts?: Product[];
   initialHasNextPage?: boolean;
   activeCategoryId?: string | null;
+  initialSearch?: string | null;
 };
 
 export default function ProductList({
@@ -21,11 +22,12 @@ export default function ProductList({
   initialProducts = [],
   initialHasNextPage = false,
   activeCategoryId: initialCategoryId = null,
+  initialSearch = null,
 }: ProductListProps) {
   return (
     <Suspense fallback={null}>
       <ProductListContent
-        key={initialCategoryId ?? 'all'}
+        key={`${initialCategoryId ?? 'all'}-${initialSearch ?? ''}`}
         categories={categories}
         initialProducts={initialProducts}
         initialHasNextPage={initialHasNextPage}
@@ -47,6 +49,7 @@ function ProductListContent({
   activeCategoryId: string | null;
 }) {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [displayedProducts, setDisplayedProducts] =
     useState<Product[]>(initialProducts);
   const [loading, setLoading] = useState(false);
@@ -64,6 +67,8 @@ function ProductListContent({
         limit: String(PRODUCTS_PER_PAGE),
       });
       if (activeCategoryId) params.set('category', activeCategoryId);
+      const q = searchParams.get('q');
+      if (q) params.set('q', q);
 
       const res = await fetch(`/api/products?${params}`);
       if (!res.ok) throw new Error(`${res.status}`);
@@ -105,7 +110,7 @@ function ProductListContent({
     activeCategoryId && categories.find((c) => c.id === activeCategoryId)?.name;
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col">
       <div className="sticky top-[80px] z-40 bg-zinc-50/80 backdrop-blur-md border-b border-zinc-200/50 mb-12">
         <CategoryFilter
           categories={categories}
@@ -116,7 +121,7 @@ function ProductListContent({
 
       <div className="w-full">
         {displayedProducts.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-16">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-16">
             {displayedProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
@@ -131,7 +136,7 @@ function ProductListContent({
         {/* Sentinel + loading indicator */}
         <div
           ref={observerRef}
-          className="w-full flex justify-center items-center py-12 mt-8 min-h-[100px]"
+          className="w-full flex justify-center items-center py-12 mt-8"
         >
           {loading && (
             <div className="flex items-center gap-2">
@@ -141,7 +146,7 @@ function ProductListContent({
             </div>
           )}
           {!hasMore && displayedProducts.length > 0 && (
-            <p className="text-xs text-zinc-300 uppercase tracking-widest">
+            <p className="text-xs text-zinc-500 uppercase tracking-widest">
               Fin de la collection
             </p>
           )}

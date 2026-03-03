@@ -26,9 +26,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function ProductsPage() {
+export default async function ProductsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string }>;
+}) {
+  const { q } = await searchParams;
+  const search = typeof q === 'string' ? q.trim() || null : null;
+
   const [categories, { docs: initialProducts, hasNextPage }] =
-    await Promise.all([getCategories(), getProducts()]);
+    await Promise.all([getCategories(), getProducts({ search })]);
 
   const itemListSchema = {
     '@context': 'https://schema.org',
@@ -77,6 +84,7 @@ export default async function ProductsPage() {
               initialProducts={initialProducts}
               initialHasNextPage={hasNextPage}
               activeCategoryId={null}
+              initialSearch={search}
             />
           </div>
         </div>
