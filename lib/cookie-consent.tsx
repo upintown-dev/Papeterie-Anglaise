@@ -1,12 +1,6 @@
 'use client';
 
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from 'react';
+import { createContext, useContext, useState, type ReactNode } from 'react';
 
 type ConsentState = 'accepted' | 'rejected' | null;
 
@@ -23,14 +17,11 @@ const CookieConsentContext = createContext<CookieConsentContextType>({
 });
 
 export function CookieConsentProvider({ children }: { children: ReactNode }) {
-  const [consent, setConsent] = useState<ConsentState>(null);
-
-  useEffect(() => {
+  const [consent, setConsent] = useState<ConsentState>(() => {
+    if (typeof window === 'undefined') return null;
     const stored = localStorage.getItem('cookie-consent') as ConsentState;
-    if (stored === 'accepted' || stored === 'rejected') {
-      setConsent(stored);
-    }
-  }, []);
+    return stored === 'accepted' || stored === 'rejected' ? stored : null;
+  });
 
   const accept = () => {
     localStorage.setItem('cookie-consent', 'accepted');

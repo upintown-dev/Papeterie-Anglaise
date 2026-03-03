@@ -82,7 +82,7 @@ function ProductListContent({
     } finally {
       setLoading(false);
     }
-  }, [loading, hasMore, page, activeCategoryId]);
+  }, [loading, hasMore, page, activeCategoryId, searchParams]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
