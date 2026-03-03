@@ -4,13 +4,12 @@ import { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { MapFacade } from './MapFacade';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const MAPS_URL =
   'https://maps.google.com/?q=Place+Saint-Lambert+16+B,+1200+Woluwe-Saint-Lambert,+Bruxelles';
-const MAPS_EMBED =
-  'https://maps.google.com/maps?q=Place+Saint-Lambert+16B,+1200+Woluwe-Saint-Lambert,+Belgium&t=&z=16&ie=UTF8&iwloc=&output=embed';
 
 const hours = [
   { day: 'Lundi', time: 'Fermé', muted: true },
@@ -118,16 +117,10 @@ export function ContactInfo() {
         </div>
       </div>
 
-      {/* Google Maps embed */}
+      {/* Google Maps — chargé à la demande via MapFacade (cookies tiers différés) */}
       <div className="animate-in flex flex-col gap-2">
         <div className="relative overflow-hidden bg-zinc-100 w-full h-64">
-          <iframe
-            src={MAPS_EMBED}
-            className="absolute inset-0 w-full h-full border-0"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            title="Papeterie Anglaise — Place Saint-Lambert, Bruxelles"
-          />
+          <MapFacade />
         </div>
         <a
           href={MAPS_URL}

@@ -1,6 +1,65 @@
 import { withPayload } from '@payloadcms/next/withPayload';
 import { withSentryConfig } from '@sentry/nextjs';
 
+// ---------------------------------------------------------------------------
+// Content Security Policy
+// ---------------------------------------------------------------------------
+// Architecture : Next.js App Router génère des scripts inline pour l'hydratation
+// ce qui impose 'unsafe-inline' dans script-src. Pour supprimer cette exception
+// et atteindre une CSP "strict", il faudrait migrer vers des nonces via un
+// middleware Edge (cf. https://nextjs.org/docs/app/building-your-application/configuring/content-security-policy).
+//
+// require-trusted-types-for 'script' : protection XSS avancée (Chrome only).
+// Non activé car incompatible avec GSAP DOM manipulation et Sentry Replay (rrweb)
+// sans migration vers l'API TrustedTypes. À envisager lors d'une refonte.
+// ---------------------------------------------------------------------------
+const ContentSecurityPolicy = [
+  "default-src 'self'",
+
+  // Next.js inline hydration scripts + Umami analytics
+  "script-src 'self' 'unsafe-inline' https://analytics.lab.upintown.dev",
+
+  // Tailwind / styles inline
+  "style-src 'self' 'unsafe-inline'",
+
+  // Images locales + Google Maps tiles + sources distantes connues
+  [
+    "img-src 'self' data: blob:",
+    'https://*.googleapis.com',
+    'https://*.gstatic.com',
+    'https://*.google.com',
+    'https://images.unsplash.com',
+    'https://papeterieanglaise.be',
+  ].join(' '),
+
+  // next/font sert les polices en local (/_next/static/media/)
+  "font-src 'self'",
+
+  // Sentry : les erreurs transitent par le tunnel /monitoring ('self').
+  // Les domaines Sentry directs sont ajoutés en fallback.
+  [
+    "connect-src 'self'",
+    'https://*.sentry.io',
+    'https://*.ingest.sentry.io',
+    'https://*.ingest.us.sentry.io',
+    'https://analytics.lab.upintown.dev',
+  ].join(' '),
+
+  // Google Maps iframe (chargé à la demande via MapFacade)
+  "frame-src https://maps.google.com https://www.google.com",
+
+  // Sentry Replay utilise un Web Worker créé via blob URL (rrweb)
+  "worker-src blob:",
+
+  // Interdictions explicites
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+
+  // Empêche l'intégration de ce site dans un iframe externe (remplace X-Frame-Options)
+  "frame-ancestors 'none'",
+].join('; ');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
@@ -17,8 +76,27 @@ const nextConfig = {
       {
         source: '/(.*)',
         headers: [
+          // ── Sécurité ────────────────────────────────────────────────────
+          { key: 'Content-Security-Policy', value: ContentSecurityPolicy },
+
+          // HSTS : force HTTPS pendant 2 ans, sous-domaines inclus.
+          // N'ajouter `; preload` qu'après soumission à hstspreload.org.
+          // Ce header est ignoré par les navigateurs en HTTP local.
+          {
+            key: 'Strict-Transport-Security',
+            value: 'max-age=63072000; includeSubDomains',
+          },
+
+          // COOP : isole le contexte de navigation — empêche les attaques
+          // de type Spectre via des fenêtres ouvrantes cross-origin.
+          { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+
+          // Bloque le MIME sniffing
           { key: 'X-Content-Type-Options', value: 'nosniff' },
+
+          // Fallback pour les navigateurs ne supportant pas frame-ancestors CSP
           { key: 'X-Frame-Options', value: 'DENY' },
+
           { key: 'X-DNS-Prefetch-Control', value: 'on' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           {
@@ -32,38 +110,26 @@ const nextConfig = {
 };
 
 export default withSentryConfig(withPayload(nextConfig), {
-  // For all available options, see:
-  // https://www.npmjs.com/package/@sentry/webpack-plugin#options
-
   org: 'upintown',
-
   project: 'papeterie-anglaise',
 
-  // Only print logs for uploading source maps in CI
+  // Affiche les logs d'upload des source maps uniquement en CI
   silent: !process.env.CI,
 
-  // For all available options, see:
-  // https://docs.sentry.io/platforms/javascript/guides/nextjs/manual-setup/
-
-  // Upload a larger set of source maps for prettier stack traces (increases build time)
+  // Upload un ensemble plus large de source maps pour de meilleures stack traces
   widenClientFileUpload: true,
 
-  // Route browser requests to Sentry through a Next.js rewrite to circumvent ad-blockers.
-  // This can increase your server load as well as your hosting bill.
-  // Note: Check that the configured route will not match with your Next.js middleware, otherwise reporting of client-
-  // side errors will fail.
+  // Supprime les commentaires `//# sourceMappingURL` des bundles client après upload.
+  // Les source maps sont bien uploadées vers Sentry (symbolication OK) mais
+  // ne sont pas accessibles publiquement → élimine les warnings Lighthouse.
+  hideSourceMaps: true,
+
+  // Route les requêtes Sentry via Next.js pour contourner les bloqueurs de pubs
   tunnelRoute: '/monitoring',
 
   webpack: {
-    // Enables automatic instrumentation of Vercel Cron Monitors. (Does not yet work with App Router route handlers.)
-    // See the following for more information:
-    // https://docs.sentry.io/product/crons/
-    // https://vercel.com/docs/cron-jobs
     automaticVercelMonitors: true,
-
-    // Tree-shaking options for reducing bundle size
     treeshake: {
-      // Automatically tree-shake Sentry logger statements to reduce bundle size
       removeDebugLogging: true,
     },
   },
