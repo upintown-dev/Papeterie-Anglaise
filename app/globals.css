@@ -23,6 +23,19 @@
     }
   }
 
+  --animate-cookie-in: cookie-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+  @keyframes cookie-in {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
   --animate-marquee: marquee 28s linear infinite;
 
   @keyframes marquee {
