@@ -170,8 +170,8 @@ export default function MentionsLegalesPage() {
 
 function SectionTitle({ index, title }: { index: string; title: string }) {
   return (
-    <div className="flex flex-col gap-1 mb-5">
-      <span className="text-[11px] tracking-[0.2em] uppercase text-zinc-400 font-medium">
+    <div className="flex items-baseline gap-3 mb-5">
+      <span className="text-[11px] tracking-[0.2em] font-medium text-zinc-900 shrink-0">
         {index}
       </span>
       <h2 className="font-serif text-xl md:text-2xl text-zinc-900">{title}</h2>

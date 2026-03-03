@@ -9,7 +9,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-type Category = { id: number | string; name: string };
+type Category = { id: number | string; name: string; slug: string };
 
 type FooterContentProps = {
   categories: Category[];
@@ -32,7 +32,10 @@ const footerServices = [
 const infoLinks = [
   { label: 'Contact', href: '/contact' },
   { label: 'Mentions légales', href: '/mentions-legales' },
-  { label: 'Politique de confidentialité', href: '/politique-de-confidentialite' },
+  {
+    label: 'Politique de confidentialité',
+    href: '/politique-de-confidentialite',
+  },
 ];
 
 export function FooterContent({ categories }: FooterContentProps) {
@@ -104,7 +107,7 @@ export function FooterContent({ categories }: FooterContentProps) {
                 faire-part à la carte de visite.
               </p>
               <address className="not-italic flex flex-col gap-1">
-                <a
+                <Link
                   href={MAPS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -127,14 +130,14 @@ export function FooterContent({ categories }: FooterContentProps) {
                     <br />
                     1200 Bruxelles
                   </span>
-                </a>
+                </Link>
               </address>
             </div>
 
             {/* Social */}
             <div className="flex gap-3">
               {/* Instagram */}
-              <a
+              <Link
                 href="https://www.instagram.com/papeterieanglaise/"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -158,10 +161,10 @@ export function FooterContent({ categories }: FooterContentProps) {
                   <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                   <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                 </svg>
-              </a>
+              </Link>
 
               {/* Facebook */}
-              <a
+              <Link
                 href="https://www.facebook.com/people/Papeterie-Anglaise/100054532476203/"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -172,7 +175,7 @@ export function FooterContent({ categories }: FooterContentProps) {
                 <svg viewBox="0 0 24 24" fill="white" className="w-4 h-4">
                   <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
                 </svg>
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -276,14 +279,14 @@ export function FooterContent({ categories }: FooterContentProps) {
               Confidentialité
             </Link>
             <span className="text-zinc-200 select-none">·</span>
-            <a
+            <Link
               href="https://upintown.dev"
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs text-zinc-500 hover:text-black transition-colors duration-200"
             >
               Site réalisé par Upintown.dev
-            </a>
+            </Link>
           </div>
         </div>
       </div>
