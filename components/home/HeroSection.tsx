@@ -157,7 +157,7 @@ export function HeroSection({ products }: HeroSectionProps) {
                 )}
                 <div className="absolute inset-0 z-10 bg-zinc-900/0 group-hover:bg-zinc-900/8 transition-colors duration-500" />
                 {/* Label — active product name */}
-                <div className="absolute bottom-0 left-0 right-0 z-20 bg-gradient-to-t from-black/55 to-transparent px-3 pt-10 pb-3 pointer-events-none">
+                <div className="absolute bottom-0 left-0 right-0 z-20 bg-linear-to-t from-black/55 to-transparent px-3 pt-10 pb-3 pointer-events-none">
                   <p className="text-[12px] tracking-[0.18em] uppercase text-white/90 truncate">
                     Nos nouveautés
                   </p>
@@ -195,7 +195,7 @@ export function HeroSection({ products }: HeroSectionProps) {
                 />
                 <div className="absolute inset-0 z-10 bg-zinc-900/0 group-hover:bg-zinc-900/8 transition-colors duration-500" />
                 {/* Label */}
-                <div className="absolute bottom-0 left-0 right-0 z-20 bg-gradient-to-t from-black/55 to-transparent px-3 pt-10 pb-3 pointer-events-none">
+                <div className="absolute bottom-0 left-0 right-0 z-20 bg-linear-to-t from-black/55 to-transparent px-3 pt-10 pb-3 pointer-events-none">
                   <p className="text-[12px] tracking-[0.18em] uppercase text-white/90 truncate">
                     Impressions artisanales
                   </p>

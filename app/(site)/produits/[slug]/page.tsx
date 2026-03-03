@@ -41,6 +41,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
       title: name,
       description: `Découvrez notre sélection de ${name.toLowerCase()} disponibles en boutique à Woluwe-Saint-Lambert, Bruxelles. Papeterie fine et accessoires de qualité.`,
+      alternates: {
+        canonical: `/produits/${slug}`,
+      },
       openGraph: {
         title: `${name} — Papeterie Anglaise`,
         description: `Notre sélection de ${name.toLowerCase()} en boutique à Woluwe-Saint-Lambert, Bruxelles.`,
@@ -83,6 +86,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
+    alternates: {
+      canonical: `/produits/${slug}`,
+    },
     openGraph: {
       title: `${product.name} — Papeterie Anglaise`,
       description,

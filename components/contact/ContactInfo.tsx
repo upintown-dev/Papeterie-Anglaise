@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useCookieConsent } from '@/lib/cookie-consent';
+import Link from 'next/link';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -58,10 +59,8 @@ export function ContactInfo() {
           <p className="text-[10px] tracking-[0.2em] uppercase text-zinc-400">
             Adresse
           </p>
-          <a
+          <Link
             href={MAPS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
             className="text-sm text-zinc-700 hover:text-primary transition-colors duration-200 leading-relaxed"
           >
             Place Saint-Lambert 16 B
@@ -69,7 +68,7 @@ export function ContactInfo() {
             1200 Woluwe-Saint-Lambert
             <br />
             Bruxelles
-          </a>
+          </Link>
         </div>
 
         {/* Phone */}
@@ -77,12 +76,12 @@ export function ContactInfo() {
           <p className="text-[10px] tracking-[0.2em] uppercase text-zinc-400">
             Téléphone
           </p>
-          <a
+          <Link
             href="tel:+3225121871"
             className="text-sm text-zinc-700 hover:text-primary transition-colors duration-200"
           >
             02 512 18 71
-          </a>
+          </Link>
         </div>
 
         {/* Email */}
@@ -90,12 +89,12 @@ export function ContactInfo() {
           <p className="text-[10px] tracking-[0.2em] uppercase text-zinc-400">
             Email
           </p>
-          <a
+          <Link
             href="mailto:info@papeterieanglaise.com"
             className="text-sm text-zinc-700 hover:text-primary transition-colors duration-200"
           >
             info@papeterieanglaise.com
-          </a>
+          </Link>
         </div>
 
         {/* Hours */}
@@ -146,14 +145,14 @@ export function ContactInfo() {
             />
           )}
         </div>
-        <a
+        <Link
           href={MAPS_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="text-[10px] tracking-[0.15em] text-zinc-400 hover:text-primary transition-colors duration-200 uppercase mt-1"
         >
           Ouvrir dans Google Maps →
-        </a>
+        </Link>
       </div>
     </div>
   );

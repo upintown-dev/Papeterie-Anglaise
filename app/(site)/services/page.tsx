@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: 'Nos Services — Impressions Artisanales & Accompagnement Sur Mesure',
   description:
     "Découvrez les services d'impression artisanale de la Papeterie Anglaise à Bruxelles : typographie, taille douce, letterpress, thermorelief, gaufrage. Faire-part, cartes de visite et papeterie de cérémonie sur mesure.",
+  alternates: {
+    canonical: '/services',
+  },
   openGraph: {
     title: 'Nos Services — Papeterie Anglaise',
     description:

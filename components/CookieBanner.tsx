@@ -20,7 +20,6 @@ export function CookieBanner() {
 
       <div className="bg-white/98 backdrop-blur-md px-6 py-6 md:px-10 md:py-7">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-5 md:flex-row md:items-center md:gap-16">
-
           {/* Icône + texte */}
           <div className="flex gap-4 md:flex-1">
             {/* Shield icon */}
@@ -76,7 +75,6 @@ export function CookieBanner() {
               Accepter
             </button>
           </div>
-
         </div>
       </div>
     </div>

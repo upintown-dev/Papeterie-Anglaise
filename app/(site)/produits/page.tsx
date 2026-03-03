@@ -12,6 +12,9 @@ export const metadata: Metadata = {
   title: 'Nos Produits — Carnets, Stylos & Fournitures de Bureau',
   description:
     'Explorez notre catalogue de papeterie fine : carnets, stylos, agendas et accessoires de bureau. Disponibles en boutique à Woluwe-Saint-Lambert, Bruxelles.',
+  alternates: {
+    canonical: '/produits',
+  },
   openGraph: {
     title: 'Nos Produits — Papeterie Anglaise',
     description:

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Politique de Confidentialité',
@@ -328,14 +329,14 @@ function ProcessorRow({
       <p className="font-medium text-zinc-800">{name}</p>
       <p>{purpose}</p>
       <p className="text-zinc-400">{country}</p>
-      <a
+      <Link
         href={privacy}
         target="_blank"
         rel="noopener noreferrer"
         className="text-[10px] tracking-[0.15em] uppercase text-zinc-400 hover:text-zinc-700 underline underline-offset-2 transition-colors whitespace-nowrap"
       >
         Politique ↗
-      </a>
+      </Link>
     </div>
   );
 }

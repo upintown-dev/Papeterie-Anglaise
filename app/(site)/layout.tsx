@@ -30,14 +30,24 @@ const defaultDescription =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   icons: {
-    icon: '/images/emblem_logo.svg',
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+    shortcut: '/favicon.ico',
   },
+  manifest: '/site.webmanifest',
   title: {
     default: defaultTitle,
     template: '%s | Papeterie Anglaise',
   },
   description: defaultDescription,
   authors: [{ name: 'Papeterie Anglaise' }],
+  alternates: {
+    canonical: SITE_URL,
+  },
   openGraph: {
     type: 'website',
     locale: 'fr_BE',
@@ -98,7 +108,7 @@ const localBusinessSchema = {
   logo: `${SITE_URL}/images/logo.svg`,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Avenue de Tervueren',
+    streetAddress: 'Pl. Saint-Lambert 16/B',
     addressLocality: 'Woluwe-Saint-Lambert',
     addressRegion: 'Bruxelles',
     postalCode: '1200',
@@ -106,8 +116,8 @@ const localBusinessSchema = {
   },
   geo: {
     '@type': 'GeoCoordinates',
-    latitude: 50.8503,
-    longitude: 4.4036,
+    latitude: 50.841353,
+    longitude: 4.4359725,
   },
   openingHoursSpecification: [
     {
@@ -162,6 +172,7 @@ export default async function SiteLayout({
             __html: JSON.stringify(localBusinessSchema),
           }}
         />
+        <meta name="apple-mobile-web-app-title" content="Papeterie Anglaise" />
       </head>
       <body className="antialiased font-sans" suppressHydrationWarning>
         <Script

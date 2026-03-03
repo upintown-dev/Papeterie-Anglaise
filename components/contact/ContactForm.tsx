@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Link from 'next/link';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -288,12 +289,12 @@ export function ContactForm() {
             <div className="border-l-2 border-red-300 pl-4">
               <p className="text-sm text-zinc-500 leading-relaxed">
                 {errors.root}{' '}
-                <a
+                <Link
                   href="mailto:info@papeterieanglaise.com"
                   className="text-zinc-900 underline underline-offset-2 hover:text-zinc-600 transition-colors"
                 >
                   info@papeterieanglaise.com
-                </a>
+                </Link>
               </p>
             </div>
           )}

@@ -46,10 +46,10 @@ const ContentSecurityPolicy = [
   ].join(' '),
 
   // Google Maps (chargé uniquement après consentement) + OSM (fallback)
-  "frame-src https://maps.google.com https://www.openstreetmap.org",
+  'frame-src https://maps.google.com https://www.openstreetmap.org',
 
   // Sentry Replay utilise un Web Worker créé via blob URL (rrweb)
-  "worker-src blob:",
+  'worker-src blob:',
 
   // Interdictions explicites
   "object-src 'none'",
