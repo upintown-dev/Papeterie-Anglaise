@@ -5,6 +5,8 @@ import '../globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/layout/Footer';
 import { getCategories } from '@/lib/categories';
+import { CookieConsentProvider } from '@/lib/cookie-consent';
+import { CookieBanner } from '@/components/CookieBanner';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -168,11 +170,14 @@ export default async function SiteLayout({
           data-website-id="8daa4631-75c4-4229-9a8f-b5d6745b537e"
           strategy="afterInteractive"
         />
-        <div className="bg-zinc-50 text-zinc-900">
-          <Navbar categories={categories} />
-          {children}
-          <Footer />
-        </div>
+        <CookieConsentProvider>
+          <div className="bg-zinc-50 text-zinc-900">
+            <Navbar categories={categories} />
+            {children}
+            <Footer />
+          </div>
+          <CookieBanner />
+        </CookieConsentProvider>
       </body>
     </html>
   );

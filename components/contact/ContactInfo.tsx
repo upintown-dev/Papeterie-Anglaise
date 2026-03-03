@@ -4,13 +4,17 @@ import { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useCookieConsent } from '@/lib/cookie-consent';
+
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const MAPS_URL =
   'https://maps.google.com/?q=Place+Saint-Lambert+16+B,+1200+Woluwe-Saint-Lambert,+Bruxelles';
 
-// OpenStreetMap embed — aucun cookie tiers, localisation visible immédiatement.
-// Le lien "Ouvrir dans Google Maps" reste disponible pour la navigation.
+const GOOGLE_MAPS_EMBED =
+  'https://maps.google.com/maps?q=Place+Saint-Lambert+16B,+1200+Woluwe-Saint-Lambert,+Belgium&t=&z=16&ie=UTF8&iwloc=&output=embed';
+
+// Fallback sans cookies tiers — affiché jusqu'à l'acceptation
 const OSM_EMBED =
   'https://www.openstreetmap.org/export/embed.html?bbox=4.423%2C50.8488%2C4.4334%2C50.8548&layer=mapnik&marker=50.8518%2C4.4284';
 
@@ -22,6 +26,7 @@ const hours = [
 
 export function ContactInfo() {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const { consent } = useCookieConsent();
 
   useGSAP(
     () => {
@@ -120,16 +125,26 @@ export function ContactInfo() {
         </div>
       </div>
 
-      {/* OpenStreetMap — aucun cookie tiers, affichage immédiat */}
+      {/* Carte : Google Maps si consentement accepté, OSM sinon */}
       <div className="animate-in flex flex-col gap-2">
         <div className="relative overflow-hidden bg-zinc-100 w-full h-64">
-          <iframe
-            src={OSM_EMBED}
-            className="absolute inset-0 w-full h-full border-0"
-            loading="lazy"
-            referrerPolicy="no-referrer"
-            title="Papeterie Anglaise — Place Saint-Lambert, Bruxelles"
-          />
+          {consent === 'accepted' ? (
+            <iframe
+              src={GOOGLE_MAPS_EMBED}
+              className="absolute inset-0 w-full h-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Papeterie Anglaise — Place Saint-Lambert, Bruxelles"
+            />
+          ) : (
+            <iframe
+              src={OSM_EMBED}
+              className="absolute inset-0 w-full h-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              title="Papeterie Anglaise — Place Saint-Lambert, Bruxelles"
+            />
+          )}
         </div>
         <a
           href={MAPS_URL}
