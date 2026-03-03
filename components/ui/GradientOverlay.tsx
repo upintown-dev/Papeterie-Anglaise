@@ -9,7 +9,7 @@ export function GradientOverlay({
 }: GradientOverlayProps) {
   return (
     <div
-      className={`pointer-events-none absolute top-0 h-full min-h-[450px] md:min-h-[500px] w-[70%] max-w-[600px] md:max-w-none ${className}`}
+      className={`pointer-events-none absolute inset-y-0 h-full min-h-0 sm:min-h-[450px] md:min-h-[500px] w-[85%] sm:w-[70%] max-w-[600px] md:max-w-none ${className}`}
       style={{
         ...(position === 'right'
           ? {
