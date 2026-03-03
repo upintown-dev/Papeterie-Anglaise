@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: 'Contact & Localisation',
   description:
     "Contactez Papeterie Anglaise à Woluwe-Saint-Lambert, Bruxelles. Adresse, horaires d'ouverture et formulaire de contact pour toute question ou demande de service.",
+  alternates: {
+    canonical: '/contact',
+  },
   openGraph: {
     title: 'Contact — Papeterie Anglaise',
     description:

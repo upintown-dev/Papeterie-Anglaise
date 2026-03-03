@@ -11,6 +11,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getAllCategorySlugs(),
   ]);
 
+  const categorySlugSet = new Set(categorySlugs);
+
   const categoryEntries: MetadataRoute.Sitemap = categorySlugs.map((slug) => ({
     url: `${BASE_URL}/produits/${slug}`,
     lastModified: new Date(),
@@ -18,12 +20,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  const productEntries: MetadataRoute.Sitemap = productSlugs.map((slug) => ({
-    url: `${BASE_URL}/produits/${slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: 0.7,
-  }));
+  // Exclude product slugs that are already covered by a category page
+  const productEntries: MetadataRoute.Sitemap = productSlugs
+    .filter((slug) => !categorySlugSet.has(slug))
+    .map((slug) => ({
+      url: `${BASE_URL}/produits/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly' as const,
+      priority: 0.7,
+    }));
 
   return [
     {
@@ -49,6 +54,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.5,
+    },
+    {
+      url: `${BASE_URL}/mentions-legales`,
+      lastModified: new Date(),
+      changeFrequency: 'yearly',
+      priority: 0.2,
+    },
+    {
+      url: `${BASE_URL}/politique-de-confidentialite`,
+      lastModified: new Date(),
+      changeFrequency: 'yearly',
+      priority: 0.2,
     },
     ...categoryEntries,
     ...productEntries,
