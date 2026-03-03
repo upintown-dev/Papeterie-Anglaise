@@ -45,8 +45,8 @@ const ContentSecurityPolicy = [
     'https://analytics.lab.upintown.dev',
   ].join(' '),
 
-  // Google Maps iframe (chargé à la demande via MapFacade)
-  "frame-src https://maps.google.com https://www.google.com",
+  // OpenStreetMap embed (pas de cookies tiers, remplace Google Maps embed)
+  "frame-src https://www.openstreetmap.org",
 
   // Sentry Replay utilise un Web Worker créé via blob URL (rrweb)
   "worker-src blob:",
