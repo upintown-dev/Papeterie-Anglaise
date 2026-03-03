@@ -264,13 +264,13 @@ export function FooterContent({ categories }: FooterContentProps) {
           </p>
           <div className="flex gap-6">
             <Link
-              href="#"
+              href="/mentions-legales"
               className="text-xs text-zinc-400 hover:text-black transition-colors duration-200"
             >
               Mentions légales
             </Link>
             <Link
-              href="#"
+              href="/politique-de-confidentialite"
               className="text-xs text-zinc-400 hover:text-black transition-colors duration-200"
             >
               Confidentialité
