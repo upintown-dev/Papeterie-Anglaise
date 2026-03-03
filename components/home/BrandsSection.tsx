@@ -67,7 +67,7 @@ export function BrandsSection() {
           >
             <Image
               fill
-              src="/images/book.webp"
+              src="/images/products.jpg"
               alt="Papeterie fine"
               className="object-cover object-center rounded-2xl"
               sizes="(min-width: 1024px) 50vw, 100vw"

@@ -49,7 +49,7 @@ export function ServicesHero() {
       className="min-h-[calc(100svh-5rem)] flex items-center overflow-hidden"
     >
       <div className="w-full max-w-[1440px] mx-auto px-6 md:px-10 py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-[58%_42%] gap-10 lg:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[45%_55%] gap-10 lg:gap-14 items-center">
           {/* Text column */}
           <div ref={textRef} className="flex flex-col gap-7 order-2 lg:order-1">
             <p className="text-[14px] tracking-[0.28em] uppercase text-zinc-400">
@@ -80,28 +80,26 @@ export function ServicesHero() {
             </div>
           </div>
 
-          {/* Image column */}
+          {/* Image column — hidden on mobile, visible on tablet and up */}
           <div
             ref={imageRef}
-            className="order-1 lg:order-2 relative aspect-4/5 lg:aspect-auto lg:h-[620px] rounded-3xl overflow-hidden bg-zinc-100"
+            className="hidden md:block order-1 lg:order-2 relative aspect-4/5 lg:aspect-auto lg:h-[620px] rounded-3xl overflow-hidden bg-zinc-100"
           >
             <Image
               fill
               priority
-              src="/images/dessin.avif"
+              src="/images/services-example.jpg"
               alt="Atelier d'impression artisanale — Papeterie Anglaise Bruxelles"
-              sizes="(min-width: 1024px) 42vw, 92vw"
+              sizes="(min-width: 1024px) 55vw, 92vw"
               className="object-cover object-center"
+              style={{
+                objectPosition: 'center center',
+                top: '50%',
+                left: '50%',
+                transform: 'translate(-50%, -50%)',
+                position: 'absolute',
+              }}
             />
-            {/* Floating badge */}
-            <div className="absolute bottom-5 left-5 bg-white/90 backdrop-blur-sm rounded-2xl px-4 py-3 shadow-sm">
-              <p className="text-[9px] tracking-[0.22em] uppercase text-zinc-400 mb-0.5">
-                Atelier bruxellois
-              </p>
-              <p className="text-sm font-serif text-zinc-900 leading-tight">
-                Depuis 1870
-              </p>
-            </div>
           </div>
         </div>
       </div>

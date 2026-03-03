@@ -188,7 +188,7 @@ export function HeroSection({ products }: HeroSectionProps) {
               >
                 <Image
                   fill
-                  src="/images/dessin.avif"
+                  src="/images/letterpress.webp"
                   alt="Nos services d'impression artisanale"
                   sizes="(min-width: 1024px) 22vw, 44vw"
                   className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"

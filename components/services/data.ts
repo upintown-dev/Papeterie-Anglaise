@@ -12,7 +12,7 @@ export const usageCategories = [
       'Souvenirs de communion',
       'Cartons de remerciement',
     ],
-    image: '/images/calendar.avif',
+    image: '/images/wedding.jpg',
     alt: 'Papeterie de cérémonie artisanale — Papeterie Anglaise Bruxelles',
   },
   {
@@ -26,7 +26,7 @@ export const usageCategories = [
       "Cartons d'œuvre",
       'Cartes de remerciement',
     ],
-    image: '/images/stylo.avif',
+    image: '/images/correspondance.webp',
     alt: 'Correspondance personnelle sur mesure — Papeterie Anglaise',
   },
   {
@@ -35,7 +35,7 @@ export const usageCategories = [
     description:
       'Votre carte de visite est souvent le premier objet que vous remettez. Elle doit refléter votre soin du détail et une identité visuelle cohérente.',
     items: ['Cartes de visite', 'Entêtes de lettre', 'Enveloppes assorties'],
-    image: '/images/agenda.avif',
+    image: '/images/business_cards.avif',
     alt: 'Identité professionnelle artisanale — Papeterie Anglaise',
   },
 ];
@@ -47,7 +47,7 @@ export const techniques = [
     pitch:
       "L'impression à caractères mobiles, héritée de Gutenberg. Chaque lettre est assemblée à la main avant d'être pressée dans le papier, garantissant une élégance classique incomparable.",
     ideal: 'Correspondance, cartes de visite, papeterie de bureau',
-    image: '/images/agenda.avif',
+    image: '/images/typography.avif',
     alt: 'Impression typographique artisanale',
   },
   {
@@ -56,7 +56,7 @@ export const techniques = [
     pitch:
       "Une résine est appliquée sur l'encre encore fraîche, puis chauffée au four. Il en résulte un relief brillant et arrondi qui se voit autant qu'il se ressent sous les doigts.",
     ideal: 'Cartes de visite, faire-part, documents représentatifs',
-    image: '/images/book.webp',
+    image: '/images/thermorelief.jpg',
     alt: 'Impression thermorelief sur papier fin',
   },
   {
@@ -65,7 +65,7 @@ export const techniques = [
     pitch:
       "La gravure au burin dans une plaque de métal permet un rendu d'une finesse et d'un relief exceptionnels. Considérée comme la technique la plus raffinée de l'imprimerie.",
     ideal: 'Papeterie de prestige, correspondance officielle, faire-part',
-    image: '/images/dessin.avif',
+    image: '/images/tailledouce.avif',
     alt: 'Gravure en taille douce sur métal',
   },
   {
@@ -74,7 +74,7 @@ export const techniques = [
     pitch:
       'Le papier est comprimé entre deux matrices, laissant une empreinte nette et visible même au verso. Élégant dans sa sobriété, exécutable en une ou plusieurs couleurs.',
     ideal: "Papeterie institutionnelle, cartes d'invitation, correspondance",
-    image: '/images/calendar.avif',
+    image: '/images/timbrage.webp',
     alt: 'Timbrage artisanal sur papier épais',
   },
   {
@@ -83,7 +83,7 @@ export const techniques = [
     pitch:
       "Mise en relief par pression entre deux plaques gravées. Sans encre, il laisse parler le papier lui-même — une discrétion qui force l'attention.",
     ideal: 'Cartes de visite premium, faire-part, couvertures de livrets',
-    image: '/images/stylo.avif',
+    image: '/images/gaufrage.webp',
     alt: 'Gaufrage artisanal sans encre',
   },
   {
@@ -92,7 +92,7 @@ export const techniques = [
     pitch:
       "La presse à relief imprime directement dans l'épaisseur du papier. L'empreinte profonde et nette est caractéristique de cette technique artisanale aux origines centenaires.",
     ideal: 'Faire-part, cartes de visite, invitations de caractère',
-    image: '/images/agenda.avif',
+    image: '/images/letterpress-example.jpg',
     alt: 'Impression letterpress artisanale',
   },
 ];
