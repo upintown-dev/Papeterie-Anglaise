@@ -1,4 +1,5 @@
 import { withPayload } from '@payloadcms/next/withPayload';
+import { withSentryConfig } from '@sentry/nextjs';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -30,4 +31,11 @@ const nextConfig = {
   },
 };
 
-export default withPayload(nextConfig);
+export default withSentryConfig(withPayload(nextConfig), {
+  org: 'upintown',
+  project: 'papeterie-anglaise',
+  silent: !process.env.CI,
+  widenClientFileUpload: true,
+  disableLogger: true,
+  automaticVercelMonitors: false,
+});

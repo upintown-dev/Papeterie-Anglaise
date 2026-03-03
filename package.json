@@ -12,13 +12,15 @@
     "lint:fix": "eslint --fix",
     "payload": "payload",
     "generate:types": "payload generate:types",
-    "generate:importmap": "payload generate:importmap"
+    "generate:importmap": "payload generate:importmap",
+    "seed": "payload run scripts/seed.ts"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
     "@payloadcms/db-postgres": "^3.77.0",
     "@payloadcms/next": "^3.77.0",
     "@payloadcms/richtext-lexical": "^3.77.0",
+    "@sentry/nextjs": "^10.42.0",
     "graphql": "^16.12.0",
     "gsap": "^3.14.2",
     "next": "^16.1.6",

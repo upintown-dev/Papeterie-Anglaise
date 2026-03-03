@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter, Playfair_Display } from 'next/font/google';
+import Script from 'next/script';
 import '../globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/layout/Footer';
@@ -26,6 +27,9 @@ const defaultDescription =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  icons: {
+    icon: '/images/emblem_logo.svg',
+  },
   title: {
     default: defaultTitle,
     template: '%s | Papeterie Anglaise',
@@ -57,6 +61,22 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true },
+  },
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
+  name: 'Papeterie Anglaise',
+  url: SITE_URL,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `${SITE_URL}/produits?q={search_term_string}`,
+    },
+    'query-input': 'required name=search_term_string',
   },
 };
 
@@ -131,11 +151,23 @@ export default async function SiteLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
+            __html: JSON.stringify(websiteSchema),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
             __html: JSON.stringify(localBusinessSchema),
           }}
         />
       </head>
       <body className="antialiased font-sans" suppressHydrationWarning>
+        <Script
+          defer
+          src="https://analytics.lab.upintown.dev/script.js"
+          data-website-id="8daa4631-75c4-4229-9a8f-b5d6745b537e"
+          strategy="afterInteractive"
+        />
         <div className="bg-zinc-50 text-zinc-900">
           <Navbar categories={categories} />
           {children}
