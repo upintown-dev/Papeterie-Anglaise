@@ -42,3 +42,8 @@ next-env.d.ts
 
 # payload
 payload-types.ts
+
+# Sentry Config File
+.env.sentry-build-plugin
+
+media/
