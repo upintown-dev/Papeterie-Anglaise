@@ -25,20 +25,25 @@ type FormState = {
   phone: string;
   projectType: string;
   message: string;
+  honeypot: string;
+};
+
+type FormErrors = Partial<Record<keyof FormState | 'root', string>>;
+
+const EMPTY_FORM: FormState = {
+  name: '',
+  email: '',
+  phone: '',
+  projectType: projectTypes[0],
+  message: '',
+  honeypot: '',
 };
 
 export function ContactForm() {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const [form, setForm] = useState<FormState>({
-    name: '',
-    email: '',
-    phone: '',
-    projectType: projectTypes[0],
-    message: '',
-  });
-  const [status, setStatus] = useState<
-    'idle' | 'loading' | 'success' | 'error'
-  >('idle');
+  const [form, setForm] = useState<FormState>(EMPTY_FORM);
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
+  const [errors, setErrors] = useState<FormErrors>({});
 
   useGSAP(
     () => {
@@ -61,26 +66,35 @@ export function ContactForm() {
     { scope: sectionRef }
   );
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setErrors({});
     setStatus('loading');
+
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
       });
-      if (!res.ok) throw new Error();
-      setStatus('success');
-      setForm({
-        name: '',
-        email: '',
-        phone: '',
-        projectType: projectTypes[0],
-        message: '',
-      });
+
+      if (res.ok) {
+        setStatus('success');
+        setForm(EMPTY_FORM);
+        return;
+      }
+
+      const data = await res.json();
+
+      if (res.status === 400 || res.status === 429 || res.status === 500) {
+        setErrors({ [data.field]: data.message });
+      } else {
+        setErrors({ root: 'Une erreur est survenue. Veuillez réessayer.' });
+      }
     } catch {
-      setStatus('error');
+      setErrors({ root: 'Une erreur est survenue. Veuillez réessayer.' });
+    } finally {
+      setStatus((prev) => (prev === 'success' ? 'success' : 'idle'));
     }
   };
 
@@ -112,52 +126,99 @@ export function ContactForm() {
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+          {/* Honeypot — invisible to humans, visible to bots */}
+          <div
+            aria-hidden="true"
+            className="absolute opacity-0 pointer-events-none -z-10 h-0 overflow-hidden"
+            tabIndex={-1}
+          >
+            <input
+              type="text"
+              name="website"
+              autoComplete="off"
+              tabIndex={-1}
+              value={form.honeypot}
+              onChange={(e) => setForm({ ...form, honeypot: e.target.value })}
+            />
+          </div>
+
           <div className="animate-in grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
             <div className="flex flex-col gap-2">
-              <label className={labelClass}>
+              <label htmlFor="contact-name" className={labelClass}>
                 Nom complet <span className="text-zinc-400">*</span>
               </label>
               <input
+                id="contact-name"
                 type="text"
+                name="name"
+                autoComplete="name"
                 required
+                maxLength={100}
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 className={inputClass}
                 placeholder="Sophie Dupont"
               />
+              {errors.name && (
+                <p className="text-[11px] tracking-wide text-red-400 mt-1">
+                  {errors.name}
+                </p>
+              )}
             </div>
             <div className="flex flex-col gap-2">
-              <label className={labelClass}>
+              <label htmlFor="contact-email" className={labelClass}>
                 Email <span className="text-zinc-400">*</span>
               </label>
               <input
+                id="contact-email"
                 type="email"
+                name="email"
+                autoComplete="email"
                 required
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 className={inputClass}
                 placeholder="sophie@exemple.com"
               />
+              {errors.email && (
+                <p className="text-[11px] tracking-wide text-red-400 mt-1">
+                  {errors.email}
+                </p>
+              )}
             </div>
           </div>
 
           <div className="animate-in grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
             <div className="flex flex-col gap-2">
-              <label className={labelClass}>Téléphone</label>
+              <label htmlFor="contact-phone" className={labelClass}>
+                Téléphone
+              </label>
               <input
+                id="contact-phone"
                 type="tel"
+                name="phone"
+                autoComplete="tel"
+                maxLength={30}
                 value={form.phone}
                 onChange={(e) => setForm({ ...form, phone: e.target.value })}
                 className={inputClass}
                 placeholder="02 512 18 71"
               />
+              {errors.phone && (
+                <p className="text-[11px] tracking-wide text-red-400 mt-1">
+                  {errors.phone}
+                </p>
+              )}
             </div>
             <div className="flex flex-col gap-2">
-              <label className={labelClass}>
+              <label htmlFor="contact-project-type" className={labelClass}>
                 Type de projet <span className="text-zinc-400">*</span>
               </label>
               <div className="relative">
                 <select
+                  id="contact-project-type"
+                  name="projectType"
+                  autoComplete="off"
                   required
                   value={form.projectType}
                   onChange={(e) =>
@@ -185,38 +246,59 @@ export function ContactForm() {
                   />
                 </svg>
               </div>
+              {errors.projectType && (
+                <p className="text-[11px] tracking-wide text-red-400 mt-1">
+                  {errors.projectType}
+                </p>
+              )}
             </div>
           </div>
 
           <div className="animate-in flex flex-col gap-2">
-            <label className={labelClass}>
+            <label htmlFor="contact-message" className={labelClass}>
               Message <span className="text-zinc-400">*</span>
             </label>
             <textarea
+              id="contact-message"
+              name="message"
+              autoComplete="off"
               required
               rows={4}
+              maxLength={2000}
               value={form.message}
               onChange={(e) => setForm({ ...form, message: e.target.value })}
               className={`${inputClass} resize-none`}
               placeholder="Décrivez votre projet, l'occasion, la quantité approximative…"
             />
+            <div className="flex items-start justify-between gap-4">
+              {errors.message ? (
+                <p className="text-[11px] tracking-wide text-red-400">
+                  {errors.message}
+                </p>
+              ) : (
+                <span />
+              )}
+              <p className="text-[11px] text-zinc-400 tabular-nums shrink-0">
+                {form.message.length} / 2000
+              </p>
+            </div>
           </div>
 
-          {status === 'error' && (
-            <p className="text-sm text-red-500">
-              Une erreur est survenue. Veuillez réessayer ou nous écrire
-              directement à{' '}
-              <a
-                href="mailto:info@papeterieanglaise.com"
-                className="underline underline-offset-2"
-              >
-                info@papeterieanglaise.com
-              </a>
-              .
-            </p>
+          {errors.root && (
+            <div className="border-l-2 border-red-300 pl-4">
+              <p className="text-sm text-zinc-500 leading-relaxed">
+                {errors.root}{' '}
+                <a
+                  href="mailto:info@papeterieanglaise.com"
+                  className="text-zinc-900 underline underline-offset-2 hover:text-zinc-600 transition-colors"
+                >
+                  info@papeterieanglaise.com
+                </a>
+              </p>
+            </div>
           )}
 
-          <div className="animate-in mt-18">
+          <div className="animate-in mt-2">
             <button
               type="submit"
               disabled={status === 'loading'}
