@@ -13,14 +13,15 @@ export default function PolitiqueDeConfidentialitePage() {
   return (
     <main className="min-h-[90vh] bg-zinc-50">
       <div className="max-w-[860px] mx-auto px-6 md:px-10 pt-16 pb-24 md:pt-24 md:pb-32">
-
         {/* En-tête */}
         <div className="mb-14 border-b border-zinc-100 pb-10">
           <p className="text-[10px] tracking-[0.25em] uppercase text-zinc-400 mb-4">
             Papeterie Anglaise
           </p>
           <h1 className="font-serif text-4xl md:text-5xl text-zinc-950 tracking-tight leading-tight mb-5">
-            Politique de<br />confidentialité
+            Politique de
+            <br />
+            confidentialité
           </h1>
           <p className="text-sm text-zinc-400">
             Dernière mise à jour : {LAST_UPDATE}
@@ -28,7 +29,6 @@ export default function PolitiqueDeConfidentialitePage() {
         </div>
 
         <div className="flex flex-col gap-12 text-zinc-600 text-sm leading-relaxed">
-
           {/* 1 */}
           <section>
             <SectionTitle index="01" title="Responsable du traitement" />
@@ -76,24 +76,24 @@ export default function PolitiqueDeConfidentialitePage() {
                 items={[
                   'NID — préférences Google',
                   '_Secure-OSID, OSID — authentification de session',
-                  '1P_JAR, CONSENT — mesure d'audience et publicité Google',
+                  "1P_JAR, CONSENT — mesure d\'audience et publicité Google",
                 ]}
               />
               <DataBlock
                 label="Sentry — monitoring des erreurs"
                 items={[
                   'User-agent du navigateur',
-                  'URL de la page au moment de l'erreur',
-                  'Contexte technique de l'erreur (sans données personnelles intentionnelles)',
+                  "URL de la page au moment de l'erreur",
+                  "Contexte technique de l'erreur (sans données personnelles intentionnelles)",
                 ]}
               />
               <DataBlock
                 label="Umami Analytics — statistiques de visite"
                 items={[
                   'Pages visitées (anonymisées)',
-                  'Pays d'origine (pays uniquement)',
-                  'Type d'appareil et navigateur (agrégés)',
-                  'Aucun cookie n'est déposé — aucune donnée personnelle identifiable',
+                  "Pays d'origine (pays uniquement)",
+                  "Type d'appareil et navigateur (agrégés)",
+                  "Aucun cookie n'est déposé — aucune donnée personnelle identifiable",
                 ]}
               />
             </div>
@@ -173,8 +173,8 @@ export default function PolitiqueDeConfidentialitePage() {
               />
             </div>
             <p className="mt-4 text-zinc-400 text-xs leading-relaxed">
-              Les transferts vers les États-Unis s'effectuent dans le cadre du
-              Data Privacy Framework (DPF) ou de clauses contractuelles types
+              Les transferts vers les États-Unis s&#39;effectuent dans le cadre
+              du Data Privacy Framework (DPF) ou de clauses contractuelles types
               approuvées par la Commission européenne.
             </p>
           </section>
@@ -188,18 +188,30 @@ export default function PolitiqueDeConfidentialitePage() {
             </p>
             <ul className="flex flex-col gap-2 pl-5">
               {[
-                ['Droit d'accès', 'obtenir une copie de vos données'],
+                ["Droit d'accès", 'obtenir une copie de vos données'],
                 ['Droit de rectification', 'corriger des données inexactes'],
-                ['Droit à l'effacement', 'demander la suppression de vos données'],
-                ['Droit d'opposition', 'vous opposer à un traitement basé sur l'intérêt légitime'],
-                ['Droit à la portabilité', 'recevoir vos données dans un format structuré'],
-                ['Retrait du consentement', 'retirer à tout moment votre consentement aux cookies Google Maps via la bannière en bas de page'],
+                [
+                  "Droit à l'effacement",
+                  'demander la suppression de vos données',
+                ],
+                [
+                  "Droit d'opposition",
+                  "vous opposer à un traitement basé sur l'intérêt légitime",
+                ],
+                [
+                  'Droit à la portabilité',
+                  'recevoir vos données dans un format structuré',
+                ],
+                [
+                  'Retrait du consentement',
+                  'retirer à tout moment votre consentement aux cookies Google Maps via la bannière en bas de page',
+                ],
               ].map(([right, desc]) => (
                 <li key={right} className="flex gap-2">
                   <span className="text-zinc-300 mt-1 shrink-0">—</span>
                   <span>
-                    <span className="text-zinc-800 font-medium">{right}</span>
-                    {' '}:{' '}{desc}
+                    <span className="text-zinc-800 font-medium">{right}</span> :{' '}
+                    {desc}
                   </span>
                 </li>
               ))}
@@ -212,7 +224,7 @@ export default function PolitiqueDeConfidentialitePage() {
               >
                 info@papeterieanglaise.com
               </a>
-              . Nous répondrons dans un délai d'un mois.
+              . Nous répondrons dans un délai d&#39;un mois.
             </p>
           </section>
 
@@ -221,8 +233,8 @@ export default function PolitiqueDeConfidentialitePage() {
             <SectionTitle index="07" title="Droit de réclamation" />
             <p>
               Si vous estimez que le traitement de vos données personnelles
-              contrevient au RGPD, vous avez le droit d'introduire une
-              réclamation auprès de l'
+              contrevient au RGPD, vous avez le droit d&#39;introduire une
+              réclamation auprès de l&#39;
               <strong className="text-zinc-800 font-medium">
                 Autorité de Protection des Données (APD)
               </strong>{' '}
@@ -249,12 +261,11 @@ export default function PolitiqueDeConfidentialitePage() {
             <p>
               Vous pouvez modifier votre choix à tout moment en vidant les
               données de votre navigateur (localStorage), ou en contactant notre
-              équipe. Par défaut, aucun cookie Google n'est déposé tant que vous
-              n'avez pas donné votre consentement via la bannière présente sur ce
-              site.
+              équipe. Par défaut, aucun cookie Google n&#39;est déposé tant que
+              vous n&#39;avez pas donné votre consentement via la bannière
+              présente sur ce site.
             </p>
           </section>
-
         </div>
       </div>
     </main>
@@ -265,8 +276,8 @@ export default function PolitiqueDeConfidentialitePage() {
 
 function SectionTitle({ index, title }: { index: string; title: string }) {
   return (
-    <div className="flex items-baseline gap-4 mb-5">
-      <span className="text-[10px] tracking-[0.2em] text-zinc-300 shrink-0">
+    <div className="flex flex-col gap-1 mb-5">
+      <span className="text-[11px] tracking-[0.2em] uppercase text-zinc-400 font-medium">
         {index}
       </span>
       <h2 className="font-serif text-xl md:text-2xl text-zinc-900">{title}</h2>

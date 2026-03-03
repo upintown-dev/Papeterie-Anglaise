@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Mentions Légales',
@@ -9,28 +10,25 @@ export const metadata: Metadata = {
 
 const LAST_UPDATE = '3 mars 2026';
 
-// ⚠️  Remplacer [HÉBERGEUR] par les informations réelles de votre hébergeur
-//     (nom, adresse, téléphone, site web) avant la mise en production.
 const HEBERGEUR = {
-  nom: '[Nom de l'hébergeur]',
-  adresse: '[Adresse de l'hébergeur]',
-  ville: '[Ville, Code postal, Pays]',
-  telephone: '[Téléphone]',
-  site: '[Site web]',
+  nom: 'Upintown',
+  adresse: 'Kerkedelle 51A, Woluwe-Saint-Lambert',
+  ville: 'Bruxelles, Belgique',
+  telephone: '0456972848',
+  site: 'https://upintown.dev',
 };
 
 export default function MentionsLegalesPage() {
   return (
     <main className="min-h-[90vh] bg-zinc-50">
       <div className="max-w-[860px] mx-auto px-6 md:px-10 pt-16 pb-24 md:pt-24 md:pb-32">
-
         {/* En-tête */}
         <div className="mb-14 border-b border-zinc-100 pb-10">
           <p className="text-[10px] tracking-[0.25em] uppercase text-zinc-400 mb-4">
             Papeterie Anglaise
           </p>
           <h1 className="font-serif text-4xl md:text-5xl text-zinc-950 tracking-tight leading-tight mb-5">
-            Mentions<br />légales
+            Mentions légales
           </h1>
           <p className="text-sm text-zinc-400">
             Dernière mise à jour : {LAST_UPDATE}
@@ -38,7 +36,6 @@ export default function MentionsLegalesPage() {
         </div>
 
         <div className="flex flex-col gap-12 text-zinc-600 text-sm leading-relaxed">
-
           {/* 1 — Éditeur */}
           <section>
             <SectionTitle index="01" title="Éditeur du site" />
@@ -78,12 +75,12 @@ export default function MentionsLegalesPage() {
             <p>
               La responsable de la publication est la Papeterie Anglaise,
               joignable à{' '}
-              <a
+              <Link
                 href="mailto:info@papeterieanglaise.com"
                 className="text-zinc-800 underline underline-offset-2 hover:text-zinc-950 transition-colors"
               >
                 info@papeterieanglaise.com
-              </a>
+              </Link>
               .
             </p>
           </section>
@@ -105,7 +102,7 @@ export default function MentionsLegalesPage() {
           <section>
             <SectionTitle index="04" title="Propriété intellectuelle" />
             <p className="mb-3">
-              L'ensemble du contenu de ce site (textes, photographies,
+              L&#39;ensemble du contenu de ce site (textes, photographies,
               illustrations, logos, mise en page) est la propriété exclusive de
               la Papeterie Anglaise ou de ses partenaires, et est protégé par
               les lois belges et internationales relatives à la propriété
@@ -115,7 +112,7 @@ export default function MentionsLegalesPage() {
               Toute reproduction, représentation, modification, publication,
               adaptation ou exploitation de tout ou partie des éléments du site,
               quel que soit le moyen ou le procédé utilisé, est interdite sans
-              l'autorisation écrite préalable de la Papeterie Anglaise.
+              l&#39;autorisation écrite préalable de la Papeterie Anglaise.
             </p>
           </section>
 
@@ -125,16 +122,16 @@ export default function MentionsLegalesPage() {
             <p>
               Le traitement des données personnelles des visiteurs est régi par
               notre{' '}
-              <a
+              <Link
                 href="/politique-de-confidentialite"
                 className="text-zinc-800 underline underline-offset-2 hover:text-zinc-950 transition-colors"
               >
                 Politique de confidentialité
-              </a>
+              </Link>
               , conformément au Règlement général sur la protection des données
               (RGPD — UE 2016/679) et à la loi belge du 30 juillet 2018 relative
-              à la protection des personnes physiques à l'égard des traitements
-              de données à caractère personnel.
+              à la protection des personnes physiques à l&#39;égard des
+              traitements de données à caractère personnel.
             </p>
           </section>
 
@@ -143,13 +140,13 @@ export default function MentionsLegalesPage() {
             <SectionTitle index="06" title="Liens hypertextes" />
             <p className="mb-3">
               Le site peut contenir des liens vers des sites tiers. La Papeterie
-              Anglaise n'exerce aucun contrôle sur ces sites et décline toute
-              responsabilité quant à leur contenu ou à leur politique de
+              Anglaise n&#39;exerce aucun contrôle sur ces sites et décline
+              toute responsabilité quant à leur contenu ou à leur politique de
               confidentialité.
             </p>
             <p>
               La création de liens hypertextes vers ce site est autorisée sous
-              réserve de ne pas porter atteinte à l'image de la Papeterie
+              réserve de ne pas porter atteinte à l&#39;image de la Papeterie
               Anglaise.
             </p>
           </section>
@@ -160,10 +157,9 @@ export default function MentionsLegalesPage() {
             <p>
               Le présent site et les présentes mentions légales sont soumis au
               droit belge. Tout litige sera soumis à la compétence exclusive des
-              tribunaux de l'arrondissement judiciaire de Bruxelles.
+              tribunaux de l&#39;arrondissement judiciaire de Bruxelles.
             </p>
           </section>
-
         </div>
       </div>
     </main>
@@ -174,8 +170,8 @@ export default function MentionsLegalesPage() {
 
 function SectionTitle({ index, title }: { index: string; title: string }) {
   return (
-    <div className="flex items-baseline gap-4 mb-5">
-      <span className="text-[10px] tracking-[0.2em] text-zinc-300 shrink-0">
+    <div className="flex flex-col gap-1 mb-5">
+      <span className="text-[11px] tracking-[0.2em] uppercase text-zinc-400 font-medium">
         {index}
       </span>
       <h2 className="font-serif text-xl md:text-2xl text-zinc-900">{title}</h2>
@@ -204,12 +200,12 @@ function InfoRow({
     <div className="grid grid-cols-[140px_1fr] gap-4">
       <span className="text-zinc-400 shrink-0">{label}</span>
       {href ? (
-        <a
+        <Link
           href={href}
           className="text-zinc-700 underline underline-offset-2 hover:text-zinc-900 transition-colors"
         >
           {value}
-        </a>
+        </Link>
       ) : (
         <span className="text-zinc-700">{value}</span>
       )}
