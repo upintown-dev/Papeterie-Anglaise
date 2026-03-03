@@ -280,7 +280,7 @@ export function FooterContent({ categories }: FooterContentProps) {
               href="https://upintown.dev"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs text-zinc-300 hover:text-zinc-600 transition-colors duration-200"
+              className="text-xs text-zinc-500 hover:text-black transition-colors duration-200"
             >
               Site réalisé par Upintown.dev
             </a>
