@@ -7,6 +7,7 @@ import { unstable_cache } from 'next/cache';
 import { getPayload } from 'payload';
 import config from '@/payload.config';
 import type { Product } from '@/payload-types';
+import type { Where } from 'payload';
 import { PRODUCTS_PER_PAGE } from './constants';
 
 export { PRODUCTS_PER_PAGE } from './constants';
@@ -40,7 +41,7 @@ export function getProducts(
   const hasCategory = Boolean(categoryId && !Number.isNaN(Number(categoryId)));
   const hasSearch = Boolean(search?.trim());
 
-  const where =
+  const where: Where | undefined =
     hasCategory && hasSearch
       ? {
           and: [
