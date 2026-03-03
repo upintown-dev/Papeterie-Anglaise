@@ -31,8 +31,8 @@ const footerServices = [
 
 const infoLinks = [
   { label: 'Contact', href: '/contact' },
-  { label: 'Mentions légales', href: '#' },
-  { label: 'Politique de confidentialité', href: '#' },
+  { label: 'Mentions légales', href: '/mentions-legales' },
+  { label: 'Politique de confidentialité', href: '/politique-de-confidentialite' },
 ];
 
 export function FooterContent({ categories }: FooterContentProps) {
@@ -256,13 +256,39 @@ export function FooterContent({ categories }: FooterContentProps) {
         {/* Bottom bar */}
         <div
           ref={bottomRef}
-          className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-t border-zinc-100 pt-8"
+          className="grid grid-cols-1 md:grid-cols-3 items-center gap-4 border-t border-zinc-100 pt-8"
         >
+          {/* Copyright — gauche */}
           <p className="text-xs text-zinc-400 font-light">
-            &copy; {new Date().getFullYear()} Papeterie Anglaise. Tous droits
-            réservés &nbsp;·&nbsp; BE 0403 526 532 &nbsp;·&nbsp; ERP
+            &copy; {new Date().getFullYear()} Papeterie Anglaise.
+            Tous droits réservés &nbsp;·&nbsp; BE 0403 526 532
           </p>
-          <div className="flex gap-6">
+
+          {/* Signature Upintown — centre */}
+          <div className="flex items-center justify-start md:justify-center gap-2">
+            <span className="text-[10px] tracking-[0.1em] text-zinc-300">
+              Conçu &amp; développé par
+            </span>
+            {/*
+              Pour remplacer ce texte par votre logo :
+              1. Déposez votre logo SVG dans public/images/upintown.svg
+              2. Remplacez le <a> ci-dessous par :
+                 <a href="https://upintown.dev" target="_blank" rel="noopener noreferrer">
+                   <Image src="/images/upintown.svg" alt="Upintown" width={80} height={16} className="h-4 w-auto opacity-40 hover:opacity-70 transition-opacity" />
+                 </a>
+            */}
+            <a
+              href="https://upintown.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[10px] tracking-[0.12em] uppercase text-zinc-400 hover:text-zinc-800 transition-colors duration-200"
+            >
+              Upintown.dev
+            </a>
+          </div>
+
+          {/* Liens légaux — droite */}
+          <div className="flex gap-6 md:justify-end">
             <Link
               href="/mentions-legales"
               className="text-xs text-zinc-400 hover:text-black transition-colors duration-200"
