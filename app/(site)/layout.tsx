@@ -23,9 +23,9 @@ const playfair = Playfair_Display({
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? 'https://papeterieanglaise.be';
 
-const defaultTitle = 'Papeterie Anglaise | Woluwe-Saint-Lambert, Bruxelles';
+const defaultTitle = 'Papeterie Anglaise | Papeterie Fine à Bruxelles';
 const defaultDescription =
-  'Votre papeterie fine à Woluwe-Saint-Lambert, Bruxelles. Carnets, stylos, fournitures de bureau et accessoires de qualité sélectionnés avec soin.';
+  'Votre boutique de papeterie fine à Woluwe-Saint-Lambert, Bruxelles. Impressions artisanales sur mesure depuis plus de 150 ans.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -53,6 +53,7 @@ export const metadata: Metadata = {
     canonical: SITE_URL,
   },
   openGraph: {
+    url: SITE_URL,
     type: 'website',
     locale: 'fr_BE',
     siteName: 'Papeterie Anglaise',
@@ -177,6 +178,8 @@ export default async function SiteLayout({
           }}
         />
         <meta name="apple-mobile-web-app-title" content="Papeterie Anglaise" />
+        <meta property="twitter:domain" content={new URL(SITE_URL).hostname} />
+        <meta property="twitter:url" content={SITE_URL} />
       </head>
       <body className="antialiased font-sans" suppressHydrationWarning>
         <Script
