@@ -137,10 +137,26 @@ export const Products: CollectionConfig = {
         {
           name: 'sku',
           type: 'text',
-          label: 'SKU',
-          required: true,
+          label: 'Référence (SKU)',
           admin: {
-            description: 'Unique product code for this variant',
+            description:
+              'Code de référence unique. Généré automatiquement si laissé vide.',
+          },
+          hooks: {
+            beforeValidate: [
+              ({ value, siblingData, data }) => {
+                if (value) return value;
+                const slug: string = data?.slug ?? 'produit';
+                const variantName: string = siblingData?.name ?? '';
+                const base = `${slug}-${variantName}`
+                  .toLowerCase()
+                  .normalize('NFD')
+                  .replace(/[\u0300-\u036f]/g, '')
+                  .replace(/[^a-z0-9]+/g, '-')
+                  .replace(/^-+|-+$/g, '');
+                return base;
+              },
+            ],
           },
         },
         {

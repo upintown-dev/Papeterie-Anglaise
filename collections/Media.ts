@@ -11,11 +11,25 @@ export const Media: CollectionConfig = {
     delete: ({ req: { user } }) =>
       ['admin', 'client'].includes(user?.role || ''),
   },
+  hooks: {
+    beforeChange: [
+      ({ data }) => {
+        if (!data.alt && data.filename) {
+          data.alt = (data.filename as string)
+            .replace(/\.[^/.]+$/, '')
+            .replace(/[-_]/g, ' ');
+        }
+        return data;
+      },
+    ],
+  },
   fields: [
     {
       name: 'alt',
       type: 'text',
-      required: true,
+      admin: {
+        description: 'Texte alternatif pour l\'accessibilité. Généré automatiquement depuis le nom de fichier si laissé vide.',
+      },
     },
   ],
   upload: {

@@ -22,7 +22,7 @@ const PICSUM = (seed: string) =>
 async function fetchImage(
   payload: Awaited<ReturnType<typeof getPayload>>,
   seed: string,
-  alt: string,
+  alt?: string,
 ): Promise<{ id: number }> {
   const url = PICSUM(seed);
   const res = await fetch(url);
@@ -31,7 +31,7 @@ async function fetchImage(
   const filename = `${seed}.jpg`;
   return payload.create({
     collection: 'media',
-    data: { alt },
+    data: { alt: alt ?? seed.replace(/[-_]/g, ' ') },
     file: {
       data: buffer,
       mimetype: 'image/jpeg',
@@ -169,7 +169,7 @@ async function main(): Promise<void> {
   // ── 4. Produits ──────────────────────────────────────────────
   console.log('📦 Création des produits…');
 
-  type Variant = { name: string; sku: string; price: number; isDefault: boolean };
+  type Variant = { name: string; price: number; isDefault: boolean };
   type ProductInput = {
     name: string;
     slug: string;
@@ -193,9 +193,9 @@ async function main(): Promise<void> {
       hasVariants: true,
       price: 18.5,
       variants: [
-        { name: 'Format A6 — 96 pages', sku: 'CAR-A6-001', price: 18.5, isDefault: true },
-        { name: 'Format A5 — 160 pages', sku: 'CAR-A5-001', price: 24.0, isDefault: false },
-        { name: 'Format A4 — 192 pages', sku: 'CAR-A4-001', price: 32.0, isDefault: false },
+        { name: 'Format A6 — 96 pages', price: 18.5, isDefault: true },
+        { name: 'Format A5 — 160 pages', price: 24.0, isDefault: false },
+        { name: 'Format A4 — 192 pages', price: 32.0, isDefault: false },
       ],
     },
     {
@@ -221,9 +221,9 @@ async function main(): Promise<void> {
       hasVariants: true,
       price: 62.0,
       variants: [
-        { name: 'Cuir noir — A5', sku: 'CUI-NOI-A5', price: 62.0, isDefault: true },
-        { name: 'Cuir havane — A5', sku: 'CUI-HAV-A5', price: 62.0, isDefault: false },
-        { name: 'Cuir cognac — A5', sku: 'CUI-COG-A5', price: 62.0, isDefault: false },
+        { name: 'Cuir noir — A5', price: 62.0, isDefault: true },
+        { name: 'Cuir havane — A5', price: 62.0, isDefault: false },
+        { name: 'Cuir cognac — A5', price: 62.0, isDefault: false },
       ],
     },
 
@@ -251,10 +251,10 @@ async function main(): Promise<void> {
       hasVariants: true,
       price: 78.0,
       variants: [
-        { name: 'Plume extra-fine (EF)', sku: 'STY-PIS-EF', price: 78.0, isDefault: false },
-        { name: 'Plume fine (F)', sku: 'STY-PIS-F', price: 78.0, isDefault: true },
-        { name: 'Plume medium (M)', sku: 'STY-PIS-M', price: 78.0, isDefault: false },
-        { name: 'Plume large (B)', sku: 'STY-PIS-B', price: 82.0, isDefault: false },
+        { name: 'Plume extra-fine (EF)', price: 78.0, isDefault: false },
+        { name: 'Plume fine (F)', price: 78.0, isDefault: true },
+        { name: 'Plume medium (M)', price: 78.0, isDefault: false },
+        { name: 'Plume large (B)', price: 82.0, isDefault: false },
       ],
     },
     {
@@ -282,9 +282,9 @@ async function main(): Promise<void> {
       hasVariants: true,
       price: 16.0,
       variants: [
-        { name: 'Format A5 — 100 feuilles', sku: 'VEL-IVO-A5', price: 16.0, isDefault: true },
-        { name: 'Format A4 — 100 feuilles', sku: 'VEL-IVO-A4', price: 22.0, isDefault: false },
-        { name: 'Format A4 — 250 feuilles', sku: 'VEL-IVO-A4-250', price: 48.0, isDefault: false },
+        { name: 'Format A5 — 100 feuilles', price: 16.0, isDefault: true },
+        { name: 'Format A4 — 100 feuilles', price: 22.0, isDefault: false },
+        { name: 'Format A4 — 250 feuilles', price: 48.0, isDefault: false },
       ],
     },
     {
@@ -307,9 +307,9 @@ async function main(): Promise<void> {
       hasVariants: true,
       price: 14.0,
       variants: [
-        { name: 'Format C6 — 25 pièces', sku: 'ENV-SOI-C6', price: 14.0, isDefault: true },
-        { name: 'Format C5 — 25 pièces', sku: 'ENV-SOI-C5', price: 18.0, isDefault: false },
-        { name: 'Format DL — 25 pièces', sku: 'ENV-SOI-DL', price: 16.0, isDefault: false },
+        { name: 'Format C6 — 25 pièces', price: 14.0, isDefault: true },
+        { name: 'Format C5 — 25 pièces', price: 18.0, isDefault: false },
+        { name: 'Format DL — 25 pièces', price: 16.0, isDefault: false },
       ],
     },
 
@@ -324,10 +324,10 @@ async function main(): Promise<void> {
       hasVariants: true,
       price: 12.0,
       variants: [
-        { name: 'Noir profond (×10)', sku: 'CIRE-NOI-10', price: 12.0, isDefault: true },
-        { name: 'Rouge bordeaux (×10)', sku: 'CIRE-BOR-10', price: 12.0, isDefault: false },
-        { name: 'Or champagne (×10)', sku: 'CIRE-OR-10', price: 14.0, isDefault: false },
-        { name: 'Ivoire nacré (×10)', sku: 'CIRE-IVO-10', price: 14.0, isDefault: false },
+        { name: 'Noir profond (×10)', price: 12.0, isDefault: true },
+        { name: 'Rouge bordeaux (×10)', price: 12.0, isDefault: false },
+        { name: 'Or champagne (×10)', price: 14.0, isDefault: false },
+        { name: 'Ivoire nacré (×10)', price: 14.0, isDefault: false },
       ],
     },
     {
@@ -362,8 +362,8 @@ async function main(): Promise<void> {
       hasVariants: true,
       price: 52.0,
       variants: [
-        { name: 'Format de poche (A6)', sku: 'AGE-CUI-A6', price: 52.0, isDefault: false },
-        { name: 'Format standard (A5)', sku: 'AGE-CUI-A5', price: 68.0, isDefault: true },
+        { name: 'Format de poche (A6)', price: 52.0, isDefault: false },
+        { name: 'Format standard (A5)', price: 68.0, isDefault: true },
       ],
     },
     {
