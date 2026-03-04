@@ -77,7 +77,10 @@ export function FooterContent({ categories }: FooterContentProps) {
     >
       <div className="container mx-auto px-6 md:px-10 max-w-[1440px]">
         {/* Brand headline */}
-        <div ref={brandRef} className="mb-12 border-b border-zinc-100 pb-12 opacity-0">
+        <div
+          ref={brandRef}
+          className="mb-12 border-b border-zinc-100 pb-12 opacity-0"
+        >
           <p className="text-[11px] tracking-[0.3em] uppercase text-zinc-400 mb-5">
             Bruxelles &mdash; Depuis 1870
           </p>
