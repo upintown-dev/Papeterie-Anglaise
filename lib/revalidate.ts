@@ -3,7 +3,7 @@ import { revalidateTag } from 'next/cache';
 /** Invalidates all cached product queries immediately. */
 export function revalidateProducts(): void {
   try {
-    revalidateTag('products');
+    revalidateTag('products', 'max');
   } catch {
     // No-op outside of Next.js request context (e.g. seed scripts)
   }
@@ -15,8 +15,8 @@ export function revalidateProducts(): void {
  */
 export function revalidateCategories(): void {
   try {
-    revalidateTag('categories');
-    revalidateTag('products');
+    revalidateTag('categories', 'max');
+    revalidateTag('products', 'max');
   } catch {
     // No-op outside of Next.js request context (e.g. seed scripts)
   }
