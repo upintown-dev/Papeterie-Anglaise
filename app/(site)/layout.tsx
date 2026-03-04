@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     description: defaultDescription,
     images: [
       {
-        url: '/og-default.jpg',
+        url: '/og-default.png',
         width: 1200,
         height: 630,
         alt: 'Papeterie Anglaise – Woluwe-Saint-Lambert, Bruxelles',
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: defaultTitle,
     description: defaultDescription,
-    images: ['/og-default.jpg'],
+    images: ['/og-default.png'],
   },
   robots: {
     index: true,
@@ -108,7 +108,7 @@ const localBusinessSchema = {
   email: 'info@papeterieanglaise.com',
   foundingDate: '1870',
   priceRange: '€€',
-  image: `${SITE_URL}/og-default.jpg`,
+  image: `${SITE_URL}/og-default.png`,
   logo: `${SITE_URL}/images/logo.svg`,
   address: {
     '@type': 'PostalAddress',
