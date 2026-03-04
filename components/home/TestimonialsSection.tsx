@@ -58,8 +58,8 @@ export function TestimonialsSection() {
         : [];
       if (!header || !cards.length) return;
 
-      gsap.set(header, { opacity: 0, y: 24 });
-      gsap.set(cards, { opacity: 0, y: 32 });
+      gsap.set(header, { y: 24 });
+      gsap.set(cards, { y: 32 });
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -89,7 +89,7 @@ export function TestimonialsSection() {
         {/* Header */}
         <div
           ref={headerRef}
-          className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12 lg:mb-16"
+          className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12 lg:mb-16 opacity-0"
         >
           <div className="flex flex-col gap-3">
             <p className="text-[11px] tracking-[0.25em] uppercase text-zinc-400 font-semibold">
@@ -139,7 +139,7 @@ export function TestimonialsSection() {
           {reviews.map((review) => (
             <article
               key={review.name}
-              className="flex flex-col gap-6 p-8 lg:p-10 bg-zinc-50 hover:bg-white transition-colors duration-500"
+              className="flex flex-col gap-6 p-8 lg:p-10 bg-zinc-50 hover:bg-white transition-colors duration-500 opacity-0"
             >
               <Stars />
 

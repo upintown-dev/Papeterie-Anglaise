@@ -8,22 +8,26 @@ interface CookieConsentContextType {
   consent: ConsentState;
   accept: () => void;
   reject: () => void;
+  mounted: boolean;
 }
 
 const CookieConsentContext = createContext<CookieConsentContextType>({
   consent: null,
   accept: () => {},
   reject: () => {},
+  mounted: false,
 });
 
 export function CookieConsentProvider({ children }: { children: ReactNode }) {
   const [consent, setConsent] = useState<ConsentState>(null);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const stored = localStorage.getItem('cookie-consent') as ConsentState;
     if (stored === 'accepted' || stored === 'rejected') {
       setConsent(stored);
     }
+    setMounted(true);
   }, []);
 
   const accept = () => {
@@ -37,7 +41,7 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <CookieConsentContext.Provider value={{ consent, accept, reject }}>
+    <CookieConsentContext.Provider value={{ consent, accept, reject, mounted }}>
       {children}
     </CookieConsentContext.Provider>
   );

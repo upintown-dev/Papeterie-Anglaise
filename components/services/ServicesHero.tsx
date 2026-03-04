@@ -15,7 +15,7 @@ export function ServicesHero() {
     () => {
       if (textRef.current) {
         const children = Array.from(textRef.current.children) as HTMLElement[];
-        gsap.set(children, { opacity: 0, y: 18 });
+        gsap.set(children, { y: 18 });
         gsap.to(children, {
           opacity: 1,
           y: 0,
@@ -52,26 +52,26 @@ export function ServicesHero() {
         <div className="grid grid-cols-1 lg:grid-cols-[45%_55%] gap-10 lg:gap-14 items-center">
           {/* Text column */}
           <div ref={textRef} className="flex flex-col gap-7 order-2 lg:order-1">
-            <p className="text-[14px] tracking-[0.28em] uppercase text-zinc-400">
+            <p className="text-[14px] tracking-[0.28em] uppercase text-zinc-400 opacity-0">
               Papeterie Artisanale · Bruxelles · Depuis 1870
             </p>
 
             <h1
-              className="font-serif tracking-tight leading-[0.94] text-zinc-950"
+              className="font-serif tracking-tight leading-[0.94] text-zinc-950 opacity-0"
               style={{ fontSize: 'clamp(3rem, 7.5vw, 6rem)' }}
             >
               L&apos;impression
               <br />à l&apos;état pur
             </h1>
 
-            <p className="text-zinc-500 leading-relaxed max-w-[420px]">
+            <p className="text-zinc-500 leading-relaxed max-w-[420px] opacity-0">
               De la première idée à la pièce finale, notre atelier bruxellois
               met à votre disposition des techniques artisanales et un regard
               attentif sur chaque détail.
             </p>
 
             {/* CTAs */}
-            <div className="flex flex-wrap gap-3 pt-1">
+            <div className="flex flex-wrap gap-3 pt-1 opacity-0">
               <HeroButton
                 href="/contact"
                 label="Démarrer un projet"
@@ -83,7 +83,7 @@ export function ServicesHero() {
           {/* Image column — hidden on mobile, visible on tablet and up */}
           <div
             ref={imageRef}
-            className="hidden md:block order-1 lg:order-2 relative aspect-4/5 lg:aspect-auto lg:h-[620px] rounded-3xl overflow-hidden bg-zinc-100"
+            className="hidden md:block order-1 lg:order-2 relative aspect-4/5 lg:aspect-auto lg:h-[620px] rounded-3xl overflow-hidden bg-zinc-100 opacity-0"
           >
             <Image
               fill

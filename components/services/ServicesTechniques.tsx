@@ -63,7 +63,7 @@ export function ServicesTechniques() {
       <div
         id="techniques"
         ref={headerRef}
-        className="py-20 md:py-24 border-t border-zinc-200"
+        className="py-20 md:py-24 border-t border-zinc-200 opacity-0"
       >
         <div className="max-w-[1440px] mx-auto px-6 md:px-10">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-10">
@@ -98,7 +98,7 @@ export function ServicesTechniques() {
               ref={(el) => {
                 rowRefs.current[i] = el;
               }}
-              className="grid grid-cols-1 lg:grid-cols-2"
+              className="grid grid-cols-1 lg:grid-cols-2 opacity-0"
             >
               {/* Image panel */}
               <div

@@ -28,8 +28,8 @@ export function BrandsSection() {
       const image = imageRef.current;
       if (!overline || !heading || !body || !link || !image) return;
 
-      gsap.set([overline, heading, body, link], { opacity: 0, y: 24 });
-      gsap.set(image, { opacity: 0, scale: 0.97 });
+      gsap.set([overline, heading, body, link], { y: 24 });
+      gsap.set(image, { scale: 0.97 });
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -63,7 +63,7 @@ export function BrandsSection() {
         <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-8 lg:gap-0 items-center overflow-hidden">
           <div
             ref={imageRef}
-            className="relative aspect-4/5 sm:aspect-video lg:aspect-auto lg:min-h-[700px] w-full overflow-hidden rounded-2xl lg:rounded-none lg:order-last"
+            className="relative aspect-4/5 sm:aspect-video lg:aspect-auto lg:min-h-[700px] w-full overflow-hidden rounded-2xl lg:rounded-none lg:order-last opacity-0"
           >
             <Image
               fill
@@ -79,14 +79,14 @@ export function BrandsSection() {
             <div className="space-y-6 lg:space-y-8">
               <p
                 ref={overlineRef}
-                className="text-[12px] lg:text-[14px] tracking-[0.3em] uppercase text-zinc-400"
+                className="text-[12px] lg:text-[14px] tracking-[0.3em] uppercase text-zinc-400 opacity-0"
               >
                 Nos partenaires
               </p>
 
               <h2
                 ref={headingRef}
-                className="font-serif text-3xl md:text-4xl xl:text-5xl leading-[1.15] tracking-tight text-zinc-900"
+                className="font-serif text-3xl md:text-4xl xl:text-5xl leading-[1.15] tracking-tight text-zinc-900 opacity-0"
               >
                 Des marques d&apos;exception,
                 <br className="hidden sm:block" /> choisies avec exigence
@@ -94,14 +94,14 @@ export function BrandsSection() {
 
               <p
                 ref={bodyRef}
-                className="text-zinc-500 text-base lg:text-lg leading-relaxed max-w-prose"
+                className="text-zinc-500 text-base lg:text-lg leading-relaxed max-w-prose opacity-0"
               >
                 Depuis plus de 150 ans, nous sélectionnons nos fournisseurs avec
                 la même rigueur que celle que nous appliquons à notre propre
                 métier.
               </p>
 
-              <div ref={linkRef}>
+              <div ref={linkRef} className="opacity-0">
                 <Link
                   href="/produits"
                   className="group inline-flex items-center gap-3 text-[11px] tracking-[0.2em] uppercase font-medium text-zinc-800 hover:text-black transition-colors"

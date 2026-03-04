@@ -64,8 +64,8 @@ export function HeroSection({ products }: HeroSectionProps) {
       if (!img1 || !img2 || !img3 || !overline || !heading || !body || !cta)
         return;
 
-      gsap.set([overline, heading, body, cta], { opacity: 0, y: 28 });
-      gsap.set([img1, img2, img3], { opacity: 0, scale: 0.92 });
+      gsap.set([overline, heading, body, cta], { y: 28 });
+      gsap.set([img1, img2, img3], { scale: 0.92 });
 
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
@@ -123,7 +123,7 @@ export function HeroSection({ products }: HeroSectionProps) {
                     ? `/produits/${activeProduct.slug}`
                     : '/produits'
                 }
-                className="group relative col-[1/3] row-[1/3] overflow-hidden rounded-[4vw] bg-zinc-200 md:rounded-[3vw] lg:rounded-[1.5vw] xl:rounded-2xl"
+                className="group relative col-[1/3] row-[1/3] overflow-hidden rounded-[4vw] bg-zinc-200 md:rounded-[3vw] lg:rounded-[1.5vw] xl:rounded-2xl opacity-0"
               >
                 {products.length > 0 ? (
                   products.map((product, i) => (
@@ -168,7 +168,7 @@ export function HeroSection({ products }: HeroSectionProps) {
               {/* ── Image 2 — Static, hover only ── */}
               <div
                 ref={image2Ref}
-                className="group relative col-[3/5] row-[2/3] overflow-hidden rounded-[4vw] bg-zinc-100 md:rounded-[3vw] lg:rounded-[1.5vw] xl:rounded-2xl"
+                className="group relative col-[3/5] row-[2/3] overflow-hidden rounded-[4vw] bg-zinc-100 md:rounded-[3vw] lg:rounded-[1.5vw] xl:rounded-2xl opacity-0"
               >
                 <Image
                   fill
@@ -184,7 +184,7 @@ export function HeroSection({ products }: HeroSectionProps) {
               <Link
                 ref={image3Ref}
                 href="/services"
-                className="group relative col-[2/4] row-[3/4] overflow-hidden rounded-[4vw] bg-zinc-300 md:rounded-[3vw] lg:rounded-[1.5vw] xl:rounded-2xl"
+                className="group relative col-[2/4] row-[3/4] overflow-hidden rounded-[4vw] bg-zinc-300 md:rounded-[3vw] lg:rounded-[1.5vw] xl:rounded-2xl opacity-0"
               >
                 <Image
                   fill
@@ -211,13 +211,13 @@ export function HeroSection({ products }: HeroSectionProps) {
           <div className="flex flex-col gap-6">
             <p
               ref={overlineRef}
-              className="text-[14px] tracking-[0.25em] uppercase text-zinc-400"
+              className="text-[14px] tracking-[0.25em] uppercase text-zinc-400 opacity-0"
             >
               Bruxelles — Depuis 1870
             </p>
             <h1
               ref={headingRef}
-              className="font-serif text-5xl text-black leading-tight tracking-tight lg:text-6xl xl:text-[5rem]"
+              className="font-serif text-5xl text-black leading-tight tracking-tight lg:text-6xl xl:text-[5rem] opacity-0"
             >
               L&apos;art de l&apos;impression,
               <br />
@@ -226,13 +226,13 @@ export function HeroSection({ products }: HeroSectionProps) {
           </div>
           <p
             ref={bodyRef}
-            className="text-lg text-zinc-500 leading-relaxed lg:text-xl"
+            className="text-lg text-zinc-500 leading-relaxed lg:text-xl opacity-0"
           >
             Une papeterie artisanale au service de vos moments les plus
             importants. Du faire-part à la carte de visite, chaque pièce est
             façonnée avec soin.
           </p>
-          <div ref={ctaRef} className="flex flex-wrap gap-4">
+          <div ref={ctaRef} className="flex flex-wrap gap-4 opacity-0">
             <HeroButton
               href="/services"
               label="Nos services"

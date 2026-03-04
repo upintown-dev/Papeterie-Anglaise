@@ -77,7 +77,7 @@ export function ServicesDomains() {
         {/* Header */}
         <div
           ref={headerRef}
-          className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-14"
+          className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-14 opacity-0"
         >
           <div>
             <p className="text-[10px] tracking-[0.25em] uppercase text-zinc-400 mb-4">
@@ -102,7 +102,7 @@ export function ServicesDomains() {
             ref={(el) => {
               cardsRef.current[0] = el;
             }}
-            className="group rounded-3xl overflow-hidden bg-white border border-zinc-100 lg:col-span-2"
+            className="group rounded-3xl overflow-hidden bg-white border border-zinc-100 lg:col-span-2 opacity-0"
           >
             <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr] h-full">
               {/* Content */}
@@ -148,7 +148,7 @@ export function ServicesDomains() {
             ref={(el) => {
               cardsRef.current[1] = el;
             }}
-            className="group flex flex-col rounded-3xl overflow-hidden bg-white border border-zinc-100"
+            className="group flex flex-col rounded-3xl overflow-hidden bg-white border border-zinc-100 opacity-0"
           >
             {/* Image */}
             <div className="relative overflow-hidden aspect-4/3">
@@ -191,7 +191,7 @@ export function ServicesDomains() {
             ref={(el) => {
               cardsRef.current[2] = el;
             }}
-            className="group rounded-3xl overflow-hidden bg-white border border-zinc-100 lg:col-span-3 flex flex-col lg:flex-row"
+            className="group rounded-3xl overflow-hidden bg-white border border-zinc-100 lg:col-span-3 flex flex-col lg:flex-row opacity-0"
           >
             {/* Content (left side on desktop) */}
             <div className="flex flex-col justify-between p-6 lg:p-9 flex-1 order-2 lg:order-1">

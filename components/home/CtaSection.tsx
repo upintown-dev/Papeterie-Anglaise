@@ -25,7 +25,7 @@ export function CtaSection() {
 
       const bodyChildren = Array.from(body.children);
 
-      gsap.set([topBar, heading, ...bodyChildren], { opacity: 0, y: 24 });
+      gsap.set([topBar, heading, ...bodyChildren], { y: 24 });
       gsap.set(divider, { scaleX: 0, transformOrigin: 'left center' });
 
       gsap
@@ -58,7 +58,7 @@ export function CtaSection() {
         {/* Top bar */}
         <div
           ref={topBarRef}
-          className="flex items-center justify-between mb-16 lg:mb-24"
+          className="flex items-center justify-between mb-16 lg:mb-24 opacity-0"
         >
           <p className="text-[11px] tracking-[0.3em] uppercase text-zinc-400 font-semibold">
             Démarrer un projet
@@ -71,7 +71,7 @@ export function CtaSection() {
         {/* Heading */}
         <h2
           ref={headingRef}
-          className="font-serif text-5xl md:text-6xl lg:text-7xl xl:text-[5.5rem] text-zinc-900 leading-[1.05] tracking-tight mb-12 lg:mb-16"
+          className="font-serif text-5xl md:text-6xl lg:text-7xl xl:text-[5.5rem] text-zinc-900 leading-[1.05] tracking-tight mb-12 lg:mb-16 opacity-0"
         >
           Parlons de
           <br />
@@ -89,7 +89,7 @@ export function CtaSection() {
           ref={bodyRef}
           className="grid grid-cols-1 lg:grid-cols-[1fr_auto] items-end gap-10 lg:gap-16"
         >
-          <p className="text-zinc-500 text-base lg:text-lg leading-relaxed max-w-xl">
+          <p className="text-zinc-500 text-base lg:text-lg leading-relaxed max-w-xl opacity-0">
             Venez nous rendre visite en boutique à Woluwe-Saint-Lambert, ou
             écrivez-nous. Nous étudions chaque projet avec plaisir et sans
             engagement.
@@ -97,7 +97,7 @@ export function CtaSection() {
 
           <Link
             href="/contact"
-            className="group inline-flex items-center gap-4 px-8 py-4 bg-zinc-900 text-white text-[12px] tracking-[0.18em] uppercase font-semibold hover:bg-zinc-800 transition-colors duration-300 shrink-0"
+            className="group inline-flex items-center gap-4 px-8 py-4 bg-zinc-900 text-white text-[12px] tracking-[0.18em] uppercase font-semibold hover:bg-zinc-800 transition-colors duration-300 shrink-0 opacity-0"
           >
             Nous contacter
             <svg

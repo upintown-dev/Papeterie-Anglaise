@@ -42,9 +42,9 @@ export function ProductDetailContent({
 
       const detailChildren = details.querySelectorAll('.animate-detail');
 
-      gsap.set(breadcrumb, { opacity: 0, y: 12 });
-      gsap.set(gallery, { opacity: 0, y: 24, scale: 0.98 });
-      gsap.set(detailChildren, { opacity: 0, y: 20 });
+      gsap.set(breadcrumb, { y: 12 });
+      gsap.set(gallery, { y: 24, scale: 0.98 });
+      gsap.set(detailChildren, { y: 20 });
 
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
@@ -74,7 +74,7 @@ export function ProductDetailContent({
       <nav
         ref={breadcrumbRef}
         aria-label="Fil d'Ariane"
-        className="flex items-center gap-2.5 text-[10px] tracking-[0.12em] uppercase mb-10"
+        className="flex items-center gap-2.5 text-[10px] tracking-[0.12em] uppercase mb-10 opacity-0"
       >
         <Link
           href="/"
@@ -107,24 +107,24 @@ export function ProductDetailContent({
       </nav>
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-8 lg:gap-16 xl:gap-20 items-start">
-        <div ref={galleryRef} className="lg:sticky lg:top-[100px]">
+        <div ref={galleryRef} className="lg:sticky lg:top-[100px] opacity-0">
           <ProductImageGallery product={product} />
         </div>
 
         <div ref={detailsRef} className="flex flex-col lg:pt-4">
           {productCategory && (
-            <p className="animate-detail text-[10px] tracking-[0.2em] uppercase text-zinc-400 mb-5">
+            <p className="animate-detail opacity-0 text-[10px] tracking-[0.2em] uppercase text-zinc-400 mb-5">
               {(productCategory as Category).name}
             </p>
           )}
 
-          <h1 className="animate-detail font-serif text-4xl md:text-5xl lg:text-[3.25rem] text-zinc-900 tracking-tight leading-[1.05] mb-6">
+          <h1 className="animate-detail opacity-0 font-serif text-4xl md:text-5xl lg:text-[3.25rem] text-zinc-900 tracking-tight leading-[1.05] mb-6">
             {product.name}
           </h1>
 
-          <div className="animate-detail h-px w-10 bg-zinc-300 mb-7" />
+          <div className="animate-detail opacity-0 h-px w-10 bg-zinc-300 mb-7" />
 
-          <div className="animate-detail mb-7">
+          <div className="animate-detail opacity-0 mb-7">
             {hasVariants ? (
               <div>
                 <p className="text-[10px] tracking-[0.18em] uppercase text-zinc-400 mb-1">
@@ -141,12 +141,12 @@ export function ProductDetailContent({
             )}
           </div>
 
-          <p className="animate-detail text-sm text-zinc-600 leading-relaxed mb-8">
+          <p className="animate-detail opacity-0 text-sm text-zinc-600 leading-relaxed mb-8">
             {product.description}
           </p>
 
           {hasVariants && product.variants && (
-            <div className="animate-detail mb-8">
+            <div className="animate-detail opacity-0 mb-8">
               <p className="text-[10px] tracking-[0.2em] uppercase text-zinc-400 mb-3">
                 Déclinaisons
               </p>
@@ -168,9 +168,9 @@ export function ProductDetailContent({
             </div>
           )}
 
-          <div className="animate-detail h-px bg-zinc-100 mb-8" />
+          <div className="animate-detail opacity-0 h-px bg-zinc-100 mb-8" />
 
-          <div className="animate-detail flex items-start gap-4 p-5 bg-white border border-zinc-100">
+          <div className="animate-detail opacity-0 flex items-start gap-4 p-5 bg-white border border-zinc-100">
             <div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
             <div>
               <p className="text-sm font-medium text-zinc-800 mb-1">

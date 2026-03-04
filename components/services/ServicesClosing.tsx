@@ -51,6 +51,7 @@ export function ServicesClosing() {
             ref={(el) => {
               colRefs.current[0] = el;
             }}
+            className="opacity-0"
           >
             <p className="text-[10px] tracking-[0.25em] uppercase text-zinc-400 mb-8">
               Finitions disponibles
@@ -75,6 +76,7 @@ export function ServicesClosing() {
             ref={(el) => {
               colRefs.current[1] = el;
             }}
+            className="opacity-0"
           >
             <p className="text-[10px] tracking-[0.25em] uppercase text-zinc-400 mb-6">
               Démarrer un projet

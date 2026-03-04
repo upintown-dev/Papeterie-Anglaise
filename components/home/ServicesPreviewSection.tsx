@@ -59,9 +59,8 @@ export function ServicesPreviewSection() {
       const footer = footerRef.current;
       if (!header || !rows.length || !footer) return;
 
-      gsap.set(header, { opacity: 0, y: 20 });
-      gsap.set(rows, { opacity: 0, y: 16 });
-      gsap.set(footer, { opacity: 0 });
+      gsap.set(header, { y: 20 });
+      gsap.set(rows, { y: 16 });
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -89,7 +88,7 @@ export function ServicesPreviewSection() {
         {/* Header */}
         <div
           ref={headerRef}
-          className="grid grid-cols-1 lg:grid-cols-[1fr_auto] items-end gap-6 mb-14"
+          className="grid grid-cols-1 lg:grid-cols-[1fr_auto] items-end gap-6 mb-14 opacity-0"
         >
           <div className="flex flex-col gap-3">
             <p className="text-[11px] tracking-[0.25em] uppercase text-zinc-400 font-semibold">
@@ -114,7 +113,7 @@ export function ServicesPreviewSection() {
               ref={(el) => {
                 rowsRef.current[i] = el;
               }}
-              className="grid grid-cols-[2.5rem_1fr] lg:grid-cols-[2.5rem_13rem_1fr] items-start gap-x-6 lg:gap-x-10 py-8 border-b border-zinc-100"
+              className="grid grid-cols-[2.5rem_1fr] lg:grid-cols-[2.5rem_13rem_1fr] items-start gap-x-6 lg:gap-x-10 py-8 border-b border-zinc-100 opacity-0"
             >
               {/* Index */}
               <span className="font-serif text-xl text-zinc-300 leading-none select-none pt-0.5">
@@ -144,7 +143,7 @@ export function ServicesPreviewSection() {
         {/* Techniques + CTA */}
         <div
           ref={footerRef}
-          className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 pt-8"
+          className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 pt-8 opacity-0"
         >
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span className="text-[10px] tracking-[0.2em] uppercase text-zinc-400 font-semibold">
