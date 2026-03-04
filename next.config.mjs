@@ -43,10 +43,11 @@ const ContentSecurityPolicy = [
     'https://*.ingest.sentry.io',
     'https://*.ingest.us.sentry.io',
     'https://analytics.lab.upintown.dev',
+    'https://*.googleapis.com',
   ].join(' '),
 
   // Google Maps (chargé uniquement après consentement) + OSM (fallback)
-  'frame-src https://maps.google.com https://www.openstreetmap.org',
+  'frame-src https://maps.google.com https://www.google.com https://www.openstreetmap.org',
 
   // Sentry Replay utilise un Web Worker créé via blob URL (rrweb)
   'worker-src blob:',
