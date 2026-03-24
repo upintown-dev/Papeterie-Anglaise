@@ -28,9 +28,13 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
   const [consent, setConsent] = useState<ConsentState>(null);
   const [mounted, setMounted] = useState(false);
 
+  // Reading localStorage must happen after hydration to avoid server/client
+  // mismatch (ContactInfo renders Google Maps vs OSM based on consent).
+  // This is the standard Next.js pattern for deferring client-only state.
   useEffect(() => {
     const stored = localStorage.getItem('cookie-consent') as ConsentState;
     if (stored === 'accepted' || stored === 'rejected') {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setConsent(stored);
     }
     setMounted(true);
