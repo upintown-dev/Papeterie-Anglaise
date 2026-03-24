@@ -3,7 +3,7 @@ import { ContactForm } from '@/components/contact/ContactForm';
 import { ContactInfo } from '@/components/contact/ContactInfo';
 
 export const metadata: Metadata = {
-  title: 'Contact & Localisation',
+  title: 'Contact & Horaires — Woluwe-Saint-Lambert, Bruxelles',
   description:
     "Contactez Papeterie Anglaise à Woluwe-Saint-Lambert, Bruxelles. Adresse, horaires d'ouverture et formulaire de contact pour toute question ou demande de service.",
   alternates: {

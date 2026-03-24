@@ -105,7 +105,7 @@ const localBusinessSchema = {
   description:
     'Papeterie fine et impressions artisanales à Woluwe-Saint-Lambert, Bruxelles. Faire-part, cartes de visite, typographie, taille douce depuis 1870.',
   url: SITE_URL,
-  telephone: '+3225121871',
+  telephone: '+32 2 512 18 71',
   email: 'info@papeterieanglaise.com',
   foundingDate: '1870',
   priceRange: '€€',
@@ -127,13 +127,13 @@ const localBusinessSchema = {
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      opens: '11:00',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: '10:00',
       closes: '13:00',
     },
     {
       '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
       opens: '14:00',
       closes: '18:00',
     },

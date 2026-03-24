@@ -20,8 +20,7 @@ const OSM_EMBED =
   'https://www.openstreetmap.org/export/embed.html?bbox=4.423%2C50.8488%2C4.4334%2C50.8548&layer=mapnik&marker=50.8518%2C4.4284';
 
 const hours = [
-  { day: 'Lundi', time: 'Fermé', muted: true },
-  { day: 'Mardi — Samedi', time: '11h – 13h & 14h – 18h', muted: false },
+  { day: 'Lundi — Samedi', time: '10h – 13h & 14h – 18h', muted: false },
   { day: 'Dimanche', time: 'Fermé', muted: true },
 ];
 
@@ -80,7 +79,7 @@ export function ContactInfo() {
             href="tel:+3225121871"
             className="text-sm text-zinc-700 hover:text-primary transition-colors duration-200"
           >
-            02 512 18 71
+            +32 2 512 18 71
           </Link>
         </div>
 

@@ -120,3 +120,22 @@ export const getAllProductSlugs = unstable_cache(
   ['product-slugs'],
   { revalidate: 3600, tags: ['products'] }
 );
+
+/** Fetches all products with slug + updatedAt for sitemap generation. */
+export const getAllProductsForSitemap = unstable_cache(
+  async (): Promise<{ slug: string; updatedAt: string }[]> => {
+    const payload = await getPayload({ config });
+    const result = await payload.find({
+      collection: 'products',
+      depth: 0,
+      limit: 1000,
+      pagination: false,
+    });
+    return (result.docs as Product[]).map((p) => ({
+      slug: p.slug,
+      updatedAt: p.updatedAt,
+    }));
+  },
+  ['product-slugs-sitemap'],
+  { revalidate: 3600, tags: ['products'] }
+);

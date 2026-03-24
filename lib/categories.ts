@@ -50,6 +50,25 @@ export const getAllCategorySlugs = unstable_cache(
   { revalidate: 3600, tags: ['categories'] }
 );
 
+/** Fetches all categories with slug + updatedAt for sitemap generation. */
+export const getAllCategoriesForSitemap = unstable_cache(
+  async (): Promise<{ slug: string; updatedAt: string }[]> => {
+    const payload = await getPayload({ config });
+    const result = await payload.find({
+      collection: 'categories',
+      depth: 0,
+      limit: 1000,
+      pagination: false,
+    });
+    return (result.docs as Category[]).map((c) => ({
+      slug: c.slug,
+      updatedAt: c.updatedAt,
+    }));
+  },
+  ['category-slugs-sitemap'],
+  { revalidate: 3600, tags: ['categories'] }
+);
+
 /** Fetches a single category by slug. Use in Server Components. */
 export function getCategoryBySlug(slug: string): Promise<NavCategory | null> {
   return unstable_cache(
