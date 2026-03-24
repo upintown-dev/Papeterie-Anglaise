@@ -51,21 +51,38 @@ export function FooterContent({ categories }: FooterContentProps) {
       const bottom = bottomRef.current;
       if (!brand || !cols.length || !bottom) return;
 
-      gsap.set(brand, { y: 24 });
-      gsap.set(cols, { y: 20 });
+      gsap.set(brand, { opacity: 0, y: 24 });
+      gsap.set(cols, { opacity: 0, y: 20 });
+      gsap.set(bottom, { opacity: 0 });
 
       const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: footerRef.current,
-          start: 'top 90%',
-          once: true,
-        },
+        paused: true,
         defaults: { ease: 'power3.out' },
       });
+
+      const trigger = ScrollTrigger.create({
+        trigger: footerRef.current,
+        start: 'top 90%',
+        once: true,
+        onEnter: () => tl.play(0),
+      });
+
+      // Fallback: if ScrollTrigger misses the first enter (rare on hydration/route transitions),
+      // force-play the reveal so footer content never stays hidden.
+      const fallbackTimer = window.setTimeout(() => {
+        if (tl.progress() === 0) {
+          tl.play(0);
+        }
+      }, 1200);
 
       tl.to(brand, { opacity: 1, y: 0, duration: 0.8 })
         .to(cols, { opacity: 1, y: 0, duration: 0.65, stagger: 0.1 }, 0.2)
         .to(bottom, { opacity: 1, duration: 0.5 }, 0.6);
+
+      return () => {
+        window.clearTimeout(fallbackTimer);
+        trigger.kill();
+      };
     },
     { scope: footerRef }
   );
@@ -77,10 +94,7 @@ export function FooterContent({ categories }: FooterContentProps) {
     >
       <div className="container mx-auto px-6 md:px-10 max-w-[1440px]">
         {/* Brand headline */}
-        <div
-          ref={brandRef}
-          className="mb-12 border-b border-zinc-100 pb-12 opacity-0"
-        >
+        <div ref={brandRef} className="mb-12 border-b border-zinc-100 pb-12">
           <p className="text-[11px] tracking-[0.3em] uppercase text-zinc-400 mb-5">
             Bruxelles &mdash; Depuis 1870
           </p>
@@ -101,7 +115,7 @@ export function FooterContent({ categories }: FooterContentProps) {
           className="grid grid-cols-1 md:grid-cols-12 gap-10 mb-14"
         >
           {/* Brand details */}
-          <div className="md:col-span-4 flex flex-col gap-8 opacity-0">
+          <div className="md:col-span-4 flex flex-col gap-8">
             <div className="flex flex-col gap-4">
               <p className="text-zinc-500 text-sm leading-relaxed max-w-xs">
                 Impressions artisanales et papeterie d&apos;exception à
@@ -182,7 +196,7 @@ export function FooterContent({ categories }: FooterContentProps) {
           </div>
 
           {/* Impressions */}
-          <div className="md:col-span-3 flex flex-col gap-5 opacity-0">
+          <div className="md:col-span-3 flex flex-col gap-5">
             <h3 className="text-[10px] tracking-[0.2em] uppercase text-zinc-400 font-semibold">
               Impressions
             </h3>
@@ -201,7 +215,7 @@ export function FooterContent({ categories }: FooterContentProps) {
           </div>
 
           {/* Collections */}
-          <div className="md:col-span-3 flex flex-col gap-5 opacity-0">
+          <div className="md:col-span-3 flex flex-col gap-5">
             <h3 className="text-[10px] tracking-[0.2em] uppercase text-zinc-400 font-semibold">
               Collections
             </h3>
@@ -239,7 +253,7 @@ export function FooterContent({ categories }: FooterContentProps) {
           </div>
 
           {/* Informations */}
-          <div className="md:col-span-2 flex flex-col gap-5 opacity-0">
+          <div className="md:col-span-2 flex flex-col gap-5">
             <h3 className="text-[10px] tracking-[0.2em] uppercase text-zinc-400 font-semibold">
               Informations
             </h3>
@@ -261,7 +275,7 @@ export function FooterContent({ categories }: FooterContentProps) {
         {/* Bottom bar */}
         <div
           ref={bottomRef}
-          className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-t border-zinc-100 pt-8 opacity-0"
+          className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-t border-zinc-100 pt-8"
         >
           <p className="text-xs text-zinc-400 font-light">
             &copy; {new Date().getFullYear()} Papeterie Anglaise. Tous droits

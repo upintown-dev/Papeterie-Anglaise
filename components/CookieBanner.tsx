@@ -11,7 +11,7 @@ export function CookieBanner() {
   return (
     <div
       role="dialog"
-      aria-modal="false"
+      aria-modal="true"
       aria-label="Gestion des cookies"
       className="animate-slide-up fixed bottom-0 left-0 right-0 z-50"
     >

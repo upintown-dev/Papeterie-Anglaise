@@ -16,13 +16,12 @@ import { getPayload } from 'payload';
 import config from '../payload.config';
 
 // Picsum Photos — seed déterministe, format : /seed/{nom}/800/600
-const PICSUM = (seed: string) =>
-  `https://picsum.photos/seed/${seed}/800/600`;
+const PICSUM = (seed: string) => `https://picsum.photos/seed/${seed}/800/600`;
 
 async function fetchImage(
   payload: Awaited<ReturnType<typeof getPayload>>,
   seed: string,
-  alt?: string,
+  alt?: string
 ): Promise<{ id: number }> {
   const url = PICSUM(seed);
   const res = await fetch(url);
@@ -139,27 +138,47 @@ async function main(): Promise<void> {
     await Promise.all([
       payload.create({
         collection: 'categories',
-        data: { name: 'Cahiers & Carnets', slug: 'cahiers-carnets', image: imgCatCahiers.id },
+        data: {
+          name: 'Cahiers & Carnets',
+          slug: 'cahiers-carnets',
+          image: imgCatCahiers.id,
+        },
         overrideAccess: true,
       }),
       payload.create({
         collection: 'categories',
-        data: { name: 'Stylos & Écriture', slug: 'stylos-ecriture', image: imgCatStylos.id },
+        data: {
+          name: 'Stylos & Écriture',
+          slug: 'stylos-ecriture',
+          image: imgCatStylos.id,
+        },
         overrideAccess: true,
       }),
       payload.create({
         collection: 'categories',
-        data: { name: 'Papier & Enveloppes', slug: 'papier-enveloppes', image: imgCatPapier.id },
+        data: {
+          name: 'Papier & Enveloppes',
+          slug: 'papier-enveloppes',
+          image: imgCatPapier.id,
+        },
         overrideAccess: true,
       }),
       payload.create({
         collection: 'categories',
-        data: { name: 'Sceaux & Cachets', slug: 'sceaux-cachets', image: imgCatSceaux.id },
+        data: {
+          name: 'Sceaux & Cachets',
+          slug: 'sceaux-cachets',
+          image: imgCatSceaux.id,
+        },
         overrideAccess: true,
       }),
       payload.create({
         collection: 'categories',
-        data: { name: 'Agendas & Planners', slug: 'agendas-planners', image: imgCatAgendas.id },
+        data: {
+          name: 'Agendas & Planners',
+          slug: 'agendas-planners',
+          image: imgCatAgendas.id,
+        },
         overrideAccess: true,
       }),
     ]);
@@ -189,7 +208,9 @@ async function main(): Promise<void> {
       description:
         'Carnet en papier ivoire 90 g/m² avec couverture rigide, couture Smyth pour une ouverture à plat parfaite. Idéal pour les notes du quotidien, les croquis ou la prise de notes en réunion. Dos toilé et fermeture à élastique.',
       category: catCahiers.id,
-      images: [{ image: imgCarnetRigide.id, alt: 'Carnet à couverture rigide' }],
+      images: [
+        { image: imgCarnetRigide.id, alt: 'Carnet à couverture rigide' },
+      ],
       hasVariants: true,
       price: 18.5,
       variants: [
@@ -204,7 +225,9 @@ async function main(): Promise<void> {
       description:
         "Cahier artisanal recouvert d'une toile de lin naturel non teintée, avec 200 pages en papier vergé crème 80 g/m². La reliure cousue main garantit une tenue exceptionnelle dans la durée. Signet intégré et pochette intérieure.",
       category: catCahiers.id,
-      images: [{ image: imgCahierLin.id, alt: 'Cahier en toile de lin naturel' }],
+      images: [
+        { image: imgCahierLin.id, alt: 'Cahier en toile de lin naturel' },
+      ],
       hasVariants: false,
       price: 34.0,
     },
@@ -234,7 +257,9 @@ async function main(): Promise<void> {
       description:
         "Porte-plume tourné à la main dans un bois d'érable massif, compatible avec les plumes Leonardt et Gillot. Sa forme ergonomique assure un maintien confortable pour de longues sessions d'écriture ou de calligraphie. Livré avec une plume medium.",
       category: catStylos.id,
-      images: [{ image: imgPortePlume.id, alt: "Porte-plume en bois d'érable" }],
+      images: [
+        { image: imgPortePlume.id, alt: "Porte-plume en bois d'érable" },
+      ],
       hasVariants: false,
       price: 42.0,
     },
@@ -293,7 +318,9 @@ async function main(): Promise<void> {
       description:
         'Coffret élégant contenant 20 feuilles de papier vélin blanc cassé 120 g/m² et 10 enveloppes doublées soie format C5, présenté dans un étui cartonné toilé. Parfait pour une correspondance personnelle ou professionnelle de prestige.',
       category: catPapier.id,
-      images: [{ image: imgCoffretCorro.id, alt: 'Coffret de correspondance premium' }],
+      images: [
+        { image: imgCoffretCorro.id, alt: 'Coffret de correspondance premium' },
+      ],
       hasVariants: false,
       price: 38.0,
     },
@@ -346,7 +373,9 @@ async function main(): Promise<void> {
       description:
         "Alternative moderne à la cire traditionnelle : pistolet à colle chaude conçu pour les bâtonnets de cire à cacheter. Température d'application précisément contrôlée pour une fusion parfaite et sans brûlures. Livré sans bâtonnet.",
       category: catSceaux.id,
-      images: [{ image: imgPistolet.id, alt: 'Pistolet à colle pour cire à cacheter' }],
+      images: [
+        { image: imgPistolet.id, alt: 'Pistolet à colle pour cire à cacheter' },
+      ],
       hasVariants: false,
       price: 28.0,
     },
@@ -374,7 +403,10 @@ async function main(): Promise<void> {
       category: catAgendas.id,
       images: [
         { image: imgBulletJournal1.id, alt: 'Bullet journal prestige' },
-        { image: imgBulletJournal2.id, alt: 'Intérieur pointillé du bullet journal' },
+        {
+          image: imgBulletJournal2.id,
+          alt: 'Intérieur pointillé du bullet journal',
+        },
       ],
       hasVariants: false,
       price: 38.0,
@@ -385,7 +417,12 @@ async function main(): Promise<void> {
       description:
         "Carnet de 52 semaines non daté pour s'adapter à votre rythme. Chaque double page propose une vue hebdomadaire structurée : liste de priorités, planning horaire et suivi d'habitudes. Format A5, papier 90 g/m².",
       category: catAgendas.id,
-      images: [{ image: imgCarnetPlan.id, alt: 'Carnet de planification hebdomadaire' }],
+      images: [
+        {
+          image: imgCarnetPlan.id,
+          alt: 'Carnet de planification hebdomadaire',
+        },
+      ],
       hasVariants: false,
       price: 24.0,
     },

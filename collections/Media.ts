@@ -28,7 +28,8 @@ export const Media: CollectionConfig = {
       name: 'alt',
       type: 'text',
       admin: {
-        description: 'Texte alternatif pour l\'accessibilité. Généré automatiquement depuis le nom de fichier si laissé vide.',
+        description:
+          "Texte alternatif pour l'accessibilité. Généré automatiquement depuis le nom de fichier si laissé vide.",
       },
     },
   ],
