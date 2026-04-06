@@ -67,6 +67,49 @@ const nextConfig = {
       { protocol: 'https', hostname: 'papeterieanglaise.be', pathname: '/**' },
     ],
   },
+  async redirects() {
+    return [
+      // ── All /en/* routes → French equivalents ────────────────────────
+      { source: '/en/contact-stationery-shop-printing-brussels', destination: '/contact', permanent: true },
+      { source: '/en/contact-stationery-shop-printing-brussels/', destination: '/contact', permanent: true },
+      { source: '/en/printing-announcement-cards-business-cards-stationery-brussels', destination: '/services', permanent: true },
+      { source: '/en/printing-announcement-cards-business-cards-stationery-brussels/', destination: '/services', permanent: true },
+      { source: '/en/complete-custom-printing-stationery-brussels', destination: '/services', permanent: true },
+      { source: '/en/complete-custom-printing-stationery-brussels/', destination: '/services', permanent: true },
+      { source: '/en/traditional-printing-technique-stationery-brussels', destination: '/services', permanent: true },
+      { source: '/en/traditional-printing-technique-stationery-brussels/', destination: '/services', permanent: true },
+      { source: '/en/daily-professional-agenda-stationery-brussels', destination: '/produits', permanent: true },
+      { source: '/en/daily-professional-agenda-stationery-brussels/', destination: '/produits', permanent: true },
+      { source: '/en/penholder-writing-material-stationery-brussels', destination: '/produits', permanent: true },
+      { source: '/en/penholder-writing-material-stationery-brussels/', destination: '/produits', permanent: true },
+      { source: '/en/drawing', destination: '/produits', permanent: true },
+      { source: '/en/drawing/', destination: '/produits', permanent: true },
+      // Catch-all for any remaining /en/* pages not listed above
+      { source: '/en/:path*', destination: '/', permanent: true },
+
+      // ── Old French product pages → /produits ─────────────────────────
+      { source: '/coffret-crayon-de-couleur-papeterie-bruxelles', destination: '/produits', permanent: true },
+      { source: '/coffret-crayon-de-couleur-papeterie-bruxelles/', destination: '/produits', permanent: true },
+      { source: '/agenda-professionnel-journalier-papeterie-bruxelles', destination: '/produits', permanent: true },
+      { source: '/agenda-professionnel-journalier-papeterie-bruxelles/', destination: '/produits', permanent: true },
+      { source: '/porte-plume-materiel-ecriture-papeterie-bruxelles', destination: '/produits', permanent: true },
+      { source: '/porte-plume-materiel-ecriture-papeterie-bruxelles/', destination: '/produits', permanent: true },
+
+      // ── Old French services/printing pages → /services ───────────────
+      { source: '/impression-complete-personnalisee-papeterie-bruxelles', destination: '/services', permanent: true },
+      { source: '/impression-complete-personnalisee-papeterie-bruxelles/', destination: '/services', permanent: true },
+      { source: '/technique-d-impression-artisanale-papeterie-bruxelles', destination: '/services', permanent: true },
+      { source: '/technique-d-impression-artisanale-papeterie-bruxelles/', destination: '/services', permanent: true },
+
+      // ── Old French contact page → /contact ───────────────────────────
+      { source: '/contact-papeterie-boutique-impression-bruxelles', destination: '/contact', permanent: true },
+      { source: '/contact-papeterie-boutique-impression-bruxelles/', destination: '/contact', permanent: true },
+
+      // ── Old French about/history pages → / ───────────────────────────
+      { source: '/histoire-la-papeterie-bruxelles', destination: '/', permanent: true },
+      { source: '/histoire-la-papeterie-bruxelles/', destination: '/', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
