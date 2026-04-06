@@ -2,12 +2,9 @@
 
 import { useRef } from 'react';
 import Link from 'next/link';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
+import { gsap, useGSAP } from '@/lib/gsap';
 import { ProductImageGallery } from '@/components/Products/ProductImageGallery';
 import type { Product, Category } from '@/payload-types';
-
-gsap.registerPlugin(useGSAP);
 
 const formatPrice = (amount: number) =>
   new Intl.NumberFormat('fr-FR', {
@@ -27,6 +24,7 @@ export function ProductDetailContent({
   const containerRef = useRef<HTMLDivElement>(null);
   const breadcrumbRef = useRef<HTMLElement>(null);
   const galleryRef = useRef<HTMLDivElement>(null);
+  const galleryOverlayRef = useRef<HTMLDivElement>(null);
   const detailsRef = useRef<HTMLDivElement>(null);
 
   const hasVariants =
@@ -42,16 +40,17 @@ export function ProductDetailContent({
 
       const detailChildren = details.querySelectorAll('.animate-detail');
 
+      const galleryOverlay = galleryOverlayRef.current;
+
       gsap.set(breadcrumb, { y: 12 });
-      gsap.set(gallery, { y: 24, scale: 0.98 });
       gsap.set(detailChildren, { y: 20 });
 
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
       tl.to(breadcrumb, { opacity: 1, y: 0, duration: 0.5 }, 0)
         .to(
-          gallery,
-          { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: 'power2.out' },
+          galleryOverlay,
+          { opacity: 0, duration: 0.8, ease: 'power2.out' },
           0.15
         )
         .to(
@@ -107,13 +106,15 @@ export function ProductDetailContent({
       </nav>
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-8 lg:gap-16 xl:gap-20 items-start">
-        <div ref={galleryRef} className="lg:sticky lg:top-[100px] opacity-0">
+        <div ref={galleryRef} className="lg:sticky lg:top-[100px] relative">
+          {/* LCP overlay — gallery always visible to browser; overlay fades out via GSAP */}
+          <div ref={galleryOverlayRef} className="absolute inset-0 bg-zinc-50 z-10 pointer-events-none" />
           <ProductImageGallery product={product} />
         </div>
 
         <div ref={detailsRef} className="flex flex-col lg:pt-4">
           {productCategory && (
-            <p className="animate-detail opacity-0 text-[10px] tracking-[0.2em] uppercase text-zinc-400 mb-5">
+            <p className="animate-detail opacity-0 text-[10px] tracking-[0.2em] uppercase text-zinc-500 mb-5">
               {(productCategory as Category).name}
             </p>
           )}
@@ -127,7 +128,7 @@ export function ProductDetailContent({
           <div className="animate-detail opacity-0 mb-7">
             {hasVariants ? (
               <div>
-                <p className="text-[10px] tracking-[0.18em] uppercase text-zinc-400 mb-1">
+                <p className="text-[10px] tracking-[0.18em] uppercase text-zinc-500 mb-1">
                   À partir de
                 </p>
                 <p className="font-serif text-2xl text-zinc-900">
@@ -147,7 +148,7 @@ export function ProductDetailContent({
 
           {hasVariants && product.variants && (
             <div className="animate-detail opacity-0 mb-8">
-              <p className="text-[10px] tracking-[0.2em] uppercase text-zinc-400 mb-3">
+              <p className="text-[10px] tracking-[0.2em] uppercase text-zinc-500 mb-3">
                 Déclinaisons
               </p>
               <div className="divide-y divide-zinc-100 border-t border-b border-zinc-100">
@@ -181,6 +182,29 @@ export function ProductDetailContent({
                 nous contacter pour toute question.
               </p>
             </div>
+          </div>
+
+          <div className="animate-detail opacity-0 pt-2">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-3 px-6 py-3.5 bg-zinc-900 text-white text-[11px] tracking-[0.18em] uppercase font-semibold hover:bg-zinc-800 transition-colors duration-300 w-full justify-center sm:w-auto"
+            >
+              Commander ce produit
+              <svg
+                className="w-3.5 h-3.5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={1.5}
+                  d="M7 17L17 7M17 7H7M17 7v10"
+                />
+              </svg>
+            </Link>
           </div>
         </div>
       </div>

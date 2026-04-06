@@ -95,7 +95,7 @@ export function FooterContent({ categories }: FooterContentProps) {
       <div className="container mx-auto px-6 md:px-10 max-w-[1440px]">
         {/* Brand headline */}
         <div ref={brandRef} className="mb-12 border-b border-zinc-100 pb-12">
-          <p className="text-[11px] tracking-[0.3em] uppercase text-zinc-400 mb-5">
+          <p className="text-[11px] tracking-[0.3em] uppercase text-zinc-500 mb-5">
             Bruxelles &mdash; Depuis 1870
           </p>
           <Link href="/" className="group inline-block">
@@ -197,7 +197,7 @@ export function FooterContent({ categories }: FooterContentProps) {
 
           {/* Impressions */}
           <div className="md:col-span-3 flex flex-col gap-5">
-            <h3 className="text-[10px] tracking-[0.2em] uppercase text-zinc-400 font-semibold">
+            <h3 className="text-[10px] tracking-[0.2em] uppercase text-zinc-500 font-semibold">
               Impressions
             </h3>
             <ul className="flex flex-col gap-2.5">
@@ -216,7 +216,7 @@ export function FooterContent({ categories }: FooterContentProps) {
 
           {/* Collections */}
           <div className="md:col-span-3 flex flex-col gap-5">
-            <h3 className="text-[10px] tracking-[0.2em] uppercase text-zinc-400 font-semibold">
+            <h3 className="text-[10px] tracking-[0.2em] uppercase text-zinc-500 font-semibold">
               Collections
             </h3>
             {categories.length > 0 ? (
@@ -254,7 +254,7 @@ export function FooterContent({ categories }: FooterContentProps) {
 
           {/* Informations */}
           <div className="md:col-span-2 flex flex-col gap-5">
-            <h3 className="text-[10px] tracking-[0.2em] uppercase text-zinc-400 font-semibold">
+            <h3 className="text-[10px] tracking-[0.2em] uppercase text-zinc-500 font-semibold">
               Informations
             </h3>
             <ul className="flex flex-col gap-2.5">

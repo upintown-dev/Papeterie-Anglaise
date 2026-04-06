@@ -1,12 +1,8 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useReveal } from '@/lib/useReveal';
 import Link from 'next/link';
-
-gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const projectTypes = [
   'Faire-part de mariage',
@@ -46,26 +42,7 @@ export function ContactForm() {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
   const [errors, setErrors] = useState<FormErrors>({});
 
-  useGSAP(
-    () => {
-      const children = sectionRef.current?.querySelectorAll('.animate-in');
-      if (!children?.length) return;
-      gsap.set(children, { opacity: 0, y: 20 });
-      gsap.to(children, {
-        opacity: 1,
-        y: 0,
-        duration: 0.75,
-        stagger: 0.09,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 80%',
-          once: true,
-        },
-      });
-    },
-    { scope: sectionRef }
-  );
+  useReveal(sectionRef);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -105,11 +82,11 @@ export function ContactForm() {
   const labelClass = 'text-[10px] tracking-[0.2em] uppercase text-zinc-600';
 
   return (
-    <div ref={sectionRef}>
-      <p className="animate-in text-[10px] tracking-[0.25em] uppercase text-zinc-400 mb-6">
+    <div ref={sectionRef} className="reveal">
+      <p className="text-[10px] tracking-[0.25em] uppercase text-zinc-500 mb-6">
         Soumettre un projet
       </p>
-      <h2 className="animate-in font-serif text-3xl md:text-4xl lg:text-5xl text-zinc-950 tracking-tight leading-snug mb-8">
+      <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-zinc-950 tracking-tight leading-snug mb-8">
         Parlons de
         <br />
         votre projet
@@ -143,7 +120,7 @@ export function ContactForm() {
             />
           </div>
 
-          <div className="animate-in grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
             <div className="flex flex-col gap-2">
               <label htmlFor="contact-name" className={labelClass}>
                 Nom complet <span className="text-zinc-400">*</span>
@@ -189,7 +166,7 @@ export function ContactForm() {
             </div>
           </div>
 
-          <div className="animate-in grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
             <div className="flex flex-col gap-2">
               <label htmlFor="contact-phone" className={labelClass}>
                 Téléphone
@@ -255,7 +232,7 @@ export function ContactForm() {
             </div>
           </div>
 
-          <div className="animate-in flex flex-col gap-2">
+          <div className="flex flex-col gap-2">
             <label htmlFor="contact-message" className={labelClass}>
               Message <span className="text-zinc-400">*</span>
             </label>
@@ -299,7 +276,7 @@ export function ContactForm() {
             </div>
           )}
 
-          <div className="animate-in mt-2">
+          <div className="mt-2">
             <button
               type="submit"
               disabled={status === 'loading'}

@@ -43,8 +43,6 @@ export function BrandsMarquee() {
               alt={brand.alt}
               height={28}
               width={0}
-              // 'priority' sur les premières images pour éviter le "layout shift" au chargement
-              priority={i < brands.length}
               unoptimized
               style={{
                 width: 'auto',

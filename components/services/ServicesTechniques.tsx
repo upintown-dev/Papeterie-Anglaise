@@ -2,60 +2,15 @@
 
 import Image from 'next/image';
 import { useRef } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useReveal } from '@/lib/useReveal';
 import { techniques } from './data';
-
-gsap.registerPlugin(ScrollTrigger);
 
 export function ServicesTechniques() {
   const headerRef = useRef<HTMLDivElement>(null);
   const rowsRef = useRef<HTMLElement>(null);
-  const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  useGSAP(
-    () => {
-      // Header
-      if (headerRef.current) {
-        gsap.fromTo(
-          headerRef.current,
-          { opacity: 0, y: 14 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 1.0,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: headerRef.current,
-              start: 'top 88%',
-              once: true,
-            },
-          }
-        );
-      }
-
-      // Animate each row as a single unit — one ScrollTrigger per row
-      rowRefs.current.filter(Boolean).forEach((row) => {
-        gsap.fromTo(
-          row!,
-          { opacity: 0, y: 14 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 1.05,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: row!,
-              start: 'top 88%',
-              once: true,
-            },
-          }
-        );
-      });
-    },
-    { scope: rowsRef }
-  );
+  useReveal(headerRef);
+  useReveal(rowsRef);
 
   return (
     <>
@@ -63,12 +18,12 @@ export function ServicesTechniques() {
       <div
         id="techniques"
         ref={headerRef}
-        className="py-20 md:py-24 border-t border-zinc-200 opacity-0"
+        className="py-20 md:py-24 border-t border-zinc-200 reveal"
       >
         <div className="max-w-[1440px] mx-auto px-6 md:px-10">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-10">
             <div>
-              <p className="text-[10px] tracking-[0.25em] uppercase text-zinc-400 mb-5">
+              <p className="text-[10px] tracking-[0.25em] uppercase text-zinc-500 mb-5">
                 Procédés artisanaux
               </p>
               <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl text-zinc-950 tracking-tight leading-[1.05]">
@@ -88,17 +43,14 @@ export function ServicesTechniques() {
       {/* Rows */}
       <section
         ref={rowsRef}
-        className="bg-zinc-50 border-t border-zinc-100 divide-y divide-zinc-100"
+        className="bg-zinc-50 border-t border-zinc-100 divide-y divide-zinc-100 reveal-stagger"
       >
         {techniques.map((tech, i) => {
           const isEven = i % 2 === 0;
           return (
             <div
               key={tech.index}
-              ref={(el) => {
-                rowRefs.current[i] = el;
-              }}
-              className="grid grid-cols-1 lg:grid-cols-2 opacity-0"
+              className="grid grid-cols-1 lg:grid-cols-2"
             >
               {/* Image panel */}
               <div
@@ -127,7 +79,7 @@ export function ServicesTechniques() {
                       {tech.index}
                     </span>
                     <div className="h-px flex-1 bg-zinc-200" />
-                    <span className="text-[9px] tracking-[0.22em] uppercase text-zinc-400">
+                    <span className="text-[9px] tracking-[0.22em] uppercase text-zinc-500">
                       Procédé
                     </span>
                   </div>
@@ -141,7 +93,7 @@ export function ServicesTechniques() {
                   </p>
 
                   <div className="flex items-start gap-3 pt-5 border-t border-zinc-100">
-                    <span className="text-[10px] tracking-[0.22em] uppercase text-zinc-400 shrink-0 mt-px">
+                    <span className="text-[10px] tracking-[0.22em] uppercase text-zinc-500 shrink-0 mt-px">
                       Idéal pour
                     </span>
                     <span className="text-sm text-zinc-600 leading-snug">

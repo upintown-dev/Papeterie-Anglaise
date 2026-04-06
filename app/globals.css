@@ -62,4 +62,39 @@
       display: none;
     }
   }
+
+  /* ── Scroll-reveal — CSS + IntersectionObserver (replaces GSAP fade-up) ─── */
+  /* Single element fade-up */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Staggered children fade-up */
+  .reveal-stagger > * {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+  }
+  .reveal-stagger.is-visible > * {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-stagger.is-visible > *:nth-child(1) { transition-delay: 0ms; }
+  .reveal-stagger.is-visible > *:nth-child(2) { transition-delay: 100ms; }
+  .reveal-stagger.is-visible > *:nth-child(3) { transition-delay: 200ms; }
+  .reveal-stagger.is-visible > *:nth-child(4) { transition-delay: 300ms; }
+  .reveal-stagger.is-visible > *:nth-child(5) { transition-delay: 400ms; }
+  .reveal-stagger.is-visible > *:nth-child(6) { transition-delay: 500ms; }
+  .reveal-stagger.is-visible > *:nth-child(7) { transition-delay: 600ms; }
+  .reveal-stagger.is-visible > *:nth-child(8) { transition-delay: 700ms; }
 }

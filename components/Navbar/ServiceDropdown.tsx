@@ -26,7 +26,7 @@ export function ServiceDropdown() {
     <div className="flex">
       {/* Left — indexed categories */}
       <div className="flex-1 min-w-0 flex flex-col py-7 px-10">
-        <p className="text-[10px] tracking-[0.2em] uppercase text-zinc-400 mb-3 shrink-0">
+        <p className="text-[10px] tracking-[0.2em] uppercase text-zinc-500 mb-3 shrink-0">
           Nos services
         </p>
 
@@ -68,7 +68,7 @@ export function ServiceDropdown() {
 
         <Link
           href="/services"
-          className="inline-flex items-center gap-1.5 text-[10px] tracking-[0.18em] uppercase text-zinc-400 hover:text-zinc-800 transition-colors duration-200 mt-5 group shrink-0"
+          className="inline-flex items-center gap-1.5 text-[10px] tracking-[0.18em] uppercase text-zinc-500 hover:text-zinc-800 transition-colors duration-200 mt-5 group shrink-0"
         >
           Découvrir tous nos services
           <svg
@@ -90,7 +90,7 @@ export function ServiceDropdown() {
       {/* Right — editorial panel */}
       <div className="w-[40%] shrink-0 flex flex-col justify-between p-10 bg-zinc-50 border-l border-zinc-100">
         <div className="flex flex-col gap-4">
-          <p className="text-[10px] tracking-[0.2em] uppercase text-zinc-400">
+          <p className="text-[10px] tracking-[0.2em] uppercase text-zinc-500">
             Savoir-faire
           </p>
           <p className="font-serif text-2xl text-black leading-snug tracking-tight">

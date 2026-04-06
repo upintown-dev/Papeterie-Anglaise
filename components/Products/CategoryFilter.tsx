@@ -1,8 +1,8 @@
 'use client';
 
 import type { NavCategory } from '@/lib/categories';
-import { useRef, useEffect } from 'react';
-import gsap from 'gsap';
+import { useRef } from 'react';
+import { useReveal } from '@/lib/useReveal';
 
 interface CategoryFilterProps {
   categories: NavCategory[];
@@ -17,27 +17,18 @@ export function CategoryFilter({
 }: CategoryFilterProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    // Animation d'entrée
-    if (containerRef.current) {
-      gsap.fromTo(
-        containerRef.current.children,
-        { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, stagger: 0.05, duration: 0.5, ease: 'power2.out' }
-      );
-    }
-  }, []);
+  useReveal(containerRef);
 
   return (
     <div className="w-full overflow-x-auto py-6 no-scrollbar">
       <div
         ref={containerRef}
-        className="flex items-center justify-start md:justify-center gap-10 px-6 min-w-max mx-auto"
+        className="flex items-center justify-start md:justify-center gap-10 px-6 min-w-max mx-auto reveal"
       >
         <button
           onClick={() => onSelectCategory(null)}
           className={`text-sm tracking-widest transition-all duration-500 relative py-2 px-1 group
-            ${activeCategoryId === null ? 'text-primary' : 'text-zinc-400 hover:text-primary'}
+            ${activeCategoryId === null ? 'text-primary' : 'text-zinc-500 hover:text-primary'}
           `}
         >
           <span className="relative z-10 font-medium">TOUS</span>
@@ -51,7 +42,7 @@ export function CategoryFilter({
             key={category.id}
             onClick={() => onSelectCategory(category.id)}
             className={`text-sm tracking-widest transition-all duration-500 relative py-2 px-1 uppercase group
-              ${activeCategoryId === category.id ? 'text-primary' : 'text-zinc-400 hover:text-primary'}
+              ${activeCategoryId === category.id ? 'text-primary' : 'text-zinc-500 hover:text-primary'}
             `}
           >
             <span className="relative z-10 font-medium">{category.name}</span>

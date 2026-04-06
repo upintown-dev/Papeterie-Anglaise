@@ -2,12 +2,8 @@
 
 import Image from 'next/image';
 import { useRef } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useReveal } from '@/lib/useReveal';
 import { usageCategories } from './data';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const ArrowIcon = () => (
   <svg
@@ -26,61 +22,22 @@ const ArrowIcon = () => (
 );
 
 export function ServicesDomains() {
-  const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
-  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const cardsContainerRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
-      // Header fade-in
-      if (headerRef.current) {
-        gsap.fromTo(
-          headerRef.current,
-          { opacity: 0, y: 14 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 1.0,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: headerRef.current,
-              start: 'top 88%',
-              once: true,
-            },
-          }
-        );
-      }
-
-      // Cards — stagger all at once from a single trigger on the grid
-      const cards = cardsRef.current.filter(Boolean) as HTMLDivElement[];
-      if (cards.length) {
-        gsap.fromTo(
-          cards,
-          { opacity: 0, y: 18 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 1.0,
-            stagger: 0.14,
-            ease: 'power2.out',
-            scrollTrigger: { trigger: cards[0], start: 'top 88%', once: true },
-          }
-        );
-      }
-    },
-    { scope: sectionRef }
-  );
+  useReveal(headerRef);
+  useReveal(cardsContainerRef);
 
   return (
-    <section ref={sectionRef}>
+    <section>
       <div className="max-w-[1440px] mx-auto px-6 md:px-10">
         {/* Header */}
         <div
           ref={headerRef}
-          className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-14 opacity-0"
+          className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-14 reveal"
         >
           <div>
-            <p className="text-[10px] tracking-[0.25em] uppercase text-zinc-400 mb-4">
+            <p className="text-[10px] tracking-[0.25em] uppercase text-zinc-500 mb-4">
               Ce que nous réalisons
             </p>
             <h2 className="font-serif text-4xl md:text-5xl tracking-tight text-zinc-950 leading-[1.05]">
@@ -96,19 +53,16 @@ export function ServicesDomains() {
         </div>
 
         {/* Bento grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+        <div ref={cardsContainerRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 reveal-stagger">
           {/* ── Card 1 — large, col-span-2 ── */}
           <div
-            ref={(el) => {
-              cardsRef.current[0] = el;
-            }}
-            className="group rounded-3xl overflow-hidden bg-white border border-zinc-100 lg:col-span-2 opacity-0"
+            className="group rounded-3xl overflow-hidden bg-white border border-zinc-100 lg:col-span-2"
           >
             <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr] h-full">
               {/* Content */}
               <div className="flex flex-col justify-between p-7 lg:p-9 order-2 md:order-1">
                 <div>
-                  <span className="text-[9px] tracking-[0.24em] uppercase text-zinc-400 mb-5 block">
+                  <span className="text-[9px] tracking-[0.24em] uppercase text-zinc-500 mb-5 block">
                     {usageCategories[0].index}
                   </span>
                   <h3 className="font-serif text-2xl md:text-3xl tracking-tight text-zinc-950 mb-3 leading-snug">
@@ -145,10 +99,7 @@ export function ServicesDomains() {
 
           {/* ── Card 2 ── */}
           <div
-            ref={(el) => {
-              cardsRef.current[1] = el;
-            }}
-            className="group flex flex-col rounded-3xl overflow-hidden bg-white border border-zinc-100 opacity-0"
+            className="group flex flex-col rounded-3xl overflow-hidden bg-white border border-zinc-100"
           >
             {/* Image */}
             <div className="relative overflow-hidden aspect-4/3">
@@ -188,15 +139,12 @@ export function ServicesDomains() {
 
           {/* ── Card 3 — full width with image right ── */}
           <div
-            ref={(el) => {
-              cardsRef.current[2] = el;
-            }}
-            className="group rounded-3xl overflow-hidden bg-white border border-zinc-100 lg:col-span-3 flex flex-col lg:flex-row opacity-0"
+            className="group rounded-3xl overflow-hidden bg-white border border-zinc-100 lg:col-span-3 flex flex-col lg:flex-row"
           >
             {/* Content (left side on desktop) */}
             <div className="flex flex-col justify-between p-6 lg:p-9 flex-1 order-2 lg:order-1">
               <div>
-                <span className="text-[9px] tracking-[0.24em] uppercase text-zinc-400 mb-5 block">
+                <span className="text-[9px] tracking-[0.24em] uppercase text-zinc-500 mb-5 block">
                   {usageCategories[2].index}
                 </span>
                 <h3 className="font-serif text-2xl md:text-3xl tracking-tight text-zinc-950 mb-3 leading-snug">

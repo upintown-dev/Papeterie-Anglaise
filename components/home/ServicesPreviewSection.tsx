@@ -3,11 +3,7 @@
 import Link from 'next/link';
 import { useRef } from 'react';
 import { GradientOverlay } from '@/components/ui/GradientOverlay';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+import { useReveal } from '@/lib/useReveal';
 
 const categories = [
   {
@@ -47,40 +43,16 @@ const techniques = [
 ];
 
 export function ServicesPreviewSection() {
-  const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
-  const rowsRef = useRef<(HTMLDivElement | null)[]>([]);
+  const rowsContainerRef = useRef<HTMLDivElement>(null);
   const footerRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
-      const header = headerRef.current;
-      const rows = rowsRef.current.filter(Boolean);
-      const footer = footerRef.current;
-      if (!header || !rows.length || !footer) return;
-
-      gsap.set(header, { y: 20 });
-      gsap.set(rows, { y: 16 });
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 78%',
-          once: true,
-        },
-        defaults: { ease: 'power3.out' },
-      });
-
-      tl.to(header, { opacity: 1, y: 0, duration: 0.65 })
-        .to(rows, { opacity: 1, y: 0, duration: 0.6, stagger: 0.1 }, 0.2)
-        .to(footer, { opacity: 1, duration: 0.5 }, 0.55);
-    },
-    { scope: sectionRef }
-  );
+  useReveal(headerRef);
+  useReveal(rowsContainerRef);
+  useReveal(footerRef);
 
   return (
     <section
-      ref={sectionRef}
       className="relative py-16 lg:py-24 border-t border-zinc-100 overflow-hidden"
     >
       <GradientOverlay position="right" />
@@ -88,10 +60,10 @@ export function ServicesPreviewSection() {
         {/* Header */}
         <div
           ref={headerRef}
-          className="grid grid-cols-1 lg:grid-cols-[1fr_auto] items-end gap-6 mb-14 opacity-0"
+          className="grid grid-cols-1 lg:grid-cols-[1fr_auto] items-end gap-6 mb-14 reveal"
         >
           <div className="flex flex-col gap-3">
-            <p className="text-[11px] tracking-[0.25em] uppercase text-zinc-400 font-semibold">
+            <p className="text-[11px] tracking-[0.25em] uppercase text-zinc-500 font-semibold">
               Nos services d&apos;impression
             </p>
             <h2 className="font-serif text-3xl md:text-4xl tracking-tight text-zinc-900 leading-snug">
@@ -106,14 +78,11 @@ export function ServicesPreviewSection() {
         </div>
 
         {/* Category rows */}
-        <div className="flex flex-col border-t border-zinc-100">
+        <div ref={rowsContainerRef} className="flex flex-col border-t border-zinc-100 reveal-stagger">
           {categories.map((cat, i) => (
             <div
               key={cat.index}
-              ref={(el) => {
-                rowsRef.current[i] = el;
-              }}
-              className="grid grid-cols-[2.5rem_1fr] lg:grid-cols-[2.5rem_13rem_1fr] items-start gap-x-6 lg:gap-x-10 py-8 border-b border-zinc-100 opacity-0"
+              className="grid grid-cols-[2.5rem_1fr] lg:grid-cols-[2.5rem_13rem_1fr] items-start gap-x-6 lg:gap-x-10 py-8 border-b border-zinc-100"
             >
               {/* Index */}
               <span className="font-serif text-xl text-zinc-300 leading-none select-none pt-0.5">
@@ -143,10 +112,10 @@ export function ServicesPreviewSection() {
         {/* Techniques + CTA */}
         <div
           ref={footerRef}
-          className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 pt-8 opacity-0"
+          className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 pt-8 reveal"
         >
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className="text-[10px] tracking-[0.2em] uppercase text-zinc-400 font-semibold">
+            <span className="text-[10px] tracking-[0.2em] uppercase text-zinc-500 font-semibold">
               Techniques
             </span>
             {techniques.map((t) => (

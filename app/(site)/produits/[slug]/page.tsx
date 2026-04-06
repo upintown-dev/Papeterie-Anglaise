@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (category) {
     const name = category.name;
     return {
-      title: name,
+      title: { absolute: `${name} — Papeterie Fine à Bruxelles` },
       description: `Découvrez notre sélection de ${name.toLowerCase()} disponibles en boutique à Woluwe-Saint-Lambert, Bruxelles. Papeterie fine et accessoires de qualité.`,
       alternates: {
         canonical: `/produits/${slug}`,
@@ -84,7 +84,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : undefined;
 
   return {
-    title,
+    title: { absolute: `${title} — Papeterie Anglaise, Bruxelles` },
     description,
     alternates: {
       canonical: `/produits/${slug}`,
@@ -212,8 +212,11 @@ export default async function ProductOrCategoryPage({ params }: Props) {
   const productSchema = {
     '@context': 'https://schema.org',
     '@type': 'Product',
+    '@id': `${SITE_URL}/produits/${slug}#product`,
+    url: `${SITE_URL}/produits/${slug}`,
     name: product.name,
     description: product.description,
+    sku: slug,
     ...(productImages.length > 0 && { image: productImages }),
     brand: {
       '@type': 'Brand',

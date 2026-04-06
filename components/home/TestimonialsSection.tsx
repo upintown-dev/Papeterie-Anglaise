@@ -3,11 +3,7 @@
 import Image from 'next/image';
 import { useRef } from 'react';
 import { GradientOverlay } from '@/components/ui/GradientOverlay';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+import { useReveal } from '@/lib/useReveal';
 
 const reviews = [
   {
@@ -29,7 +25,7 @@ const reviews = [
 
 function Stars() {
   return (
-    <div className="flex gap-0.5" aria-label="5 étoiles sur 5">
+    <span role="img" aria-label="5 étoiles sur 5" className="flex gap-0.5">
       {Array.from({ length: 5 }).map((_, i) => (
         <svg
           key={i}
@@ -41,47 +37,19 @@ function Stars() {
           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
         </svg>
       ))}
-    </div>
+    </span>
   );
 }
 
 export function TestimonialsSection() {
-  const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
-      const header = headerRef.current;
-      const cards = cardsRef.current
-        ? Array.from(cardsRef.current.children)
-        : [];
-      if (!header || !cards.length) return;
-
-      gsap.set(header, { y: 24 });
-      gsap.set(cards, { y: 32 });
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 78%',
-          once: true,
-        },
-        defaults: { ease: 'power3.out' },
-      });
-
-      tl.to(header, { opacity: 1, y: 0, duration: 0.7 }).to(
-        cards,
-        { opacity: 1, y: 0, duration: 0.75, stagger: 0.13 },
-        0.25
-      );
-    },
-    { scope: sectionRef }
-  );
+  useReveal(headerRef);
+  useReveal(cardsRef);
 
   return (
     <section
-      ref={sectionRef}
       className="relative py-16 lg:py-24 border-t border-zinc-100 overflow-hidden"
     >
       <GradientOverlay position="left" />
@@ -89,10 +57,10 @@ export function TestimonialsSection() {
         {/* Header */}
         <div
           ref={headerRef}
-          className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12 lg:mb-16 opacity-0"
+          className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12 lg:mb-16 reveal"
         >
           <div className="flex flex-col gap-3">
-            <p className="text-[11px] tracking-[0.25em] uppercase text-zinc-400 font-semibold">
+            <p className="text-[11px] tracking-[0.25em] uppercase text-zinc-500 font-semibold">
               Avis clients
             </p>
             <h2 className="font-serif text-3xl md:text-4xl tracking-tight text-zinc-900">
@@ -134,12 +102,12 @@ export function TestimonialsSection() {
         {/* Cards */}
         <div
           ref={cardsRef}
-          className="grid grid-cols-1 md:grid-cols-3 gap-px bg-zinc-100"
+          className="grid grid-cols-1 md:grid-cols-3 gap-px bg-zinc-100 reveal-stagger"
         >
           {reviews.map((review) => (
             <article
               key={review.name}
-              className="flex flex-col gap-6 p-8 lg:p-10 bg-zinc-50 hover:bg-white transition-colors duration-500 opacity-0"
+              className="flex flex-col gap-6 p-8 lg:p-10 bg-zinc-50 hover:bg-white transition-colors duration-500"
             >
               <Stars />
 

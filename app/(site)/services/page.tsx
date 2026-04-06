@@ -1,8 +1,11 @@
 import type { Metadata } from 'next';
-import { ServicesClient } from '@/components/services/ServicesClient';
+import { ServicesHero } from '@/components/services/ServicesHero';
+import { ServicesDomains } from '@/components/services/ServicesDomains';
+import { ServicesTechniques } from '@/components/services/ServicesTechniques';
+import { ServicesClosing } from '@/components/services/ServicesClosing';
 
 export const metadata: Metadata = {
-  title: 'Nos Services — Impressions Artisanales & Accompagnement Sur Mesure',
+  title: 'Impressions Artisanales à Bruxelles',
   description:
     "Impressions artisanales à Bruxelles : typographie, taille douce, letterpress, gaufrage. Faire-part, cartes de visite et papeterie de cérémonie sur mesure.",
   alternates: {
@@ -23,5 +26,12 @@ export const metadata: Metadata = {
 };
 
 export default function ServicesPage() {
-  return <ServicesClient />;
+  return (
+    <div className="min-h-screen">
+      <ServicesHero />
+      <ServicesDomains />
+      <ServicesTechniques />
+      <ServicesClosing />
+    </div>
+  );
 }

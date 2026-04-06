@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     absolute: 'Papeterie Anglaise | Papeterie Fine à Bruxelles',
   },
   description:
-    'Papeterie Anglaise, votre boutique de papeterie fine à Woluwe-Saint-Lambert, Bruxelles. Impressions artisanales sur mesure : faire-part, cartes de visite, typographie, taille douce.',
+    'Boutique de papeterie fine à Woluwe-Saint-Lambert, Bruxelles. Faire-part, cartes de visite, typographie et taille douce artisanaux depuis 1870.',
   alternates: {
     canonical: '/',
   },

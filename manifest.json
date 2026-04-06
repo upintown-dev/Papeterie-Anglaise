@@ -1,6 +1,8 @@
 {
   "name": "Papeterie Anglaise",
   "short_name": "Papeterie",
+  "start_url": "/",
+  "scope": "/",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",

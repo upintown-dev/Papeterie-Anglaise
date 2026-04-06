@@ -1,13 +1,9 @@
 'use client';
 
 import { useRef } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useReveal } from '@/lib/useReveal';
 import { useCookieConsent } from '@/lib/cookie-consent';
 import Link from 'next/link';
-
-gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const MAPS_URL =
   'https://maps.google.com/?q=Place+Saint-Lambert+16+B,+1200+Woluwe-Saint-Lambert,+Bruxelles';
@@ -28,34 +24,15 @@ export function ContactInfo() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const { consent } = useCookieConsent();
 
-  useGSAP(
-    () => {
-      const children = sectionRef.current?.querySelectorAll('.animate-in');
-      if (!children?.length) return;
-      gsap.set(children, { opacity: 0, y: 20 });
-      gsap.to(children, {
-        opacity: 1,
-        y: 0,
-        duration: 0.75,
-        stagger: 0.1,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 80%',
-          once: true,
-        },
-      });
-    },
-    { scope: sectionRef }
-  );
+  useReveal(sectionRef);
 
   return (
-    <div ref={sectionRef} className="flex flex-col gap-5">
+    <div ref={sectionRef} className="flex flex-col gap-5 reveal">
       {/* Contact blocks */}
-      <div className="animate-in flex flex-col gap-4 pb-5 border-b border-zinc-100">
+      <div className="flex flex-col gap-4 pb-5 border-b border-zinc-100">
         {/* Address */}
         <div className="flex flex-col gap-2">
-          <p className="text-[10px] tracking-[0.2em] uppercase text-zinc-400">
+          <p className="text-[10px] tracking-[0.2em] uppercase text-zinc-500">
             Adresse
           </p>
           <Link
@@ -72,7 +49,7 @@ export function ContactInfo() {
 
         {/* Phone */}
         <div className="flex flex-col gap-2">
-          <p className="text-[10px] tracking-[0.2em] uppercase text-zinc-400">
+          <p className="text-[10px] tracking-[0.2em] uppercase text-zinc-500">
             Téléphone
           </p>
           <Link
@@ -85,7 +62,7 @@ export function ContactInfo() {
 
         {/* Email */}
         <div className="flex flex-col gap-2">
-          <p className="text-[10px] tracking-[0.2em] uppercase text-zinc-400">
+          <p className="text-[10px] tracking-[0.2em] uppercase text-zinc-500">
             Email
           </p>
           <Link
@@ -98,7 +75,7 @@ export function ContactInfo() {
 
         {/* Hours */}
         <div className="flex flex-col gap-2">
-          <p className="text-[10px] tracking-[0.2em] uppercase text-zinc-400">
+          <p className="text-[10px] tracking-[0.2em] uppercase text-zinc-500">
             Horaires
           </p>
           <div className="flex flex-col border-t border-zinc-100">
@@ -124,7 +101,7 @@ export function ContactInfo() {
       </div>
 
       {/* Carte : Google Maps si consentement accepté, OSM sinon */}
-      <div className="animate-in flex flex-col gap-2">
+      <div className="flex flex-col gap-2">
         <div className="relative overflow-hidden bg-zinc-100 w-full h-64">
           {consent === 'accepted' ? (
             <iframe
@@ -148,7 +125,7 @@ export function ContactInfo() {
           href={MAPS_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[10px] tracking-[0.15em] text-zinc-400 hover:text-primary transition-colors duration-200 uppercase mt-1"
+          className="text-[10px] tracking-[0.15em] text-zinc-500 hover:text-primary transition-colors duration-200 uppercase mt-1"
         >
           Ouvrir dans Google Maps →
         </Link>

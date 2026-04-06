@@ -68,16 +68,16 @@ export function ProductCard({ product }: { product: Product }) {
       {/* Text */}
       <div className="space-y-1.5">
         <div className="flex items-baseline justify-between gap-3 min-w-0">
-          <h3 className="font-serif text-zinc-900 text-[1.05rem] leading-snug tracking-tight group-hover:text-primary transition-colors duration-300 line-clamp-2 min-w-0 wrap-break-word">
+          <p className="font-serif text-zinc-900 text-[1.05rem] leading-snug tracking-tight group-hover:text-primary transition-colors duration-300 line-clamp-2 min-w-0 wrap-break-word">
             {product.name}
-          </h3>
+          </p>
           <span className="shrink-0 text-sm text-zinc-600 tabular-nums font-light">
             {product.hasVariants ? `Dès ${price}` : price}
           </span>
         </div>
 
         {categoryName && (
-          <p className="text-[10px] tracking-[0.18em] uppercase text-zinc-400">
+          <p className="text-[10px] tracking-[0.18em] uppercase text-zinc-500">
             {categoryName}
           </p>
         )}

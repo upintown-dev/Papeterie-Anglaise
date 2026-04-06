@@ -2,94 +2,49 @@
 
 import Link from 'next/link';
 import { useRef } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+import { useReveal } from '@/lib/useReveal';
 
 export function CtaSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const topBarRef = useRef<HTMLDivElement>(null);
-  const headingRef = useRef<HTMLHeadingElement>(null);
-  const dividerRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(
-    () => {
-      const topBar = topBarRef.current;
-      const heading = headingRef.current;
-      const divider = dividerRef.current;
-      const body = bodyRef.current;
-      if (!topBar || !heading || !divider || !body) return;
-
-      const bodyChildren = Array.from(body.children);
-
-      gsap.set([topBar, heading, ...bodyChildren], { y: 24 });
-      gsap.set(divider, { scaleX: 0, transformOrigin: 'left center' });
-
-      gsap
-        .timeline({
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 80%',
-            once: true,
-          },
-          defaults: { ease: 'power3.out' },
-        })
-        .to(topBar, { opacity: 1, y: 0, duration: 0.65 })
-        .to(heading, { opacity: 1, y: 0, duration: 0.95 }, 0.15)
-        .to(divider, { scaleX: 1, duration: 0.85, ease: 'power2.inOut' }, 0.55)
-        .to(
-          bodyChildren,
-          { opacity: 1, y: 0, duration: 0.7, stagger: 0.12 },
-          0.65
-        );
-    },
-    { scope: sectionRef }
-  );
+  useReveal(sectionRef);
+  useReveal(bodyRef);
 
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden py-24 lg:py-36 border-t border-zinc-100"
+      className="relative overflow-hidden py-24 lg:py-36 border-t border-zinc-100 reveal"
     >
       <div className="container mx-auto max-w-[1440px] px-6 md:px-10">
         {/* Top bar */}
-        <div
-          ref={topBarRef}
-          className="flex items-center justify-between mb-16 lg:mb-24 opacity-0"
-        >
-          <p className="text-[11px] tracking-[0.3em] uppercase text-zinc-400 font-semibold">
+        <div className="flex items-center justify-between mb-16 lg:mb-24">
+          <p className="text-[11px] tracking-[0.3em] uppercase text-zinc-500 font-semibold">
             Démarrer un projet
           </p>
-          <p className="text-[11px] tracking-[0.25em] uppercase text-zinc-400">
+          <p className="text-[11px] tracking-[0.25em] uppercase text-zinc-500">
             Bruxelles — Depuis 1870
           </p>
         </div>
 
         {/* Heading */}
         <h2
-          ref={headingRef}
-          className="font-serif text-5xl md:text-6xl lg:text-7xl xl:text-[5.5rem] text-zinc-900 leading-[1.05] tracking-tight mb-12 lg:mb-16 opacity-0"
+          className="font-serif text-5xl md:text-6xl lg:text-7xl xl:text-[5.5rem] text-zinc-900 leading-[1.05] tracking-tight mb-12 lg:mb-16"
         >
           Parlons de
           <br />
           votre projet
         </h2>
 
-        {/* Animated divider */}
-        <div
-          ref={dividerRef}
-          className="w-full h-px bg-zinc-200 mb-12 lg:mb-16"
-        />
+        {/* Divider */}
+        <div className="w-full h-px bg-zinc-200 mb-12 lg:mb-16" />
 
         {/* Body + CTA */}
         <div
           ref={bodyRef}
-          className="grid grid-cols-1 lg:grid-cols-[1fr_auto] items-end gap-10 lg:gap-16"
+          className="grid grid-cols-1 lg:grid-cols-[1fr_auto] items-end gap-10 lg:gap-16 reveal-stagger"
         >
-          <p className="text-zinc-500 text-base lg:text-lg leading-relaxed max-w-xl opacity-0">
+          <p className="text-zinc-500 text-base lg:text-lg leading-relaxed max-w-xl">
             Venez nous rendre visite en boutique à Woluwe-Saint-Lambert, ou
             écrivez-nous. Nous étudions chaque projet avec plaisir et sans
             engagement.
@@ -97,7 +52,7 @@ export function CtaSection() {
 
           <Link
             href="/contact"
-            className="group inline-flex items-center gap-4 px-8 py-4 bg-zinc-900 text-white text-[12px] tracking-[0.18em] uppercase font-semibold hover:bg-zinc-800 transition-colors duration-300 shrink-0 opacity-0"
+            className="group inline-flex items-center gap-4 px-8 py-4 bg-zinc-900 text-white text-[12px] tracking-[0.18em] uppercase font-semibold hover:bg-zinc-800 transition-colors duration-300 shrink-0"
           >
             Nous contacter
             <svg

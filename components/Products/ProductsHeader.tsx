@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
+import { useRef } from 'react';
+import { useReveal } from '@/lib/useReveal';
 
 export default function ProductsHeader({
   categoryName,
@@ -9,35 +9,16 @@ export default function ProductsHeader({
   categoryName?: string;
 } = {}) {
   const headerRef = useRef<HTMLElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
-  const textRef = useRef<HTMLParagraphElement>(null);
 
-  useEffect(() => {
-    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-
-    if (titleRef.current && textRef.current) {
-      // Split text animation could be complex without plugins, so we'll do simple y/opacity
-      tl.fromTo(
-        titleRef.current,
-        { y: 100, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1.2 }
-      ).fromTo(
-        textRef.current,
-        { y: 30, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1 },
-        '-=0.8'
-      );
-    }
-  }, []);
+  useReveal(headerRef);
 
   return (
     <header
       ref={headerRef}
-      className="pt-24 pb-8 md:pt-32 md:pb-12 lg:py-40 lg:pb-16 text-center relative overflow-hidden"
+      className="pt-24 pb-8 md:pt-32 md:pb-12 lg:py-40 lg:pb-16 text-center relative overflow-hidden reveal"
     >
       <div className="container mx-auto px-6 relative z-10">
         <h1
-          ref={titleRef}
           className="text-6xl md:text-8xl lg:text-9xl font-serif font-bold tracking-tighter mb-6 text-zinc-900 leading-[0.9]"
         >
           {categoryName ? (
@@ -53,7 +34,6 @@ export default function ProductsHeader({
           )}
         </h1>
         <p
-          ref={textRef}
           className="max-w-xl mx-auto text-lg md:text-xl text-zinc-600 font-light leading-relaxed"
         >
           L&apos;art de l&apos;écriture sublimé par une sélection rigoureuse
@@ -61,11 +41,25 @@ export default function ProductsHeader({
         </p>
       </div>
 
-      {/* Decorative background element */}
+      {/* Decorative background element — SVG ampersand (replaces 35vw text glyph) */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full z-0 pointer-events-none select-none overflow-hidden flex justify-center items-center">
-        <span className="text-[35vw] font-serif font-bold tracking-tighter text-zinc-900 opacity-[0.06] leading-none">
-          &
-        </span>
+        <svg
+          viewBox="0 0 100 120"
+          className="w-[55vw] max-w-[600px] text-zinc-900 opacity-[0.06]"
+          aria-hidden
+          fill="currentColor"
+        >
+          <text
+            x="50%"
+            y="90%"
+            textAnchor="middle"
+            fontFamily="Georgia, serif"
+            fontWeight="700"
+            fontSize="120"
+          >
+            &amp;
+          </text>
+        </svg>
       </div>
     </header>
   );

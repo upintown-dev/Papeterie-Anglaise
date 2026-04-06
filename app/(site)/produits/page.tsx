@@ -9,7 +9,7 @@ const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? 'https://papeterieanglaise.be';
 
 export const metadata: Metadata = {
-  title: 'Nos Produits — Carnets, Stylos & Fournitures de Bureau',
+  title: 'Catalogue de Papeterie Fine — Bruxelles',
   description:
     'Explorez notre catalogue de papeterie fine : carnets, stylos, agendas et accessoires de bureau. Disponibles en boutique à Woluwe-Saint-Lambert, Bruxelles.',
   alternates: {

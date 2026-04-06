@@ -51,6 +51,10 @@ export const metadata: Metadata = {
   authors: [{ name: 'Papeterie Anglaise' }],
   alternates: {
     canonical: SITE_URL,
+    languages: {
+      'fr-BE': SITE_URL,
+      'x-default': SITE_URL,
+    },
   },
   openGraph: {
     url: SITE_URL,
@@ -99,7 +103,7 @@ const websiteSchema = {
 
 const localBusinessSchema = {
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
+  '@type': ['LocalBusiness', 'Store'],
   '@id': `${SITE_URL}/#localbusiness`,
   name: 'Papeterie Anglaise',
   description:
@@ -145,10 +149,11 @@ const localBusinessSchema = {
   hasMap: 'https://maps.google.com/?q=Papeterie+Anglaise+Woluwe-Saint-Lambert',
   currenciesAccepted: 'EUR',
   paymentAccepted: 'Cash, Credit Card',
-  areaServed: {
-    '@type': 'City',
-    name: 'Bruxelles',
-  },
+  areaServed: [
+    { '@type': 'City', name: 'Bruxelles' },
+    { '@type': 'AdministrativeArea', name: 'Région de Bruxelles-Capitale' },
+    { '@type': 'Country', name: 'Belgique' },
+  ],
 };
 
 export default async function SiteLayout({
@@ -181,12 +186,11 @@ export default async function SiteLayout({
         <meta property="twitter:domain" content={new URL(SITE_URL).hostname} />
         <meta property="twitter:url" content={SITE_URL} />
       </head>
-      <body className="antialiased font-sans" suppressHydrationWarning>
+      <body className="antialiased font-sans">
         <Script
-          defer
           src="https://analytics.lab.upintown.dev/script.js"
           data-website-id="8daa4631-75c4-4229-9a8f-b5d6745b537e"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
         <CookieConsentProvider>
           <div className="bg-zinc-50 text-zinc-900">

@@ -63,7 +63,7 @@ export function CookieBanner() {
             <button
               type="button"
               onClick={reject}
-              className="px-5 py-2.5 text-[11px] tracking-[0.15em] uppercase text-zinc-400 border border-zinc-200 hover:border-zinc-400 hover:text-zinc-700 transition-all duration-200"
+              className="px-5 py-2.5 text-[11px] tracking-[0.15em] uppercase text-zinc-500 border border-zinc-200 hover:border-zinc-400 hover:text-zinc-700 transition-all duration-200"
             >
               Refuser
             </button>

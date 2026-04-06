@@ -8,6 +8,7 @@ import { PRODUCTS_PER_PAGE } from '@/lib/constants';
 import { ProductCard } from './ProductCard';
 import { CategoryFilter } from './CategoryFilter';
 import { ProductsEmptyState } from './ProductsEmptyState';
+import { ProductSkeleton } from './ProductSkeleton';
 
 type ProductListProps = {
   categories?: NavCategory[];
@@ -25,7 +26,7 @@ export default function ProductList({
   initialSearch = null,
 }: ProductListProps) {
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-10 px-6"><ProductSkeleton /><ProductSkeleton /><ProductSkeleton /><ProductSkeleton /><ProductSkeleton /><ProductSkeleton /><ProductSkeleton /><ProductSkeleton /></div>}>
       <ProductListContent
         key={`${initialCategoryId ?? 'all'}-${initialSearch ?? ''}`}
         categories={categories}

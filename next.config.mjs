@@ -1,5 +1,4 @@
 import { withPayload } from '@payloadcms/next/withPayload';
-import { withSentryConfig } from '@sentry/nextjs';
 
 // ---------------------------------------------------------------------------
 // Content Security Policy
@@ -10,8 +9,8 @@ import { withSentryConfig } from '@sentry/nextjs';
 // middleware Edge (cf. https://nextjs.org/docs/app/building-your-application/configuring/content-security-policy).
 //
 // require-trusted-types-for 'script' : protection XSS avancée (Chrome only).
-// Non activé car incompatible avec GSAP DOM manipulation et Sentry Replay (rrweb)
-// sans migration vers l'API TrustedTypes. À envisager lors d'une refonte.
+// Non activé car incompatible avec GSAP DOM manipulation sans migration vers
+// l'API TrustedTypes. À envisager lors d'une refonte.
 // ---------------------------------------------------------------------------
 const ContentSecurityPolicy = [
   "default-src 'self'",
@@ -35,22 +34,14 @@ const ContentSecurityPolicy = [
   // next/font sert les polices en local (/_next/static/media/)
   "font-src 'self'",
 
-  // Sentry : les erreurs transitent par le tunnel /monitoring ('self').
-  // Les domaines Sentry directs sont ajoutés en fallback.
   [
     "connect-src 'self'",
-    'https://*.sentry.io',
-    'https://*.ingest.sentry.io',
-    'https://*.ingest.us.sentry.io',
     'https://analytics.lab.upintown.dev',
     'https://*.googleapis.com',
   ].join(' '),
 
   // Google Maps (chargé uniquement après consentement) + OSM (fallback)
   'frame-src https://maps.google.com https://www.google.com https://www.openstreetmap.org',
-
-  // Sentry Replay utilise un Web Worker créé via blob URL (rrweb)
-  'worker-src blob:',
 
   // Interdictions explicites
   "object-src 'none'",
@@ -63,6 +54,7 @@ const ContentSecurityPolicy = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  poweredByHeader: false,
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'images.unsplash.com' },
@@ -110,28 +102,4 @@ const nextConfig = {
   },
 };
 
-export default withSentryConfig(withPayload(nextConfig), {
-  org: 'upintown',
-  project: 'papeterie-anglaise',
-
-  // Affiche les logs d'upload des source maps uniquement en CI
-  silent: !process.env.CI,
-
-  // Upload un ensemble plus large de source maps pour de meilleures stack traces
-  widenClientFileUpload: true,
-
-  // Supprime les commentaires `//# sourceMappingURL` des bundles client après upload.
-  // Les source maps sont bien uploadées vers Sentry (symbolication OK) mais
-  // ne sont pas accessibles publiquement → élimine les warnings Lighthouse.
-  hideSourceMaps: true,
-
-  // Route les requêtes Sentry via Next.js pour contourner les bloqueurs de pubs
-  tunnelRoute: '/monitoring',
-
-  webpack: {
-    automaticVercelMonitors: true,
-    treeshake: {
-      removeDebugLogging: true,
-    },
-  },
-});
+export default withPayload(nextConfig);

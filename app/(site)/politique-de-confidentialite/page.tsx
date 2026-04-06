@@ -16,7 +16,7 @@ export default function PolitiqueDeConfidentialitePage() {
       <div className="max-w-[860px] mx-auto px-6 md:px-10 pt-16 pb-24 md:pt-24 md:pb-32">
         {/* En-tête */}
         <div className="mb-14 border-b border-zinc-100 pb-10">
-          <p className="text-[10px] tracking-[0.25em] uppercase text-zinc-400 mb-4">
+          <p className="text-[10px] tracking-[0.25em] uppercase text-zinc-500 mb-4">
             Papeterie Anglaise
           </p>
           <h1 className="font-serif text-4xl md:text-5xl text-zinc-950 tracking-tight leading-tight mb-5">
@@ -81,14 +81,6 @@ export default function PolitiqueDeConfidentialitePage() {
                 ]}
               />
               <DataBlock
-                label="Sentry — monitoring des erreurs"
-                items={[
-                  'User-agent du navigateur',
-                  "URL de la page au moment de l'erreur",
-                  "Contexte technique de l'erreur (sans données personnelles intentionnelles)",
-                ]}
-              />
-              <DataBlock
                 label="Umami Analytics — statistiques de visite"
                 items={[
                   'Pages visitées (anonymisées)',
@@ -113,10 +105,6 @@ export default function PolitiqueDeConfidentialitePage() {
                 basis="Consentement (art. 6.1.a RGPD)"
               />
               <LegalRow
-                purpose="Surveiller la stabilité technique du site (Sentry)"
-                basis="Intérêt légitime (art. 6.1.f RGPD)"
-              />
-              <LegalRow
                 purpose="Mesurer l'audience du site de façon anonymisée (Umami)"
                 basis="Intérêt légitime (art. 6.1.f RGPD) — aucune donnée personnelle"
               />
@@ -130,10 +118,6 @@ export default function PolitiqueDeConfidentialitePage() {
               <LegalRow
                 purpose="Données du formulaire de contact"
                 basis="Durée nécessaire au traitement de la demande, puis suppression"
-              />
-              <LegalRow
-                purpose="Données Sentry (erreurs)"
-                basis="90 jours (paramètre par défaut Sentry)"
               />
               <LegalRow
                 purpose="Données Umami"
@@ -159,12 +143,6 @@ export default function PolitiqueDeConfidentialitePage() {
                 purpose="Google Maps (affichage cartographique)"
                 country="États-Unis"
                 privacy="https://policies.google.com/privacy"
-              />
-              <ProcessorRow
-                name="Sentry (Functional Software Inc.)"
-                purpose="Monitoring et journalisation des erreurs techniques"
-                country="États-Unis"
-                privacy="https://sentry.io/privacy/"
               />
               <ProcessorRow
                 name="Umami"
@@ -289,7 +267,7 @@ function SectionTitle({ index, title }: { index: string; title: string }) {
 function DataBlock({ label, items }: { label: string; items: string[] }) {
   return (
     <div>
-      <p className="text-[10px] tracking-[0.2em] uppercase text-zinc-400 mb-2">
+      <p className="text-[10px] tracking-[0.2em] uppercase text-zinc-500 mb-2">
         {label}
       </p>
       <ul className="flex flex-col gap-1 pl-4">
@@ -333,7 +311,7 @@ function ProcessorRow({
         href={privacy}
         target="_blank"
         rel="noopener noreferrer"
-        className="text-[10px] tracking-[0.15em] uppercase text-zinc-400 hover:text-zinc-700 underline underline-offset-2 transition-colors whitespace-nowrap"
+        className="text-[10px] tracking-[0.15em] uppercase text-zinc-500 hover:text-zinc-700 underline underline-offset-2 transition-colors whitespace-nowrap"
       >
         Politique ↗
       </Link>

@@ -24,7 +24,7 @@ export default function MentionsLegalesPage() {
       <div className="max-w-[860px] mx-auto px-6 md:px-10 pt-16 pb-24 md:pt-24 md:pb-32">
         {/* En-tête */}
         <div className="mb-14 border-b border-zinc-100 pb-10">
-          <p className="text-[10px] tracking-[0.25em] uppercase text-zinc-400 mb-4">
+          <p className="text-[10px] tracking-[0.25em] uppercase text-zinc-500 mb-4">
             Papeterie Anglaise
           </p>
           <h1 className="font-serif text-4xl md:text-5xl text-zinc-950 tracking-tight leading-tight mb-5">

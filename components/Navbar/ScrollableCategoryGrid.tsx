@@ -23,7 +23,7 @@ export function ScrollableCategoryGrid({ items }: { items: NavCategory[] }) {
       {/* Left — typographic list */}
       <div className="flex flex-col justify-between py-8 px-10 flex-1 min-w-0">
         <div className="flex flex-col min-h-0">
-          <p className="text-[10px] tracking-[0.2em] uppercase text-zinc-400 mb-5 shrink-0">
+          <p className="text-[10px] tracking-[0.2em] uppercase text-zinc-500 mb-5 shrink-0">
             Collections
           </p>
 
@@ -70,7 +70,7 @@ export function ScrollableCategoryGrid({ items }: { items: NavCategory[] }) {
 
         <Link
           href="/produits"
-          className="inline-flex items-center gap-1.5 text-[10px] tracking-[0.18em] uppercase text-zinc-400 hover:text-zinc-800 transition-colors duration-200 shrink-0 mt-4 group"
+          className="inline-flex items-center gap-1.5 text-[10px] tracking-[0.18em] uppercase text-zinc-500 hover:text-zinc-800 transition-colors duration-200 shrink-0 mt-4 group"
         >
           {hasMore ? 'Voir toutes les collections' : 'Voir tous les produits'}
           <svg
