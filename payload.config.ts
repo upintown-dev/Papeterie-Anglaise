@@ -23,6 +23,24 @@ if (!payloadSecret) {
 
 export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL,
+  logger: {
+    options: {
+      level: process.env.NODE_ENV === 'production' ? 'info' : 'debug',
+    },
+  },
+  hooks: {
+    afterError: [
+      ({ error, req, collection }) => {
+        const context = collection
+          ? `collection:${collection.slug}`
+          : 'payload';
+        console.error(
+          `[PayloadCMS] ${req?.method ?? ''} ${req?.url ?? ''} (${context})`,
+          { message: error.message, stack: error.stack }
+        );
+      },
+    ],
+  },
   email: resendAdapter({
     defaultFromAddress: 'noreply@papeterieanglaise.be',
     defaultFromName: 'Papeterie Anglaise',

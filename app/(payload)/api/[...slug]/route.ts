@@ -8,9 +8,29 @@ import {
   REST_PATCH,
   REST_POST,
 } from '@payloadcms/next/routes';
+import { type NextRequest } from 'next/server';
 
-export const GET = REST_GET(config);
-export const POST = REST_POST(config);
-export const DELETE = REST_DELETE(config);
-export const PATCH = REST_PATCH(config);
+type RouteHandler = (req: NextRequest, ctx: { params: Promise<{ slug: string[] }> }) => Promise<Response>;
+
+function withLogging(handler: RouteHandler): RouteHandler {
+  return async (req, ctx) => {
+    const { method, url } = req;
+    const response = await handler(req, ctx);
+    if (!response.ok) {
+      const clone = response.clone();
+      try {
+        const body = await clone.json();
+        console.error(`[API] ${method} ${url} → ${response.status}`, JSON.stringify(body, null, 2));
+      } catch {
+        console.error(`[API] ${method} ${url} → ${response.status}`);
+      }
+    }
+    return response;
+  };
+}
+
+export const GET = withLogging(REST_GET(config) as RouteHandler);
+export const POST = withLogging(REST_POST(config) as RouteHandler);
+export const DELETE = withLogging(REST_DELETE(config) as RouteHandler);
+export const PATCH = withLogging(REST_PATCH(config) as RouteHandler);
 export const OPTIONS = REST_OPTIONS(config);

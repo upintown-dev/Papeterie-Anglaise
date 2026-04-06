@@ -206,6 +206,13 @@ export const Products: CollectionConfig = {
     afterDelete: [() => revalidateProducts()],
     beforeChange: [
       ({ data }) => {
+        // Normalize variants: admin UI may send 0 (number) instead of [] when hasVariants is false
+        if (!data.hasVariants) {
+          data.variants = [];
+        } else if (!Array.isArray(data.variants)) {
+          data.variants = [];
+        }
+
         // Validate that if hasVariants is true, at least one variant exists
         if (
           data.hasVariants &&
