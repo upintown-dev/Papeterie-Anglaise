@@ -16,8 +16,8 @@ const STATIC_DATES = {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [products, categories] = await Promise.all([
-    getAllProductsForSitemap(),
-    getAllCategoriesForSitemap(),
+    getAllProductsForSitemap().catch(() => []),
+    getAllCategoriesForSitemap().catch(() => []),
   ]);
 
   const categorySlugSet = new Set(categories.map((c) => c.slug));
