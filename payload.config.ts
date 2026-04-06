@@ -1,6 +1,7 @@
 import { buildConfig } from 'payload';
 import { postgresAdapter } from '@payloadcms/db-postgres';
 import { lexicalEditor } from '@payloadcms/richtext-lexical';
+import { resendAdapter } from '@payloadcms/email-resend';
 import { fr } from '@payloadcms/translations/languages/fr';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -22,6 +23,11 @@ if (!payloadSecret) {
 
 export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL,
+  email: resendAdapter({
+    defaultFromAddress: 'noreply@papeterieanglaise.be',
+    defaultFromName: 'Papeterie Anglaise',
+    apiKey: process.env.RESEND_API_KEY || '',
+  }),
   admin: {
     user: Users.slug,
     importMap: {
