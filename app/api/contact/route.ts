@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { Resend } from 'resend';
 
 // ── Security headers ─────────────────────────────────────────────────────────
 const secureHeaders = {
@@ -154,36 +155,43 @@ export async function POST(req: Request) {
     });
   }
 
-  // Forward to n8n
+  // Send email via Resend
   try {
-    const webhookUrl = process.env.N8N_WEBHOOK_URL;
-    const webhookSecret = process.env.WEBHOOK_SECRET;
+    const apiKey = process.env.RESEND_API_KEY;
+    if (!apiKey) throw new Error('RESEND_API_KEY is not configured');
 
-    if (!webhookUrl) throw new Error('N8N_WEBHOOK_URL is not configured');
-    if (!webhookSecret) throw new Error('WEBHOOK_SECRET is not configured');
+    const resend = new Resend(apiKey);
 
-    const { name, email, phone, projectType, message } = body;
+    const { name, email, phone, projectType, message } = body as {
+      name: string;
+      email: string;
+      phone?: string;
+      projectType: string;
+      message: string;
+    };
 
-    const abort = new AbortController();
-    const timeout = setTimeout(() => abort.abort(), 8000);
-
-    const n8nRes = await fetch(webhookUrl, {
-      method: 'POST',
-      signal: abort.signal,
-      headers: {
-        'Content-Type': 'application/json',
-        'x-webhook-secret': webhookSecret,
-      },
-      body: JSON.stringify({ name, email, phone, projectType, message }),
+    const { error } = await resend.emails.send({
+      from: 'Papeterie Anglaise <contact@papeterieanglaise.com>',
+      to: 'info@papeterieanglaise.com',
+      replyTo: email,
+      subject: `Nouveau message – ${projectType}`,
+      text: [
+        `Nom : ${name}`,
+        `Email : ${email}`,
+        phone ? `Téléphone : ${phone}` : null,
+        `Type de projet : ${projectType}`,
+        ``,
+        message,
+      ]
+        .filter(Boolean)
+        .join('\n'),
     });
 
-    clearTimeout(timeout);
-
-    if (!n8nRes.ok) throw new Error(`n8n responded with ${n8nRes.status}`);
+    if (error) throw error;
 
     return NextResponse.json({ success: true }, { headers: secureHeaders });
   } catch (error) {
-    console.error('[contact] webhook error:', error);
+    console.error('[contact] resend error:', error);
     return NextResponse.json(
       {
         field: 'root',
