@@ -84,7 +84,7 @@ function ProductListContent({
       const q = searchParams.get('q');
       if (q) params.set('q', q);
 
-      const res = await fetch(`/api/products?${params}`);
+      const res = await fetch(`/api/store/products?${params}`);
       if (!res.ok) throw new Error(`${res.status}`);
 
       const data = await res.json();
