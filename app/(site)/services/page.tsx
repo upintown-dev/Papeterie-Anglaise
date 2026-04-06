@@ -7,7 +7,7 @@ import { ServicesClosing } from '@/components/services/ServicesClosing';
 export const metadata: Metadata = {
   title: 'Impressions Artisanales à Bruxelles',
   description:
-    "Impressions artisanales à Bruxelles : typographie, taille douce, letterpress, gaufrage. Faire-part, cartes de visite et papeterie de cérémonie sur mesure.",
+    'Impressions artisanales à Bruxelles : typographie, taille douce, letterpress, gaufrage. Faire-part, cartes de visite et papeterie de cérémonie sur mesure.',
   alternates: {
     canonical: '/services',
   },

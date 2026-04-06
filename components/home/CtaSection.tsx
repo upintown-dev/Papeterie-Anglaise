@@ -28,9 +28,7 @@ export function CtaSection() {
         </div>
 
         {/* Heading */}
-        <h2
-          className="font-serif text-5xl md:text-6xl lg:text-7xl xl:text-[5.5rem] text-zinc-900 leading-[1.05] tracking-tight mb-12 lg:mb-16"
-        >
+        <h2 className="font-serif text-5xl md:text-6xl lg:text-7xl xl:text-[5.5rem] text-zinc-900 leading-[1.05] tracking-tight mb-12 lg:mb-16">
           Parlons de
           <br />
           votre projet

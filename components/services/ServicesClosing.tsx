@@ -12,11 +12,12 @@ export function ServicesClosing() {
   useReveal(colsContainerRef);
 
   return (
-    <section
-      className="border-t border-zinc-200 py-28 md:py-36"
-    >
+    <section className="border-t border-zinc-200 py-28 md:py-36">
       <div className="max-w-[1440px] mx-auto px-6 md:px-10">
-        <div ref={colsContainerRef} className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start reveal-stagger">
+        <div
+          ref={colsContainerRef}
+          className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start reveal-stagger"
+        >
           {/* Finitions */}
           <div>
             <p className="text-[10px] tracking-[0.25em] uppercase text-zinc-500 mb-8">

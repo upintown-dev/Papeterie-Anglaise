@@ -63,7 +63,15 @@ export function HeroSection({ products }: HeroSectionProps) {
       const heading = headingRef.current;
       const body = bodyRef.current;
       const cta = ctaRef.current;
-      if (!overlay1 || !overlay2 || !overlay3 || !overline || !heading || !body || !cta)
+      if (
+        !overlay1 ||
+        !overlay2 ||
+        !overlay3 ||
+        !overline ||
+        !heading ||
+        !body ||
+        !cta
+      )
         return;
 
       gsap.set([overline, heading, body, cta], { y: 28 });
@@ -146,7 +154,10 @@ export function HeroSection({ products }: HeroSectionProps) {
                 )}
                 <div className="absolute inset-0 z-10 bg-zinc-900/0 group-hover:bg-zinc-900/8 transition-colors duration-500" />
                 {/* LCP overlay — image visible to browser; overlay fades out via GSAP */}
-                <div ref={overlay1Ref} className="absolute inset-0 z-[15] bg-zinc-200 pointer-events-none" />
+                <div
+                  ref={overlay1Ref}
+                  className="absolute inset-0 z-[15] bg-zinc-200 pointer-events-none"
+                />
                 {/* Label — active product name */}
                 <div className="absolute bottom-0 left-0 right-0 z-20 bg-linear-to-t from-black/55 to-transparent px-3 pt-10 pb-3 pointer-events-none">
                   <p className="text-[12px] tracking-[0.18em] uppercase text-white/90 truncate">
@@ -169,7 +180,10 @@ export function HeroSection({ products }: HeroSectionProps) {
                   className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
                 {/* LCP overlay */}
-                <div ref={overlay2Ref} className="absolute inset-0 bg-zinc-100 pointer-events-none" />
+                <div
+                  ref={overlay2Ref}
+                  className="absolute inset-0 bg-zinc-100 pointer-events-none"
+                />
                 <div className="absolute inset-0 bg-zinc-900/0 group-hover:bg-zinc-900/8 transition-colors duration-500" />
               </div>
 
@@ -188,7 +202,10 @@ export function HeroSection({ products }: HeroSectionProps) {
                 />
                 <div className="absolute inset-0 z-10 bg-zinc-900/0 group-hover:bg-zinc-900/8 transition-colors duration-500" />
                 {/* LCP overlay */}
-                <div ref={overlay3Ref} className="absolute inset-0 z-[15] bg-zinc-300 pointer-events-none" />
+                <div
+                  ref={overlay3Ref}
+                  className="absolute inset-0 z-[15] bg-zinc-300 pointer-events-none"
+                />
                 {/* Label */}
                 <div className="absolute bottom-0 left-0 right-0 z-20 bg-linear-to-t from-black/55 to-transparent px-3 pt-10 pb-3 pointer-events-none">
                   <p className="text-[12px] tracking-[0.18em] uppercase text-white/90 truncate">

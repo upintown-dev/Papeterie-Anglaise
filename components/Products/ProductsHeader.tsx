@@ -18,9 +18,7 @@ export default function ProductsHeader({
       className="pt-24 pb-8 md:pt-32 md:pb-12 lg:py-40 lg:pb-16 text-center relative overflow-hidden reveal"
     >
       <div className="container mx-auto px-6 relative z-10">
-        <h1
-          className="text-6xl md:text-8xl lg:text-9xl font-serif font-bold tracking-tighter mb-6 text-zinc-900 leading-[0.9]"
-        >
+        <h1 className="text-6xl md:text-8xl lg:text-9xl font-serif font-bold tracking-tighter mb-6 text-zinc-900 leading-[0.9]">
           {categoryName ? (
             <span className="italic font-light text-zinc-800">
               {categoryName}
@@ -33,9 +31,7 @@ export default function ProductsHeader({
             </>
           )}
         </h1>
-        <p
-          className="max-w-xl mx-auto text-lg md:text-xl text-zinc-600 font-light leading-relaxed"
-        >
+        <p className="max-w-xl mx-auto text-lg md:text-xl text-zinc-600 font-light leading-relaxed">
           L&apos;art de l&apos;écriture sublimé par une sélection rigoureuse
           d&apos;objets intemporels.
         </p>

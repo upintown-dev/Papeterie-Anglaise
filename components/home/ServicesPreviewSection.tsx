@@ -52,9 +52,7 @@ export function ServicesPreviewSection() {
   useReveal(footerRef);
 
   return (
-    <section
-      className="relative py-16 lg:py-24 border-t border-zinc-100 overflow-hidden"
-    >
+    <section className="relative py-16 lg:py-24 border-t border-zinc-100 overflow-hidden">
       <GradientOverlay position="right" />
       <div className="container mx-auto max-w-[1440px] px-6 md:px-10 relative z-10">
         {/* Header */}
@@ -78,7 +76,10 @@ export function ServicesPreviewSection() {
         </div>
 
         {/* Category rows */}
-        <div ref={rowsContainerRef} className="flex flex-col border-t border-zinc-100 reveal-stagger">
+        <div
+          ref={rowsContainerRef}
+          className="flex flex-col border-t border-zinc-100 reveal-stagger"
+        >
           {categories.map((cat, i) => (
             <div
               key={cat.index}

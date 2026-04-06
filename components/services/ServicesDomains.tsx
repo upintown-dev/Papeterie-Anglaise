@@ -53,11 +53,12 @@ export function ServicesDomains() {
         </div>
 
         {/* Bento grid */}
-        <div ref={cardsContainerRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 reveal-stagger">
+        <div
+          ref={cardsContainerRef}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 reveal-stagger"
+        >
           {/* ── Card 1 — large, col-span-2 ── */}
-          <div
-            className="group rounded-3xl overflow-hidden bg-white border border-zinc-100 lg:col-span-2"
-          >
+          <div className="group rounded-3xl overflow-hidden bg-white border border-zinc-100 lg:col-span-2">
             <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr] h-full">
               {/* Content */}
               <div className="flex flex-col justify-between p-7 lg:p-9 order-2 md:order-1">
@@ -98,9 +99,7 @@ export function ServicesDomains() {
           </div>
 
           {/* ── Card 2 ── */}
-          <div
-            className="group flex flex-col rounded-3xl overflow-hidden bg-white border border-zinc-100"
-          >
+          <div className="group flex flex-col rounded-3xl overflow-hidden bg-white border border-zinc-100">
             {/* Image */}
             <div className="relative overflow-hidden aspect-4/3">
               <Image
@@ -138,9 +137,7 @@ export function ServicesDomains() {
           </div>
 
           {/* ── Card 3 — full width with image right ── */}
-          <div
-            className="group rounded-3xl overflow-hidden bg-white border border-zinc-100 lg:col-span-3 flex flex-col lg:flex-row"
-          >
+          <div className="group rounded-3xl overflow-hidden bg-white border border-zinc-100 lg:col-span-3 flex flex-col lg:flex-row">
             {/* Content (left side on desktop) */}
             <div className="flex flex-col justify-between p-6 lg:p-9 flex-1 order-2 lg:order-1">
               <div>

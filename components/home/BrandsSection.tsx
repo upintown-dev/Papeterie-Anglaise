@@ -15,9 +15,7 @@ export function BrandsSection() {
   useReveal(textRef);
 
   return (
-    <section
-      className="relative py-8 lg:py-16 overflow-hidden"
-    >
+    <section className="relative py-8 lg:py-16 overflow-hidden">
       <GradientOverlay position="left" />
       <div className="container mx-auto max-w-[1440px] px-4 md:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-8 lg:gap-0 items-center overflow-hidden">
@@ -34,24 +32,21 @@ export function BrandsSection() {
             />
           </div>
 
-          <div ref={textRef} className="flex flex-col justify-center lg:pr-16 xl:pr-24 min-w-0 overflow-hidden reveal-stagger">
+          <div
+            ref={textRef}
+            className="flex flex-col justify-center lg:pr-16 xl:pr-24 min-w-0 overflow-hidden reveal-stagger"
+          >
             <div className="space-y-6 lg:space-y-8">
-              <p
-                className="text-[12px] lg:text-[14px] tracking-[0.3em] uppercase text-zinc-500"
-              >
+              <p className="text-[12px] lg:text-[14px] tracking-[0.3em] uppercase text-zinc-500">
                 Nos partenaires
               </p>
 
-              <h2
-                className="font-serif text-3xl md:text-4xl xl:text-5xl leading-[1.15] tracking-tight text-zinc-900"
-              >
+              <h2 className="font-serif text-3xl md:text-4xl xl:text-5xl leading-[1.15] tracking-tight text-zinc-900">
                 Des marques d&apos;exception,
                 <br className="hidden sm:block" /> choisies avec exigence
               </h2>
 
-              <p
-                className="text-zinc-500 text-base lg:text-lg leading-relaxed max-w-prose"
-              >
+              <p className="text-zinc-500 text-base lg:text-lg leading-relaxed max-w-prose">
                 Depuis plus de 150 ans, nous sélectionnons nos fournisseurs avec
                 la même rigueur que celle que nous appliquons à notre propre
                 métier.

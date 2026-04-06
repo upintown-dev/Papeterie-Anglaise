@@ -26,7 +26,20 @@ export default function ProductList({
   initialSearch = null,
 }: ProductListProps) {
   return (
-    <Suspense fallback={<div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-10 px-6"><ProductSkeleton /><ProductSkeleton /><ProductSkeleton /><ProductSkeleton /><ProductSkeleton /><ProductSkeleton /><ProductSkeleton /><ProductSkeleton /></div>}>
+    <Suspense
+      fallback={
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-10 px-6">
+          <ProductSkeleton />
+          <ProductSkeleton />
+          <ProductSkeleton />
+          <ProductSkeleton />
+          <ProductSkeleton />
+          <ProductSkeleton />
+          <ProductSkeleton />
+          <ProductSkeleton />
+        </div>
+      }
+    >
       <ProductListContent
         key={`${initialCategoryId ?? 'all'}-${initialSearch ?? ''}`}
         categories={categories}

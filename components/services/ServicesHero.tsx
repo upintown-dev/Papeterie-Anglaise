@@ -58,7 +58,8 @@ export function ServicesHero() {
               style={{ fontSize: 'clamp(3rem, 7.5vw, 6rem)' }}
             >
               Impressions
-              <br />artisanales à Bruxelles
+              <br />
+              artisanales à Bruxelles
             </h1>
 
             <p className="text-zinc-500 leading-relaxed max-w-[420px] opacity-0">
@@ -98,7 +99,10 @@ export function ServicesHero() {
               }}
             />
             {/* LCP overlay — fades out via GSAP, image always visible to browser */}
-            <div ref={overlayRef} className="absolute inset-0 bg-zinc-100 pointer-events-none" />
+            <div
+              ref={overlayRef}
+              className="absolute inset-0 bg-zinc-100 pointer-events-none"
+            />
           </div>
         </div>
       </div>

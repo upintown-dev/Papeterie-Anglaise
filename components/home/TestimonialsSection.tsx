@@ -49,9 +49,7 @@ export function TestimonialsSection() {
   useReveal(cardsRef);
 
   return (
-    <section
-      className="relative py-16 lg:py-24 border-t border-zinc-100 overflow-hidden"
-    >
+    <section className="relative py-16 lg:py-24 border-t border-zinc-100 overflow-hidden">
       <GradientOverlay position="left" />
       <div className="container mx-auto max-w-[1440px] px-6 md:px-10 relative z-10">
         {/* Header */}

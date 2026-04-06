@@ -108,7 +108,10 @@ export function ProductDetailContent({
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-8 lg:gap-16 xl:gap-20 items-start">
         <div ref={galleryRef} className="lg:sticky lg:top-[100px] relative">
           {/* LCP overlay — gallery always visible to browser; overlay fades out via GSAP */}
-          <div ref={galleryOverlayRef} className="absolute inset-0 bg-zinc-50 z-10 pointer-events-none" />
+          <div
+            ref={galleryOverlayRef}
+            className="absolute inset-0 bg-zinc-50 z-10 pointer-events-none"
+          />
           <ProductImageGallery product={product} />
         </div>
 

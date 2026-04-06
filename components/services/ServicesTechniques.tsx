@@ -48,10 +48,7 @@ export function ServicesTechniques() {
         {techniques.map((tech, i) => {
           const isEven = i % 2 === 0;
           return (
-            <div
-              key={tech.index}
-              className="grid grid-cols-1 lg:grid-cols-2"
-            >
+            <div key={tech.index} className="grid grid-cols-1 lg:grid-cols-2">
               {/* Image panel */}
               <div
                 className={`relative overflow-hidden bg-zinc-50 min-h-[260px] lg:min-h-[480px] ${
