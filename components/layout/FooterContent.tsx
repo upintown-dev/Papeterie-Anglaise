@@ -96,7 +96,7 @@ export function FooterContent({ categories }: FooterContentProps) {
         {/* Brand headline */}
         <div ref={brandRef} className="mb-12 border-b border-zinc-100 pb-12">
           <p className="text-[11px] tracking-[0.3em] uppercase text-zinc-500 mb-5">
-            Bruxelles &mdash; Depuis 1870
+            Bruxelles &mdash; Depuis 1872
           </p>
           <Link href="/" className="group inline-block">
             <Image

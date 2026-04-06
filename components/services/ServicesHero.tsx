@@ -50,7 +50,7 @@ export function ServicesHero() {
           {/* Text column */}
           <div ref={textRef} className="flex flex-col gap-7 order-2 lg:order-1">
             <p className="text-[14px] tracking-[0.28em] uppercase text-zinc-500 opacity-0">
-              Papeterie Artisanale · Bruxelles · Depuis 1870
+              Papeterie Artisanale · Bruxelles · Depuis 1872
             </p>
 
             <h1

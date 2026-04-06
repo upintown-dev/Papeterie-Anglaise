@@ -23,7 +23,7 @@ export function CtaSection() {
             Démarrer un projet
           </p>
           <p className="text-[11px] tracking-[0.25em] uppercase text-zinc-500">
-            Bruxelles — Depuis 1870
+            Bruxelles — Depuis 1872
           </p>
         </div>
 

@@ -225,7 +225,7 @@ export function HeroSection({ products }: HeroSectionProps) {
               ref={overlineRef}
               className="text-[14px] tracking-[0.25em] uppercase text-zinc-500 opacity-0"
             >
-              Bruxelles — Depuis 1870
+              Bruxelles — Depuis 1872
             </p>
             <h1
               ref={headingRef}
