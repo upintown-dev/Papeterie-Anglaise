@@ -23,12 +23,16 @@ type Props = {
 };
 
 export async function generateStaticParams() {
-  const [productSlugs, categorySlugs] = await Promise.all([
-    getAllProductSlugs(),
-    getAllCategorySlugs(),
-  ]);
-  const allSlugs = [...new Set([...categorySlugs, ...productSlugs])];
-  return allSlugs.map((slug) => ({ slug }));
+  try {
+    const [productSlugs, categorySlugs] = await Promise.all([
+      getAllProductSlugs(),
+      getAllCategorySlugs(),
+    ]);
+    const allSlugs = [...new Set([...categorySlugs, ...productSlugs])];
+    return allSlugs.map((slug) => ({ slug }));
+  } catch {
+    return [];
+  }
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
