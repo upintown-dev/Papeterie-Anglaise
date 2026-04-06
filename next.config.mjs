@@ -16,7 +16,10 @@ const ContentSecurityPolicy = [
   "default-src 'self'",
 
   // Next.js inline hydration scripts + Umami analytics
-  "script-src 'self' 'unsafe-inline' https://analytics.lab.upintown.dev",
+  // 'unsafe-eval' is required by React in development mode for call stack reconstruction
+  process.env.NODE_ENV === 'development'
+    ? "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://analytics.lab.upintown.dev"
+    : "script-src 'self' 'unsafe-inline' https://analytics.lab.upintown.dev",
 
   // Tailwind / styles inline
   "style-src 'self' 'unsafe-inline'",
