@@ -32,7 +32,13 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const { docs: rawProducts } = await getProducts({ limit: 3 });
+  const { docs: rawProducts } = await getProducts({ limit: 3 }).catch(() => ({
+    docs: [],
+    hasNextPage: false,
+    totalDocs: 0,
+    totalPages: 0,
+    page: 1,
+  }));
 
   const heroProducts = rawProducts.map((p) => {
     const first = p.images?.[0];

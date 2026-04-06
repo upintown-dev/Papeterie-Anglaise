@@ -37,8 +37,17 @@ export default async function ProductsPage({
   const { q } = await searchParams;
   const search = typeof q === 'string' ? q.trim() || null : null;
 
-  const [categories, { docs: initialProducts, hasNextPage }] =
-    await Promise.all([getCategories(), getProducts({ search })]);
+  const [categories, productsResult] = await Promise.all([
+    getCategories(),
+    getProducts({ search }).catch(() => ({
+      docs: [],
+      hasNextPage: false,
+      totalDocs: 0,
+      totalPages: 0,
+      page: 1,
+    })),
+  ]);
+  const { docs: initialProducts, hasNextPage } = productsResult;
 
   const itemListSchema = {
     '@context': 'https://schema.org',
