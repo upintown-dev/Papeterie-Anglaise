@@ -41,7 +41,7 @@ yarn-error.log*
 next-env.d.ts
 
 # payload
-payload-types.ts
+# payload-types.ts is committed so it's available at build time (no DB needed)
 
 # Sentry Config File
 .env.sentry-build-plugin

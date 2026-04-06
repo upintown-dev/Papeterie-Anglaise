@@ -214,6 +214,13 @@ const nextConfig = {
         destination: '/',
         permanent: true,
       },
+      // ── www → apex canonical redirect ────────────────────────────────
+      {
+        source: '/:path*',
+        destination: 'https://papeterieanglaise.be/:path*',
+        permanent: true,
+        has: [{ type: 'host', value: 'www.papeterieanglaise.be' }],
+      },
     ];
   },
   async headers() {
