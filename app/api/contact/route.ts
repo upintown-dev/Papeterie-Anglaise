@@ -47,6 +47,8 @@ const ALLOWED_PROJECT_TYPES = [
 ] as const;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const CONTACT_FROM = 'Papeterie Anglaise <contact@papeterieanglaise.be>';
+const CONTACT_TO = 'info@papeterieanglaise.com';
 
 function validate(
   body: Record<string, unknown>
@@ -171,8 +173,8 @@ export async function POST(req: Request) {
     };
 
     const { error } = await resend.emails.send({
-      from: 'Papeterie Anglaise <contact@papeterieanglaise.com>',
-      to: 'info@papeterieanglaise.com',
+      from: CONTACT_FROM,
+      to: CONTACT_TO,
       replyTo: email,
       subject: `Nouveau message – ${projectType}`,
       text: [
@@ -188,6 +190,33 @@ export async function POST(req: Request) {
     });
 
     if (error) throw error;
+
+    const { error: confirmationError } = await resend.emails.send({
+      from: CONTACT_FROM,
+      to: email,
+      subject: 'Confirmation de votre demande — Papeterie Anglaise',
+      text: [
+        `Bonjour ${name},`,
+        '',
+        'Nous avons bien reçu votre message et nous vous remercions.',
+        'Notre équipe vous répondra dans les meilleurs délais.',
+        '',
+        'Récapitulatif de votre demande :',
+        `- Type de projet : ${projectType}`,
+        phone ? `- Téléphone : ${phone}` : null,
+        '- Message :',
+        message,
+        '',
+        'Ceci est un email automatique, merci de ne pas y répondre directement.',
+        'Pour toute information complémentaire, vous pouvez nous écrire à info@papeterieanglaise.com.',
+        '',
+        'Papeterie Anglaise',
+      ]
+        .filter(Boolean)
+        .join('\n'),
+    });
+
+    if (confirmationError) throw confirmationError;
 
     return NextResponse.json({ success: true }, { headers: secureHeaders });
   } catch (error) {
