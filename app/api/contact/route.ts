@@ -50,6 +50,15 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const CONTACT_FROM = 'Papeterie Anglaise <contact@papeterieanglaise.be>';
 const CONTACT_TO = 'info@papeterieanglaise.com';
 
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
 function validate(
   body: Record<string, unknown>
 ): { field: string; message: string } | null {
@@ -195,6 +204,43 @@ export async function POST(req: Request) {
       from: CONTACT_FROM,
       to: email,
       subject: 'Confirmation de votre demande — Papeterie Anglaise',
+      html: `
+        <div style="margin:0;padding:24px 0;background:#f5f5f4;font-family:Georgia,'Times New Roman',serif;color:#1c1917;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;margin:0 auto;padding:0 16px;">
+            <tr>
+              <td>
+                <div style="background:#ffffff;border:1px solid #e7e5e4;border-radius:14px;overflow:hidden;">
+                  <div style="background:linear-gradient(135deg,#292524,#44403c);padding:22px 28px;">
+                    <p style="margin:0;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#d6d3d1;">Papeterie Anglaise</p>
+                    <h1 style="margin:8px 0 0;font-size:24px;line-height:1.25;color:#fafaf9;font-weight:500;">Confirmation de votre demande</h1>
+                  </div>
+
+                  <div style="padding:26px 28px;">
+                    <p style="margin:0 0 14px;font-size:16px;line-height:1.7;">Bonjour ${escapeHtml(name)},</p>
+                    <p style="margin:0 0 12px;font-size:16px;line-height:1.7;">Nous avons bien reçu votre message et nous vous remercions de votre confiance.</p>
+                    <p style="margin:0 0 20px;font-size:16px;line-height:1.7;">Notre équipe vous répondra dans les meilleurs délais.</p>
+
+                    <div style="background:#fafaf9;border:1px solid #e7e5e4;border-radius:10px;padding:16px 18px;">
+                      <p style="margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:0.06em;color:#78716c;">Récapitulatif</p>
+                      <p style="margin:0 0 8px;font-size:15px;line-height:1.6;"><strong>Type de projet:</strong> ${escapeHtml(projectType)}</p>
+                      ${phone ? `<p style="margin:0 0 8px;font-size:15px;line-height:1.6;"><strong>Téléphone:</strong> ${escapeHtml(phone)}</p>` : ''}
+                      <p style="margin:0 0 6px;font-size:15px;line-height:1.6;"><strong>Message:</strong></p>
+                      <p style="margin:0;font-size:15px;line-height:1.7;color:#44403c;white-space:normal;">${escapeHtml(message).replaceAll('\n', '<br/>')}</p>
+                    </div>
+
+                    <p style="margin:20px 0 0;font-size:14px;line-height:1.7;color:#57534e;">Ceci est un email automatique, merci de ne pas y répondre directement.</p>
+                    <p style="margin:8px 0 0;font-size:14px;line-height:1.7;color:#57534e;">Pour toute information complémentaire: <a href="mailto:info@papeterieanglaise.com" style="color:#1c1917;text-decoration:underline;">info@papeterieanglaise.com</a></p>
+                  </div>
+
+                  <div style="padding:16px 28px;background:#fafaf9;border-top:1px solid #e7e5e4;">
+                    <p style="margin:0;font-size:13px;color:#78716c;">Papeterie Anglaise · Avenue de Tervueren 219, 1150 Bruxelles</p>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      `,
       text: [
         `Bonjour ${name},`,
         '',
