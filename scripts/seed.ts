@@ -15,6 +15,28 @@
 import { getPayload } from 'payload';
 import config from '../payload.config';
 
+function toRichText(text: string) {
+  return {
+    root: {
+      type: 'root',
+      format: '' as const,
+      indent: 0,
+      version: 1,
+      direction: 'ltr' as const,
+      children: [
+        {
+          type: 'paragraph',
+          format: '' as const,
+          indent: 0,
+          version: 1,
+          direction: 'ltr' as const,
+          children: [{ type: 'text', format: 0, text, version: 1 }],
+        },
+      ],
+    },
+  };
+}
+
 // Picsum Photos — seed déterministe, format : /seed/{nom}/800/600
 const PICSUM = (seed: string) => `https://picsum.photos/seed/${seed}/800/600`;
 
@@ -192,7 +214,8 @@ async function main(): Promise<void> {
   type ProductInput = {
     name: string;
     slug: string;
-    description: string;
+    description: ReturnType<typeof toRichText>;
+    status: 'published';
     category: number;
     images: { image: number; alt: string }[];
     hasVariants: boolean;
@@ -205,8 +228,10 @@ async function main(): Promise<void> {
     {
       name: 'Carnet à couverture rigide',
       slug: 'carnet-couverture-rigide',
-      description:
-        'Carnet en papier ivoire 90 g/m² avec couverture rigide, couture Smyth pour une ouverture à plat parfaite. Idéal pour les notes du quotidien, les croquis ou la prise de notes en réunion. Dos toilé et fermeture à élastique.',
+      status: 'published',
+      description: toRichText(
+        'Carnet en papier ivoire 90 g/m² avec couverture rigide, couture Smyth pour une ouverture à plat parfaite. Idéal pour les notes du quotidien, les croquis ou la prise de notes en réunion. Dos toilé et fermeture à élastique.'
+      ),
       category: catCahiers.id,
       images: [
         { image: imgCarnetRigide.id, alt: 'Carnet à couverture rigide' },
@@ -222,8 +247,10 @@ async function main(): Promise<void> {
     {
       name: 'Cahier en toile de lin naturel',
       slug: 'cahier-toile-lin-naturel',
-      description:
-        "Cahier artisanal recouvert d'une toile de lin naturel non teintée, avec 200 pages en papier vergé crème 80 g/m². La reliure cousue main garantit une tenue exceptionnelle dans la durée. Signet intégré et pochette intérieure.",
+      status: 'published',
+      description: toRichText(
+        "Cahier artisanal recouvert d'une toile de lin naturel non teintée, avec 200 pages en papier vergé crème 80 g/m². La reliure cousue main garantit une tenue exceptionnelle dans la durée. Signet intégré et pochette intérieure."
+      ),
       category: catCahiers.id,
       images: [
         { image: imgCahierLin.id, alt: 'Cahier en toile de lin naturel' },
@@ -234,8 +261,10 @@ async function main(): Promise<void> {
     {
       name: 'Carnet en cuir pleine fleur',
       slug: 'carnet-cuir-pleine-fleur',
-      description:
-        "Carnet de luxe en cuir pleine fleur tanné à l'ancienne, intérieur en papier 100 g/m². Chaque exemplaire est unique grâce aux variations naturelles du cuir. Fermeture par lanière, marque-pages et élastique de maintien. Format A5.",
+      status: 'published',
+      description: toRichText(
+        "Carnet de luxe en cuir pleine fleur tanné à l'ancienne, intérieur en papier 100 g/m². Chaque exemplaire est unique grâce aux variations naturelles du cuir. Fermeture par lanière, marque-pages et élastique de maintien. Format A5."
+      ),
       category: catCahiers.id,
       images: [
         { image: imgCarnetCuir1.id, alt: 'Carnet en cuir pleine fleur' },
@@ -254,8 +283,10 @@ async function main(): Promise<void> {
     {
       name: "Porte-plume en bois d'érable",
       slug: 'porte-plume-bois-erable',
-      description:
-        "Porte-plume tourné à la main dans un bois d'érable massif, compatible avec les plumes Leonardt et Gillot. Sa forme ergonomique assure un maintien confortable pour de longues sessions d'écriture ou de calligraphie. Livré avec une plume medium.",
+      status: 'published',
+      description: toRichText(
+        "Porte-plume tourné à la main dans un bois d'érable massif, compatible avec les plumes Leonardt et Gillot. Sa forme ergonomique assure un maintien confortable pour de longues sessions d'écriture ou de calligraphie. Livré avec une plume medium."
+      ),
       category: catStylos.id,
       images: [
         { image: imgPortePlume.id, alt: "Porte-plume en bois d'érable" },
@@ -266,8 +297,10 @@ async function main(): Promise<void> {
     {
       name: 'Stylo plume à piston',
       slug: 'stylo-plume-piston',
-      description:
-        "Stylo plume de qualité supérieure équipé d'un mécanisme à piston en résine acrylique noire avec garnitures en or 23K. Compatible avec toutes les encres standards. Corps hexagonal antidérapant, capuchon à visser. Écriture fluide et régulière.",
+      status: 'published',
+      description: toRichText(
+        "Stylo plume de qualité supérieure équipé d'un mécanisme à piston en résine acrylique noire avec garnitures en or 23K. Compatible avec toutes les encres standards. Corps hexagonal antidérapant, capuchon à visser. Écriture fluide et régulière."
+      ),
       category: catStylos.id,
       images: [
         { image: imgStyloPlume1.id, alt: 'Stylo plume à piston' },
@@ -285,8 +318,10 @@ async function main(): Promise<void> {
     {
       name: 'Coffret initiation à la calligraphie',
       slug: 'coffret-initiation-calligraphie',
-      description:
-        "Coffret complet pour débuter la calligraphie anglaise et gothique : 3 porte-plumes en bois, 12 plumes Leonardt assorties, 1 flacon d'encre noire de Chine 30 ml, 5 feuilles de papier calligraphie A4 et un guide d'apprentissage illustré. Idéal comme cadeau.",
+      status: 'published',
+      description: toRichText(
+        "Coffret complet pour débuter la calligraphie anglaise et gothique : 3 porte-plumes en bois, 12 plumes Leonardt assorties, 1 flacon d'encre noire de Chine 30 ml, 5 feuilles de papier calligraphie A4 et un guide d'apprentissage illustré. Idéal comme cadeau."
+      ),
       category: catStylos.id,
       images: [
         { image: imgCoffretCalli1.id, alt: 'Coffret initiation calligraphie' },
@@ -300,8 +335,10 @@ async function main(): Promise<void> {
     {
       name: 'Papier vélin ivoire 100 g/m²',
       slug: 'papier-velin-ivoire-100g',
-      description:
-        "Papier vélin de haute qualité, teinte ivoire naturelle, 100 g/m², fabriqué en France. Surface lisse idéale pour l'écriture à la plume, l'impression laser ou jet d'encre. Sans acide pour une conservation exceptionnelle. Ramette de 100 feuilles.",
+      status: 'published',
+      description: toRichText(
+        "Papier vélin de haute qualité, teinte ivoire naturelle, 100 g/m², fabriqué en France. Surface lisse idéale pour l'écriture à la plume, l'impression laser ou jet d'encre. Sans acide pour une conservation exceptionnelle. Ramette de 100 feuilles."
+      ),
       category: catPapier.id,
       images: [{ image: imgVelin.id, alt: 'Papier vélin ivoire' }],
       hasVariants: true,
@@ -315,8 +352,10 @@ async function main(): Promise<void> {
     {
       name: 'Coffret de correspondance premium',
       slug: 'coffret-correspondance-premium',
-      description:
-        'Coffret élégant contenant 20 feuilles de papier vélin blanc cassé 120 g/m² et 10 enveloppes doublées soie format C5, présenté dans un étui cartonné toilé. Parfait pour une correspondance personnelle ou professionnelle de prestige.',
+      status: 'published',
+      description: toRichText(
+        'Coffret élégant contenant 20 feuilles de papier vélin blanc cassé 120 g/m² et 10 enveloppes doublées soie format C5, présenté dans un étui cartonné toilé. Parfait pour une correspondance personnelle ou professionnelle de prestige.'
+      ),
       category: catPapier.id,
       images: [
         { image: imgCoffretCorro.id, alt: 'Coffret de correspondance premium' },
@@ -327,8 +366,10 @@ async function main(): Promise<void> {
     {
       name: 'Enveloppes doublées soie',
       slug: 'enveloppes-doublees-soie',
-      description:
-        "Enveloppes de prestige en papier vergé 100 g/m², doublées intérieurement d'une soie de couleur assortie. Rabat gommé traditionnel. Idéales pour invitations de mariage, correspondance formelle ou envois de vœux. Boîte de 25 enveloppes.",
+      status: 'published',
+      description: toRichText(
+        "Enveloppes de prestige en papier vergé 100 g/m², doublées intérieurement d'une soie de couleur assortie. Rabat gommé traditionnel. Idéales pour invitations de mariage, correspondance formelle ou envois de vœux. Boîte de 25 enveloppes."
+      ),
       category: catPapier.id,
       images: [{ image: imgEnveloppes.id, alt: 'Enveloppes doublées soie' }],
       hasVariants: true,
@@ -344,8 +385,10 @@ async function main(): Promise<void> {
     {
       name: 'Bâtonnets de cire à cacheter',
       slug: 'batonnets-cire-cacheter',
-      description:
-        'Cire à cacheter artisanale sans acide, formulée pour une fusion optimale à basse température. Idéale pour sceller enveloppes, décorer invitations et cartes. Finition brillante et cassante authentique. Boîte de 10 bâtonnets.',
+      status: 'published',
+      description: toRichText(
+        'Cire à cacheter artisanale sans acide, formulée pour une fusion optimale à basse température. Idéale pour sceller enveloppes, décorer invitations et cartes. Finition brillante et cassante authentique. Boîte de 10 bâtonnets.'
+      ),
       category: catSceaux.id,
       images: [{ image: imgCire.id, alt: 'Bâtonnets de cire à cacheter' }],
       hasVariants: true,
@@ -360,8 +403,10 @@ async function main(): Promise<void> {
     {
       name: 'Sceau en laiton massif',
       slug: 'sceau-laiton-massif',
-      description:
-        'Sceau artisanal en laiton massif coulé et gravé à la main, monté sur manche en bois de rosewood. Motifs disponibles : initiales, fleur de lys, armoiries classiques, étoile à cinq branches. Diamètre : 2,5 cm. Fabriqué sur commande.',
+      status: 'published',
+      description: toRichText(
+        'Sceau artisanal en laiton massif coulé et gravé à la main, monté sur manche en bois de rosewood. Motifs disponibles : initiales, fleur de lys, armoiries classiques, étoile à cinq branches. Diamètre : 2,5 cm. Fabriqué sur commande.'
+      ),
       category: catSceaux.id,
       images: [{ image: imgSceau.id, alt: 'Sceau en laiton massif' }],
       hasVariants: false,
@@ -370,8 +415,10 @@ async function main(): Promise<void> {
     {
       name: 'Pistolet à colle pour cire',
       slug: 'pistolet-colle-cire',
-      description:
-        "Alternative moderne à la cire traditionnelle : pistolet à colle chaude conçu pour les bâtonnets de cire à cacheter. Température d'application précisément contrôlée pour une fusion parfaite et sans brûlures. Livré sans bâtonnet.",
+      status: 'published',
+      description: toRichText(
+        "Alternative moderne à la cire traditionnelle : pistolet à colle chaude conçu pour les bâtonnets de cire à cacheter. Température d'application précisément contrôlée pour une fusion parfaite et sans brûlures. Livré sans bâtonnet."
+      ),
       category: catSceaux.id,
       images: [
         { image: imgPistolet.id, alt: 'Pistolet à colle pour cire à cacheter' },
@@ -384,8 +431,10 @@ async function main(): Promise<void> {
     {
       name: 'Agenda annuel en cuir souple',
       slug: 'agenda-annuel-cuir-souple',
-      description:
-        "Agenda annuel de prestige en cuir souple grainé, présentation une semaine sur deux pages. Papier ivoire 90 g/m² résistant à l'encre des plumes. Comprend un répertoire, des pages de notes et une pochette. Fermeture à élastique et porte-stylo intégré.",
+      status: 'published',
+      description: toRichText(
+        "Agenda annuel de prestige en cuir souple grainé, présentation une semaine sur deux pages. Papier ivoire 90 g/m² résistant à l'encre des plumes. Comprend un répertoire, des pages de notes et une pochette. Fermeture à élastique et porte-stylo intégré."
+      ),
       category: catAgendas.id,
       images: [{ image: imgAgenda1.id, alt: 'Agenda annuel en cuir souple' }],
       hasVariants: true,
@@ -398,8 +447,10 @@ async function main(): Promise<void> {
     {
       name: 'Bullet Journal édition prestige',
       slug: 'bullet-journal-prestige',
-      description:
-        'Bullet journal format A5, papier pointillé 120 g/m² blanc chamois. 240 pages numérotées, index intégré, 3 marque-pages, pochette extensible et fermeture à élastique. Couverture souple au grain discret.',
+      status: 'published',
+      description: toRichText(
+        'Bullet journal format A5, papier pointillé 120 g/m² blanc chamois. 240 pages numérotées, index intégré, 3 marque-pages, pochette extensible et fermeture à élastique. Couverture souple au grain discret.'
+      ),
       category: catAgendas.id,
       images: [
         { image: imgBulletJournal1.id, alt: 'Bullet journal prestige' },
@@ -414,8 +465,10 @@ async function main(): Promise<void> {
     {
       name: 'Carnet de planification hebdomadaire',
       slug: 'carnet-planification-hebdomadaire',
-      description:
-        "Carnet de 52 semaines non daté pour s'adapter à votre rythme. Chaque double page propose une vue hebdomadaire structurée : liste de priorités, planning horaire et suivi d'habitudes. Format A5, papier 90 g/m².",
+      status: 'published',
+      description: toRichText(
+        "Carnet de 52 semaines non daté pour s'adapter à votre rythme. Chaque double page propose une vue hebdomadaire structurée : liste de priorités, planning horaire et suivi d'habitudes. Format A5, papier 90 g/m²."
+      ),
       category: catAgendas.id,
       images: [
         {
