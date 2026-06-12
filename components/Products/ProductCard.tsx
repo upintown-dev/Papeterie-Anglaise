@@ -1,13 +1,14 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import type { Product } from '@/payload-types';
+import { toRelativeUrl } from '@/lib/product-utils';
 
 function getMainImage(product: Product): { url: string; alt: string } | null {
   const first = product.images?.[0];
   if (!first) return null;
   const media = first.image;
   if (!media || typeof media === 'number') return null;
-  const url = media.sizes?.card?.url ?? media.sizes?.tablet?.url ?? media.url;
+  const url = toRelativeUrl(media.sizes?.card?.url ?? media.sizes?.tablet?.url ?? media.url);
   if (!url) return null;
   return { url, alt: first.alt ?? product.name };
 }
@@ -24,7 +25,7 @@ export function ProductCard({ product }: { product: Product }) {
   const price = new Intl.NumberFormat('fr-FR', {
     style: 'currency',
     currency: 'EUR',
-  }).format(product.price);
+  }).format(product.price ?? 0);
 
   return (
     <Link href={`/produits/${product.slug}`} className="group block">

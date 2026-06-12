@@ -3,10 +3,11 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import type { Product, Media } from '@/payload-types';
+import { toRelativeUrl } from '@/lib/product-utils';
 
 function getMediaUrl(media: Media | number | null): string | null {
   if (!media || typeof media === 'number') return null;
-  return (
+  return toRelativeUrl(
     media.sizes?.tablet?.url ?? media.sizes?.card?.url ?? media.url ?? null
   );
 }

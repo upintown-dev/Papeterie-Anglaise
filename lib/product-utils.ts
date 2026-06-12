@@ -5,6 +5,23 @@
 
 import type { Product } from '@/payload-types';
 
+/**
+ * Strips the origin from localhost URLs so Next.js Image doesn't try to
+ * fetch them as remote images (which fails because localhost is a private IP).
+ */
+export function toRelativeUrl(url: string | null | undefined): string | null {
+  if (!url) return null;
+  try {
+    const parsed = new URL(url);
+    if (parsed.hostname === 'localhost') {
+      return parsed.pathname + parsed.search;
+    }
+  } catch {
+    // already a relative path
+  }
+  return url;
+}
+
 export type ProductVariant = {
   name: string;
   sku: string;
@@ -25,11 +42,11 @@ export type ProductImage = {
  */
 export function getProductPrice(product: Product): number {
   if (!product.hasVariants) {
-    return product.price;
+    return product.price ?? 0;
   }
 
   if (!product.variants || product.variants.length === 0) {
-    return product.price;
+    return product.price ?? 0;
   }
 
   // Find default variant

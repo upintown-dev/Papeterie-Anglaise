@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { NavCategory } from '@/lib/categories';
 import { NAV_CATEGORY_LIMIT } from '@/lib/constants';
+import { toRelativeUrl } from '@/lib/product-utils';
 
 export function ScrollableCategoryGrid({ items }: { items: NavCategory[] }) {
   const visible = items.slice(0, NAV_CATEGORY_LIMIT);
@@ -98,9 +99,9 @@ export function ScrollableCategoryGrid({ items }: { items: NavCategory[] }) {
               activeId === category.id ? 'opacity-100' : 'opacity-0'
             }`}
           >
-            {category.image ? (
+            {toRelativeUrl(category.image) ? (
               <Image
-                src={category.image}
+                src={toRelativeUrl(category.image)!}
                 alt={category.name}
                 fill
                 className="object-cover"
