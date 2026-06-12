@@ -1,5 +1,15 @@
 import type { CollectionConfig } from 'payload';
+import { APIError } from 'payload';
 import { revalidateCategories } from '../lib/revalidate';
+
+function toSlug(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
 
 export const Categories: CollectionConfig = {
   slug: 'categories',
@@ -20,20 +30,18 @@ export const Categories: CollectionConfig = {
     afterDelete: [() => revalidateCategories()],
     beforeDelete: [
       async ({ req, id }) => {
-        // Check if any products are using this category
         const products = await req.payload.find({
           collection: 'products',
-          where: {
-            category: {
-              equals: id,
-            },
-          },
+          where: { category: { equals: id } },
           limit: 1,
         });
 
         if (products.docs.length > 0) {
-          throw new Error(
-            'Cannot delete this category because it has products attached to it. Please reassign or delete the products first.'
+          throw new APIError(
+            'Impossible de supprimer cette catégorie : des produits y sont attachés. Réassignez ou supprimez ces produits en premier.',
+            400,
+            undefined,
+            true
           );
         }
       },
@@ -52,15 +60,14 @@ export const Categories: CollectionConfig = {
       unique: true,
       admin: {
         position: 'sidebar',
+        description:
+          'URL de la catégorie — généré automatiquement à la création. À mettre à jour manuellement si vous renommez la catégorie.',
       },
       hooks: {
         beforeValidate: [
           ({ value, data }) => {
             if (!value && data?.name) {
-              return data.name
-                .toLowerCase()
-                .replace(/ /g, '-')
-                .replace(/[^\w-]+/g, '');
+              return toSlug(data.name);
             }
             return value;
           },
@@ -68,9 +75,24 @@ export const Categories: CollectionConfig = {
       },
     },
     {
+      name: 'order',
+      type: 'number',
+      label: "Ordre d'affichage",
+      defaultValue: 100,
+      admin: {
+        position: 'sidebar',
+        description:
+          "Détermine l'ordre dans les filtres et la navigation (1 = premier). Par défaut : 100.",
+      },
+    },
+    {
       name: 'image',
       type: 'upload',
       relationTo: 'media',
+      admin: {
+        description:
+          'Image affichée dans le menu de navigation lors du survol de cette catégorie.',
+      },
     },
   ],
 };

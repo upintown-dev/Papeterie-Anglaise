@@ -7,6 +7,7 @@ import { unstable_cache } from 'next/cache';
 import { getPayload } from 'payload';
 import config from '@/payload.config';
 import type { Category } from '@/payload-types';
+import { toRelativeUrl } from '@/lib/product-utils';
 
 /** Normalized category shape for navbar and filters (id as string for URLs) */
 export type NavCategory = {
@@ -21,7 +22,7 @@ function getImageUrl(image: Category['image']): string | null {
   if (typeof image === 'number') return null;
   const url =
     image?.url ?? image?.sizes?.card?.url ?? image?.sizes?.thumbnail?.url;
-  return typeof url === 'string' && url ? url : null;
+  return toRelativeUrl(typeof url === 'string' && url ? url : null);
 }
 
 /** Converts a Payload Category to NavCategory */
@@ -97,7 +98,7 @@ export const getCategories = unstable_cache(
         collection: 'categories',
         depth: 1,
         limit: 100,
-        sort: 'name',
+        sort: 'order',
         pagination: false,
       });
       return (result.docs as Category[]).map(toNavCategory);
