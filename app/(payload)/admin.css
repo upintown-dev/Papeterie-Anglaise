@@ -59,8 +59,10 @@ h3 {
 
 /* ── Sidebar nav : lien actif en bleu Papeterie ──────────── */
 [data-theme='light'] .nav__link--active,
-[data-theme='light'] .nav__link--active * {
-  color: #343aed;
+[data-theme='light'] .nav__link--active *,
+[data-theme='dark'] .nav__link--active,
+[data-theme='dark'] .nav__link--active * {
+  color: var(--color-blue-500);
 }
 
 /* ── Logo admin responsive ───────────────────────────────── */

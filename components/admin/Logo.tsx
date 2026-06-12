@@ -21,7 +21,7 @@ export default function Logo() {
       <span
         style={{
           fontFamily: "'Inter', system-ui, sans-serif",
-          fontSize: '9px',
+          fontSize: '11px',
           fontWeight: 400,
           color: 'var(--theme-elevation-450, #a1a1aa)',
           letterSpacing: '0.22em',

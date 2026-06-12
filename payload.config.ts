@@ -58,7 +58,7 @@ export default buildConfig({
       },
     },
     meta: {
-      titleSuffix: '— Papeterie Anglaise',
+      titleSuffix: process.env.NODE_ENV === 'production' ? '— Papeterie Anglaise' : '— Papeterie Anglaise (dev)',
     },
     theme: 'light',
   },

@@ -5,7 +5,7 @@ export default function Icon() {
         width: '32px',
         height: '32px',
         borderRadius: '7px',
-        background: '#343aed',
+        background: 'var(--color-blue-500)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
