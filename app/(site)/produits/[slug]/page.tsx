@@ -11,6 +11,7 @@ import {
   getCategories,
 } from '@/lib/categories';
 import { ProductDetailContent } from '@/components/Products/ProductDetailContent';
+import { lexicalToPlainText, lexicalToHtml } from '@/lib/lexical-html';
 import ProductList from '@/components/Products/ProductList';
 import ProductsHeader from '@/components/Products/ProductsHeader';
 import type { Media, Category } from '@/payload-types';
@@ -70,19 +71,31 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? firstImageEntry.image
       : null;
 
-  const title = product.name;
-  const description =
-    product.description.length > 155
-      ? product.description.slice(0, 152) + '…'
-      : product.description;
+  const title = product.seoMetaTitle || product.name;
 
-  const ogImages = firstImage?.url
+  const rawDescription =
+    product.seoMetaDescription || lexicalToPlainText(product.description);
+  const description =
+    rawDescription.length > 155
+      ? rawDescription.slice(0, 152) + '…'
+      : rawDescription;
+
+  const seoOgImage =
+    product.seoOgImage && typeof product.seoOgImage !== 'number'
+      ? product.seoOgImage
+      : null;
+  const ogImageSource = seoOgImage ?? firstImage;
+  const ogImageAlt = seoOgImage
+    ? (seoOgImage.alt ?? product.name)
+    : (firstImageEntry?.alt ?? product.name);
+
+  const ogImages = ogImageSource?.url
     ? [
         {
-          url: firstImage.url,
-          width: firstImage.width ?? undefined,
-          height: firstImage.height ?? undefined,
-          alt: firstImageEntry?.alt ?? product.name,
+          url: ogImageSource.url,
+          width: ogImageSource.width ?? undefined,
+          height: ogImageSource.height ?? undefined,
+          alt: ogImageAlt,
         },
       ]
     : undefined;
@@ -219,7 +232,7 @@ export default async function ProductOrCategoryPage({ params }: Props) {
     '@id': `${SITE_URL}/produits/${slug}#product`,
     url: `${SITE_URL}/produits/${slug}`,
     name: product.name,
-    description: product.description,
+    description: lexicalToPlainText(product.description),
     sku: slug,
     ...(productImages.length > 0 && { image: productImages }),
     brand: {
@@ -280,6 +293,7 @@ export default async function ProductOrCategoryPage({ params }: Props) {
           <ProductDetailContent
             product={product}
             productCategory={productCategory}
+            descriptionHtml={lexicalToHtml(product.description)}
           />
         </div>
       </main>

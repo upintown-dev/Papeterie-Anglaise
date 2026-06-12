@@ -15,11 +15,13 @@ const formatPrice = (amount: number) =>
 type ProductDetailContentProps = {
   product: Product;
   productCategory: Category | null;
+  descriptionHtml: string;
 };
 
 export function ProductDetailContent({
   product,
   productCategory,
+  descriptionHtml,
 }: ProductDetailContentProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const breadcrumbRef = useRef<HTMLElement>(null);
@@ -135,19 +137,20 @@ export function ProductDetailContent({
                   À partir de
                 </p>
                 <p className="font-serif text-2xl text-zinc-900">
-                  {formatPrice(product.price)}
+                  {formatPrice(product.price ?? 0)}
                 </p>
               </div>
             ) : (
               <p className="font-serif text-2xl text-zinc-900">
-                {formatPrice(product.price)}
+                {formatPrice(product.price ?? 0)}
               </p>
             )}
           </div>
 
-          <p className="animate-detail opacity-0 text-sm text-zinc-600 leading-relaxed mb-8">
-            {product.description}
-          </p>
+          <div
+            className="animate-detail opacity-0 text-sm text-zinc-600 leading-relaxed mb-8 [&>p]:mb-3 [&>p:last-child]:mb-0 [&>ul]:list-disc [&>ul]:pl-5 [&>ul]:mb-3 [&>ol]:list-decimal [&>ol]:pl-5 [&>ol]:mb-3 [&_li]:mb-1 [&_strong]:font-semibold [&_strong]:text-zinc-700 [&_em]:italic"
+            dangerouslySetInnerHTML={{ __html: descriptionHtml }}
+          />
 
           {hasVariants && product.variants && (
             <div className="animate-detail opacity-0 mb-8">
