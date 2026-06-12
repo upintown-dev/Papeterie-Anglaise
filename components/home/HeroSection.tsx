@@ -161,7 +161,7 @@ export function HeroSection({ products }: HeroSectionProps) {
                 {/* Label — active product name */}
                 <div className="absolute bottom-0 left-0 right-0 z-20 bg-linear-to-t from-black/55 to-transparent px-3 pt-10 pb-3 pointer-events-none">
                   <p className="text-[12px] tracking-[0.18em] uppercase text-white/90 truncate">
-                    Nos nouveautés
+                    Notre sélection
                   </p>
                 </div>
                 <ArrowBadge />

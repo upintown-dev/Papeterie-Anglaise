@@ -5,7 +5,8 @@ import { GradientOverlay } from '@/components/ui/GradientOverlay';
 import { ServicesPreviewSection } from '@/components/home/ServicesPreviewSection';
 import { TestimonialsSection } from '@/components/home/TestimonialsSection';
 import { CtaSection } from '@/components/home/CtaSection';
-import { getProducts } from '@/lib/products';
+import { getFeaturedProducts } from '@/lib/products';
+import { toRelativeUrl } from '@/lib/product-utils';
 import type { Media } from '@/payload-types';
 
 export const metadata: Metadata = {
@@ -32,13 +33,7 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const { docs: rawProducts } = await getProducts({ limit: 3 }).catch(() => ({
-    docs: [],
-    hasNextPage: false,
-    totalDocs: 0,
-    totalPages: 0,
-    page: 1,
-  }));
+  const rawProducts = await getFeaturedProducts().catch(() => []);
 
   const heroProducts = rawProducts.map((p) => {
     const first = p.images?.[0];
@@ -46,7 +41,7 @@ export default async function Home() {
     const imageUrl =
       !media || typeof media === 'number'
         ? null
-        : ((media as Media).sizes?.card?.url ?? (media as Media).url ?? null);
+        : toRelativeUrl((media as Media).sizes?.card?.url ?? (media as Media).url ?? null);
     return { slug: p.slug, name: p.name, imageUrl };
   });
 

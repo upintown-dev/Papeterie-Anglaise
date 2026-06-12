@@ -41,7 +41,9 @@ export function getProducts(
   const hasCategory = Boolean(categoryId && !Number.isNaN(Number(categoryId)));
   const hasSearch = Boolean(search?.trim());
 
-  const where: Where | undefined =
+  const publishedFilter: Where = { status: { equals: 'published' } };
+
+  const contentFilter: Where | undefined =
     hasCategory && hasSearch
       ? {
           and: [
@@ -54,6 +56,10 @@ export function getProducts(
         : hasSearch
           ? { name: { like: search } }
           : undefined;
+
+  const where: Where = contentFilter
+    ? { and: [publishedFilter, contentFilter] }
+    : publishedFilter;
 
   return unstable_cache(
     async () => {
@@ -86,6 +92,45 @@ export function getProducts(
   )();
 }
 
+/**
+ * Fetches up to 3 featured products for the homepage hero.
+ * Falls back to the 3 most recent published products if none are marked featured.
+ */
+export function getFeaturedProducts(): Promise<Product[]> {
+  return unstable_cache(
+    async () => {
+      const payload = await getPayload({ config });
+
+      const featured = await payload.find({
+        collection: 'products',
+        depth: 1,
+        limit: 3,
+        sort: '-createdAt',
+        where: {
+          and: [
+            { status: { equals: 'published' } },
+            { featured: { equals: true } },
+          ],
+        },
+      });
+
+      if (featured.docs.length > 0) return featured.docs as Product[];
+
+      const latest = await payload.find({
+        collection: 'products',
+        depth: 1,
+        limit: 3,
+        sort: '-createdAt',
+        where: { status: { equals: 'published' } },
+      });
+
+      return latest.docs as Product[];
+    },
+    ['featured-products'],
+    { revalidate: 300, tags: ['products'] }
+  )();
+}
+
 /** Fetches a single product by slug. Use in Server Components. */
 export function getProductBySlug(slug: string): Promise<Product | null> {
   return unstable_cache(
@@ -95,7 +140,7 @@ export function getProductBySlug(slug: string): Promise<Product | null> {
         collection: 'products',
         depth: 2,
         limit: 1,
-        where: { slug: { equals: slug } },
+        where: { and: [{ slug: { equals: slug } }, { status: { equals: 'published' } }] },
       });
       return (result.docs[0] as Product) ?? null;
     },
@@ -114,6 +159,7 @@ export const getAllProductSlugs = unstable_cache(
       depth: 0,
       limit: 1000,
       pagination: false,
+      where: { status: { equals: 'published' } },
     });
     return (result.docs as Product[]).map((p) => p.slug);
   },
@@ -130,6 +176,7 @@ export const getAllProductsForSitemap = unstable_cache(
       depth: 0,
       limit: 1000,
       pagination: false,
+      where: { status: { equals: 'published' } },
     });
     return (result.docs as Product[]).map((p) => ({
       slug: p.slug,
