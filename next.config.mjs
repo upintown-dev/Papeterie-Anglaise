@@ -61,11 +61,23 @@ const nextConfig = {
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'images.unsplash.com' },
-      { protocol: 'http', hostname: 'localhost', pathname: '/**' },
+      { protocol: 'http', hostname: 'localhost', port: '3000', pathname: '/**' },
       { protocol: 'https', hostname: 'localhost', pathname: '/**' },
       // Production VPS — required for Payload CMS media optimization
       { protocol: 'https', hostname: 'papeterieanglaise.be', pathname: '/**' },
     ],
+  },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: '/api/media/file/:path*',
+          destination: '/media/:path*',
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
   },
   async redirects() {
     return [
