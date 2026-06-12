@@ -1,11 +1,34 @@
 import type { CollectionConfig } from 'payload';
+import { ValidationError } from 'payload';
+import {
+  lexicalEditor,
+  BoldFeature,
+  ItalicFeature,
+  UnorderedListFeature,
+  OrderedListFeature,
+  ParagraphFeature,
+} from '@payloadcms/richtext-lexical';
 import { revalidateProducts } from '../lib/revalidate';
+
+function toSlug(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
 
 export const Products: CollectionConfig = {
   slug: 'products',
   admin: {
     useAsTitle: 'name',
-    defaultColumns: ['name', 'category', 'price', 'hasVariants'],
+    defaultColumns: ['name', 'category', 'price', 'status', 'featured'],
+    preview: (doc) => {
+      const slug = typeof doc?.slug === 'string' ? doc.slug : '';
+      const base = process.env.NEXT_PUBLIC_SERVER_URL ?? 'http://localhost:3000';
+      return slug ? `${base}/produits/${slug}` : null;
+    },
   },
   access: {
     read: () => true,
@@ -29,15 +52,14 @@ export const Products: CollectionConfig = {
       unique: true,
       admin: {
         position: 'sidebar',
+        description:
+          'URL du produit — généré automatiquement à la création. À mettre à jour manuellement si vous renommez le produit.',
       },
       hooks: {
         beforeValidate: [
           ({ value, data }) => {
             if (!value && data?.name) {
-              return data.name
-                .toLowerCase()
-                .replace(/ /g, '-')
-                .replace(/[^\w-]+/g, '');
+              return toSlug(data.name);
             }
             return value;
           },
@@ -46,8 +68,17 @@ export const Products: CollectionConfig = {
     },
     {
       name: 'description',
-      type: 'textarea',
+      type: 'richText',
       required: true,
+      editor: lexicalEditor({
+        features: () => [
+          ParagraphFeature(),
+          BoldFeature(),
+          ItalicFeature(),
+          UnorderedListFeature(),
+          OrderedListFeature(),
+        ],
+      }),
     },
     {
       name: 'category',
@@ -88,42 +119,119 @@ export const Products: CollectionConfig = {
         description: 'First image will be used as the main product image',
       },
     },
-    // Product Variants Section
+    // ── SEO (collapsible — fermé par défaut) ─────────────────
     {
-      name: 'hasVariants',
+      type: 'collapsible',
+      label: 'Référencement (SEO)',
+      admin: {
+        initCollapsed: true,
+        description:
+          'Optionnel — ces champs remplacent les métadonnées générées automatiquement.',
+      },
+      fields: [
+        {
+          name: 'seoMetaTitle',
+          type: 'text',
+          label: 'Titre SEO',
+          admin: {
+            description:
+              'Titre affiché dans les résultats de recherche. Par défaut : nom du produit. Maximum 60 caractères recommandés.',
+          },
+        },
+        {
+          name: 'seoMetaDescription',
+          type: 'textarea',
+          label: 'Description SEO',
+          admin: {
+            description:
+              'Description affichée dans les résultats de recherche. Par défaut : début de la description. Maximum 155 caractères.',
+          },
+        },
+        {
+          name: 'seoOgImage',
+          type: 'upload',
+          label: 'Image de partage',
+          relationTo: 'media',
+          admin: {
+            description:
+              'Image affichée lors du partage sur les réseaux sociaux. Par défaut : première image du produit.',
+          },
+        },
+      ],
+    },
+    // ── Sidebar fields ────────────────────────────────────────
+    {
+      name: 'status',
+      type: 'select',
+      options: [
+        { label: 'Brouillon', value: 'draft' },
+        { label: 'Publié', value: 'published' },
+      ],
+      defaultValue: 'draft',
+      required: true,
+      admin: {
+        position: 'sidebar',
+        description:
+          'Brouillon = invisible sur le site. Publié = visible par les visiteurs.',
+      },
+    },
+    {
+      name: 'featured',
       type: 'checkbox',
-      label: 'Has Variants',
+      label: 'À la une',
       defaultValue: false,
       admin: {
         position: 'sidebar',
         description:
-          'Enable if this product has multiple variants (size, color, etc.)',
+          'Affiche ce produit dans le carrousel de la page d\'accueil (section principale). ⚠️ Le produit doit être en statut "Publié" pour apparaître. Maximum 3 produits à la fois.',
       },
     },
-    // Base price (used when no variants, or as reference price)
+    {
+      name: 'hasVariants',
+      type: 'checkbox',
+      label: 'A des variantes',
+      defaultValue: false,
+      admin: {
+        position: 'sidebar',
+        description:
+          'Activer si ce produit existe en plusieurs déclinaisons (taille, couleur…)',
+      },
+    },
+    // Base price — hidden when variants are active; auto-calculated in beforeChange
     {
       name: 'price',
       type: 'number',
-      label: 'Base Price',
-      required: true,
+      label: 'Prix de base (€)',
       min: 0,
+      validate: (
+        value: number | null | undefined,
+        options: { data?: Record<string, unknown> }
+      ) => {
+        if (!options.data?.hasVariants && (value === undefined || value === null)) {
+          return "Le prix de base est requis lorsque le produit n'a pas de variantes.";
+        }
+        return true;
+      },
       admin: {
-        description: 'Base price (used if no variants, or as starting price)',
+        position: 'sidebar',
+        condition: (data) => !data?.hasVariants,
+        description: 'Prix affiché sur le site.',
       },
     },
     // Variants Array
     {
       name: 'variants',
       type: 'array',
-      label: 'Product Variants',
+      label: 'Déclinaisons',
       minRows: 1,
       labels: {
-        singular: 'Variant',
-        plural: 'Variants',
+        singular: 'Déclinaison',
+        plural: 'Déclinaisons',
       },
       admin: {
         condition: (data) => data.hasVariants === true,
-        description: 'Define different options like sizes, colors, or bundles',
+        description:
+          'Définissez les différentes options (taille, couleur, quantité…). Le prix de base sera automatiquement défini sur le prix le plus bas.',
       },
       fields: [
         {
@@ -131,7 +239,7 @@ export const Products: CollectionConfig = {
           type: 'text',
           required: true,
           admin: {
-            description: 'e.g., "A4 - 100 sheets", "Blue", "Large"',
+            description: 'ex. "A4 - 100 feuilles", "Bleu", "Grand"',
           },
         },
         {
@@ -148,13 +256,7 @@ export const Products: CollectionConfig = {
                 if (value) return value;
                 const slug: string = data?.slug ?? 'produit';
                 const variantName: string = siblingData?.name ?? '';
-                const base = `${slug}-${variantName}`
-                  .toLowerCase()
-                  .normalize('NFD')
-                  .replace(/[\u0300-\u036f]/g, '')
-                  .replace(/[^a-z0-9]+/g, '-')
-                  .replace(/^-+|-+$/g, '');
-                return base;
+                return toSlug(`${slug}-${variantName}`);
               },
             ],
           },
@@ -165,23 +267,23 @@ export const Products: CollectionConfig = {
           required: true,
           min: 0,
           admin: {
-            description: 'Price for this specific variant',
+            description: 'Prix pour cette déclinaison spécifique',
           },
         },
         {
           name: 'isDefault',
           type: 'checkbox',
-          label: 'Default Variant',
+          label: 'Déclinaison par défaut',
           defaultValue: false,
           admin: {
-            description: 'Select this variant by default on product page',
+            description:
+              'Sélectionnée par défaut sur la page produit. Une seule déclinaison peut être par défaut — les doublons sont supprimés automatiquement.',
           },
         },
       ],
       hooks: {
         beforeValidate: [
-          ({ value }) => {
-            // Ensure only one default variant
+          ({ value }: { value?: { isDefault?: boolean }[] | null }) => {
             if (value && Array.isArray(value)) {
               let hasDefault = false;
               return value.map((variant: { isDefault?: boolean }) => {
@@ -206,7 +308,7 @@ export const Products: CollectionConfig = {
     afterDelete: [() => revalidateProducts()],
     beforeChange: [
       ({ data }) => {
-        // Normalize variants: admin UI may send 0 (number) instead of [] when hasVariants is false
+        // Normalize variants
         if (!data.hasVariants) {
           data.variants = [];
         } else if (!Array.isArray(data.variants)) {
@@ -218,19 +320,43 @@ export const Products: CollectionConfig = {
           data.hasVariants &&
           (!data.variants || data.variants.length === 0)
         ) {
-          throw new Error(
-            'Products with variants must have at least one variant defined.'
-          );
+          throw new ValidationError({
+            errors: [
+              {
+                path: 'variants',
+                message:
+                  'Vous devez définir au moins une déclinaison lorsque "A des variantes" est activé.',
+              },
+            ],
+          });
         }
 
-        // Validate unique SKUs across variants
+        // Validate unique SKUs
         if (data.hasVariants && data.variants && data.variants.length > 0) {
           const skus = data.variants
             .map((v: { sku?: string }) => v.sku)
             .filter(Boolean);
           const uniqueSkus = new Set(skus);
           if (skus.length !== uniqueSkus.size) {
-            throw new Error('Each variant must have a unique SKU.');
+            throw new ValidationError({
+              errors: [
+                {
+                  path: 'variants',
+                  message:
+                    'Chaque déclinaison doit avoir une référence (SKU) unique.',
+                },
+              ],
+            });
+          }
+
+          // Auto-set base price to minimum variant price
+          const variantPrices = data.variants
+            .map((v: { price?: number }) => v.price)
+            .filter(
+              (p: unknown): p is number => typeof p === 'number' && p >= 0
+            );
+          if (variantPrices.length > 0) {
+            data.price = Math.min(...variantPrices);
           }
         }
 

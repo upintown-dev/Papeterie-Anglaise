@@ -154,8 +154,25 @@ export interface User {
 export interface Product {
   id: number;
   name: string;
+  /**
+   * URL du produit — généré automatiquement à la création. À mettre à jour manuellement si vous renommez le produit.
+   */
   slug: string;
-  description: string;
+  description: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
   category: number | Category;
   /**
    * First image will be used as the main product image
@@ -169,20 +186,40 @@ export interface Product {
     id?: string | null;
   }[];
   /**
-   * Enable if this product has multiple variants (size, color, etc.)
+   * Titre affiché dans les résultats de recherche. Par défaut : nom du produit. Maximum 60 caractères recommandés.
+   */
+  seoMetaTitle?: string | null;
+  /**
+   * Description affichée dans les résultats de recherche. Par défaut : début de la description. Maximum 155 caractères.
+   */
+  seoMetaDescription?: string | null;
+  /**
+   * Image affichée lors du partage sur les réseaux sociaux. Par défaut : première image du produit.
+   */
+  seoOgImage?: (number | null) | Media;
+  /**
+   * Brouillon = invisible sur le site. Publié = visible par les visiteurs.
+   */
+  status: 'draft' | 'published';
+  /**
+   * Affiche ce produit dans le carrousel de la page d'accueil (section principale). ⚠️ Le produit doit être en statut "Publié" pour apparaître. Maximum 3 produits à la fois.
+   */
+  featured?: boolean | null;
+  /**
+   * Activer si ce produit existe en plusieurs déclinaisons (taille, couleur…)
    */
   hasVariants?: boolean | null;
   /**
-   * Base price (used if no variants, or as starting price)
+   * Prix affiché sur le site.
    */
-  price: number;
+  price?: number | null;
   /**
-   * Define different options like sizes, colors, or bundles
+   * Définissez les différentes options (taille, couleur, quantité…). Le prix de base sera automatiquement défini sur le prix le plus bas.
    */
   variants?:
     | {
         /**
-         * e.g., "A4 - 100 sheets", "Blue", "Large"
+         * ex. "A4 - 100 feuilles", "Bleu", "Grand"
          */
         name: string;
         /**
@@ -190,11 +227,11 @@ export interface Product {
          */
         sku?: string | null;
         /**
-         * Price for this specific variant
+         * Prix pour cette déclinaison spécifique
          */
         price: number;
         /**
-         * Select this variant by default on product page
+         * Sélectionnée par défaut sur la page produit. Une seule déclinaison peut être par défaut — les doublons sont supprimés automatiquement.
          */
         isDefault?: boolean | null;
         id?: string | null;
@@ -210,7 +247,17 @@ export interface Product {
 export interface Category {
   id: number;
   name: string;
+  /**
+   * URL de la catégorie — généré automatiquement à la création. À mettre à jour manuellement si vous renommez la catégorie.
+   */
   slug: string;
+  /**
+   * Détermine l'ordre dans les filtres et la navigation (1 = premier). Par défaut : 100.
+   */
+  order?: number | null;
+  /**
+   * Image affichée dans le menu de navigation lors du survol de cette catégorie.
+   */
   image?: (number | null) | Media;
   updatedAt: string;
   createdAt: string;
@@ -384,6 +431,11 @@ export interface ProductsSelect<T extends boolean = true> {
         alt?: T;
         id?: T;
       };
+  seoMetaTitle?: T;
+  seoMetaDescription?: T;
+  seoOgImage?: T;
+  status?: T;
+  featured?: T;
   hasVariants?: T;
   price?: T;
   variants?:
@@ -405,6 +457,7 @@ export interface ProductsSelect<T extends boolean = true> {
 export interface CategoriesSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
+  order?: T;
   image?: T;
   updatedAt?: T;
   createdAt?: T;
