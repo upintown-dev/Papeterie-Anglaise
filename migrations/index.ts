@@ -1,9 +1,9 @@
-import * as migration_20260304_002016_initial_schema from './20260304_002016_initial_schema';
+import * as migration_20260611_132614 from './20260611_132614';
 
 export const migrations = [
   {
-    up: migration_20260304_002016_initial_schema.up,
-    down: migration_20260304_002016_initial_schema.down,
-    name: '20260304_002016_initial_schema',
+    up: migration_20260611_132614.up,
+    down: migration_20260611_132614.down,
+    name: '20260611_132614'
   },
 ];
