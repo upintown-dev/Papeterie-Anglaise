@@ -9,6 +9,15 @@ export async function register() {
         ALTER TABLE products ADD COLUMN IF NOT EXISTS seo_og_image_id integer;
         ALTER TABLE categories ADD COLUMN IF NOT EXISTS "order" numeric DEFAULT 100;
       `)
+      const migrations = ['20260611_132614', '20260618_add_missing_columns']
+      for (const name of migrations) {
+        await pool.query(
+          `INSERT INTO payload_migrations (name, batch, updated_at, created_at)
+           SELECT $1, 1, NOW(), NOW()
+           WHERE NOT EXISTS (SELECT 1 FROM payload_migrations WHERE name = $1)`,
+          [name]
+        )
+      }
       console.log('[instrumentation] schema patch OK')
     } catch (e) {
       console.error('[instrumentation] schema patch failed:', (e as Error).message)
