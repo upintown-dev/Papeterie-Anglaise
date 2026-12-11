@@ -63,7 +63,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const product = await getProductBySlug(slug);
-  if (!product) return {};
+  if (!product) notFound();
 
   const firstImageEntry = product.images?.[0];
   const firstImage =
