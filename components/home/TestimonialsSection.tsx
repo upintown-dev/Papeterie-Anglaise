@@ -1,24 +1,24 @@
 'use client';
 
-import Image from 'next/image';
 import { useRef } from 'react';
 import { GradientOverlay } from '@/components/ui/GradientOverlay';
 import { useReveal } from '@/lib/useReveal';
 
+// Note relevée le 11/12/2026 — à mettre à jour avec la fiche Google
+const GOOGLE_LISTING_URL =
+  'https://www.google.com/maps/search/?api=1&query=Papeterie+Anglaise+Place+Saint-Lambert+16+Woluwe-Saint-Lambert';
+
 const reviews = [
   {
     name: 'Isabelle M.',
-    photo: '/testimonials/44.webp',
     text: "J'ai découvert un endroit merveilleux, où l'on trouve des articles d'une grande qualité et d'une belle élégance, et où les propriétaires vous accueillent avec une gentillesse et un professionnalisme remarquables. J'ai été ravie de ma visite et ne manquerai pas d'y retourner !",
   },
   {
     name: 'Camille L.',
-    photo: '/testimonials/68.webp',
     text: 'Je suis absolument ravie de mes invitations de mariage ! Le résultat a dépassé toutes mes attentes : élégant, raffiné, et parfaitement en accord avec le thème de notre mariage.',
   },
   {
     name: 'Thomas B.',
-    photo: '/testimonials/32.webp',
     text: "Une boutique incontournable pour les amateurs de stylos. J'y ai trouvé un stylo plume et une bouteille d'encre magnifiques. Le propriétaire est accueillant et passionné — il m'a guidé avec enthousiasme vers la plume idéale. Je recommande vivement !",
   },
 ];
@@ -67,7 +67,12 @@ export function TestimonialsSection() {
           </div>
 
           {/* Google badge */}
-          <div className="flex items-center gap-2.5 text-zinc-400">
+          <a
+            href={GOOGLE_LISTING_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2.5 text-zinc-500 hover:text-zinc-900 transition-colors duration-200"
+          >
             <svg
               className="w-5 h-5 shrink-0"
               viewBox="0 0 24 24"
@@ -92,9 +97,9 @@ export function TestimonialsSection() {
               />
             </svg>
             <span className="text-[11px] tracking-[0.15em] uppercase">
-              4,4/5 étoiles sur Google
+              4,5/5 — 49 avis sur Google
             </span>
-          </div>
+          </a>
         </div>
 
         {/* Cards */}
@@ -124,21 +129,15 @@ export function TestimonialsSection() {
 
               {/* Author */}
               <div className="flex items-center gap-3 pt-4 border-t border-zinc-100">
-                <div className="relative w-9 h-9 rounded-full overflow-hidden shrink-0">
-                  <Image
-                    src={review.photo}
-                    alt={review.name}
-                    fill
-                    sizes="36px"
-                    className="object-cover"
-                  />
+                <div
+                  aria-hidden
+                  className="w-9 h-9 rounded-full bg-zinc-200 text-zinc-600 font-serif text-sm flex items-center justify-center shrink-0"
+                >
+                  {review.name.charAt(0)}
                 </div>
                 <div>
                   <p className="text-[13px] font-medium text-zinc-800">
                     {review.name}
-                  </p>
-                  <p className="text-[11px] text-zinc-400 tracking-wide">
-                    Avis Google vérifié
                   </p>
                 </div>
               </div>
