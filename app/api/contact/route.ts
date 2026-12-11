@@ -9,7 +9,7 @@ const secureHeaders = {
 
 // ── Rate limiting ────────────────────────────────────────────────────────────
 const rateLimit = new Map<string, { count: number; resetAt: number }>();
-const MAX_REQUESTS = 3;
+const MAX_REQUESTS = 5;
 const WINDOW_MS = 60 * 60 * 1000; // 1 hour
 
 function checkRateLimit(ip: string): boolean {
@@ -64,7 +64,7 @@ function validate(
 ): { field: string; message: string } | null {
   const { name, email, phone, projectType, message } = body;
 
-  const normalizedName = String(name).trim();
+  const normalizedName = String(name ?? '').trim();
   if (!normalizedName) return { field: 'name', message: 'Le nom est requis.' };
   if (normalizedName.length > 100)
     return {
@@ -101,7 +101,7 @@ function validate(
       message: 'Veuillez sélectionner un type de projet valide.',
     };
 
-  const normalizedMessage = String(message).trim();
+  const normalizedMessage = String(message ?? '').trim();
   if (!normalizedMessage || normalizedMessage.length < 10)
     return {
       field: 'message',
@@ -129,16 +129,6 @@ export async function POST(req: Request) {
     realIp?.trim() ??
     (forwarded ? forwarded.split(',').at(-1)!.trim() : '127.0.0.1');
 
-  if (!checkRateLimit(ip)) {
-    return NextResponse.json(
-      {
-        field: 'root',
-        message: 'Trop de tentatives. Réessayez dans une heure.',
-      },
-      { status: 429, headers: secureHeaders }
-    );
-  }
-
   let body: Record<string, unknown>;
   try {
     body = await req.json();
@@ -164,6 +154,18 @@ export async function POST(req: Request) {
       status: 400,
       headers: secureHeaders,
     });
+  }
+
+  // Checked after validation so that typos don't use up the visitor's quota
+  if (!checkRateLimit(ip)) {
+    return NextResponse.json(
+      {
+        field: 'root',
+        message:
+          'Trop de messages envoyés. Réessayez dans une heure ou écrivez-nous à',
+      },
+      { status: 429, headers: secureHeaders }
+    );
   }
 
   // Send email via Resend
@@ -200,7 +202,9 @@ export async function POST(req: Request) {
 
     if (error) throw error;
 
-    const { error: confirmationError } = await resend.emails.send({
+    // The shop has the request at this point: a failed confirmation must not be
+    // reported as an error, or the visitor would send the request again.
+    const confirmation = {
       from: CONTACT_FROM,
       to: email,
       subject: 'Confirmation de votre demande — Papeterie Anglaise',
@@ -233,7 +237,7 @@ export async function POST(req: Request) {
                   </div>
 
                   <div style="padding:16px 28px;background:#fafaf9;border-top:1px solid #e7e5e4;">
-                    <p style="margin:0;font-size:13px;color:#78716c;">Papeterie Anglaise · Avenue de Tervueren 219, 1150 Bruxelles</p>
+                    <p style="margin:0;font-size:13px;color:#78716c;">Papeterie Anglaise · Place Saint-Lambert 16 B, 1200 Bruxelles</p>
                   </div>
                 </div>
               </td>
@@ -260,9 +264,15 @@ export async function POST(req: Request) {
       ]
         .filter(Boolean)
         .join('\n'),
-    });
+    };
 
-    if (confirmationError) throw confirmationError;
+    try {
+      const { error: confirmationError } =
+        await resend.emails.send(confirmation);
+      if (confirmationError) throw confirmationError;
+    } catch (confirmationError) {
+      console.error('[contact] confirmation email failed:', confirmationError);
+    }
 
     return NextResponse.json({ success: true }, { headers: secureHeaders });
   } catch (error) {
