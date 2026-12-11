@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import Link from 'next/link';
+import { orderLink } from '@/lib/contact';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { ProductImageGallery } from '@/components/Products/ProductImageGallery';
 import type { Product, Category } from '@/payload-types';
@@ -192,7 +193,7 @@ export function ProductDetailContent({
 
           <div className="animate-detail opacity-0 pt-2">
             <Link
-              href="/contact"
+              href={orderLink(product.name)}
               className="inline-flex items-center gap-3 px-6 py-3.5 bg-zinc-900 text-white text-[11px] tracking-[0.18em] uppercase font-semibold hover:bg-zinc-800 transition-colors duration-300 w-full justify-center sm:w-auto"
             >
               Commander ce produit

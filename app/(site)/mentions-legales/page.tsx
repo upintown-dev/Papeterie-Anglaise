@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: 'Mentions Légales',
   description:
     'Mentions légales du site papeterieanglaise.be — Papeterie Anglaise, Woluwe-Saint-Lambert, Bruxelles.',
-  robots: { index: false, follow: false },
+  robots: { index: false, follow: true },
 };
 
 const LAST_UPDATE = '3 mars 2026';

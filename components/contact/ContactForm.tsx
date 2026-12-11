@@ -1,20 +1,11 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useRef, useState, useSyncExternalStore } from 'react';
+import { PRODUCT_ORDER, PROJECT_TYPES } from '@/lib/contact';
 import { useReveal } from '@/lib/useReveal';
 import Link from 'next/link';
 
-const projectTypes = [
-  'Faire-part de mariage',
-  'Faire-part de naissance',
-  "Cartons d'invitation",
-  'Cartes de visite',
-  'Livrets de messe',
-  'Menus & cartons de table',
-  'Cartes de correspondance',
-  'Souvenirs de communion',
-  'Autre',
-];
+const projectTypes = PROJECT_TYPES;
 
 type FormState = {
   name: string;
@@ -31,16 +22,50 @@ const EMPTY_FORM: FormState = {
   name: '',
   email: '',
   phone: '',
-  projectType: projectTypes[0],
+  projectType: projectTypes[0] as string,
   message: '',
   honeypot: '',
 };
 
+const noSubscription = () => () => {};
+const productFromUrl = () =>
+  new URLSearchParams(window.location.search)
+    .get('produit')
+    ?.trim()
+    .slice(0, 120) || null;
+
+/**
+ * Opened from « Commander ce produit »: the form starts with the product
+ * filled in. The page is static, so the URL is only read in the browser.
+ */
 export function ContactForm() {
+  const product = useSyncExternalStore(
+    noSubscription,
+    productFromUrl,
+    () => null
+  );
+  return <ContactFormFields key={product ?? ''} initialProduct={product} />;
+}
+
+function ContactFormFields({
+  initialProduct,
+}: {
+  initialProduct: string | null;
+}) {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const [form, setForm] = useState<FormState>(EMPTY_FORM);
+  const [form, setForm] = useState<FormState>(() =>
+    initialProduct
+      ? {
+          ...EMPTY_FORM,
+          projectType: PRODUCT_ORDER,
+          message: `Bonjour,\n\nJe souhaiterais commander : ${initialProduct}.\n\n`,
+        }
+      : EMPTY_FORM
+  );
   const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
   const [errors, setErrors] = useState<FormErrors>({});
+
+  const [product, setProduct] = useState(initialProduct);
 
   useReveal(sectionRef);
 
@@ -59,6 +84,7 @@ export function ContactForm() {
       if (res.ok) {
         setStatus('success');
         setForm(EMPTY_FORM);
+        setProduct(null);
         return;
       }
 
@@ -82,7 +108,7 @@ export function ContactForm() {
   const labelClass = 'text-[10px] tracking-[0.2em] uppercase text-zinc-600';
 
   return (
-    <div ref={sectionRef} className="reveal">
+    <div ref={sectionRef} id="formulaire" className="reveal scroll-mt-28">
       <p className="text-[10px] tracking-[0.25em] uppercase text-zinc-500 mb-6">
         Soumettre un projet
       </p>
@@ -91,6 +117,15 @@ export function ContactForm() {
         <br />
         votre projet
       </h2>
+
+      {product && status !== 'success' && (
+        <p className="mb-8 border-l-2 border-zinc-900 pl-4 text-sm text-zinc-700">
+          Commande : <strong className="font-medium">{product}</strong>
+          <br />
+          Précisez la quantité et la version souhaitée ; nous vous répondrons
+          avec la disponibilité.
+        </p>
+      )}
 
       {status === 'success' ? (
         <div className="py-14 border-t border-zinc-100">

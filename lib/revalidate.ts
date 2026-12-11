@@ -1,23 +1,18 @@
 import { revalidateTag } from 'next/cache';
 
-/** Invalidates all cached product queries immediately. */
-export function revalidateProducts(): void {
+type Tag = 'products' | 'categories' | 'boutique' | 'avis';
+
+/**
+ * Expires cached content right away, so that the shop owner sees a change on
+ * the site as soon as they save it.
+ */
+export function revalidate(...tags: Tag[]): void {
   try {
-    revalidateTag('products', 'max');
+    for (const tag of tags) revalidateTag(tag, { expire: 0 });
   } catch {
     // No-op outside of Next.js request context (e.g. seed scripts)
   }
 }
 
-/**
- * Invalidates cached category queries and product queries.
- * Products are included because they embed category data.
- */
-export function revalidateCategories(): void {
-  try {
-    revalidateTag('categories', 'max');
-    revalidateTag('products', 'max');
-  } catch {
-    // No-op outside of Next.js request context (e.g. seed scripts)
-  }
-}
+/** Products embed their category, and empty categories are hidden. */
+export const revalidateCatalogue = () => revalidate('products', 'categories');

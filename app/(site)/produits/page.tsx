@@ -1,9 +1,10 @@
 import { Metadata } from 'next';
 import ProductList from '@/components/Products/ProductList';
 import ProductsHeader from '@/components/Products/ProductsHeader';
+import { jsonLd } from '@/lib/json-ld';
 import { getCategories } from '@/lib/categories';
 import { getProducts } from '@/lib/products';
-import type { Media } from '@/payload-types';
+import { getProductMedia } from '@/lib/product-utils';
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? 'https://papeterieanglaise.be';
@@ -58,13 +59,8 @@ export default async function ProductsPage({
     url: `${SITE_URL}/produits`,
     numberOfItems: initialProducts.length,
     itemListElement: initialProducts.map((product, index) => {
-      const firstImage = product.images?.[0]?.image;
-      const imageUrl =
-        firstImage && typeof firstImage !== 'number'
-          ? ((firstImage as Media).sizes?.card?.url ??
-            (firstImage as Media).url ??
-            null)
-          : null;
+      const [media] = getProductMedia(product);
+      const imageUrl = media?.sizes?.card?.url ?? media?.url;
       return {
         '@type': 'ListItem',
         position: index + 1,
@@ -85,7 +81,7 @@ export default async function ProductsPage({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(itemListSchema) }}
       />
       <main className="min-h-screen bg-zinc-50 pb-20">
         <div className="container mx-auto max-w-[1920px]">

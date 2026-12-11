@@ -6,8 +6,8 @@ import { ServicesPreviewSection } from '@/components/home/ServicesPreviewSection
 import { TestimonialsSection } from '@/components/home/TestimonialsSection';
 import { CtaSection } from '@/components/home/CtaSection';
 import { getFeaturedProducts } from '@/lib/products';
-import { toRelativeUrl } from '@/lib/product-utils';
-import type { Media } from '@/payload-types';
+import { getProductMedia, toRelativeUrl } from '@/lib/product-utils';
+import { getAvis, getBoutique } from '@/lib/boutique';
 
 export const metadata: Metadata = {
   title: {
@@ -33,16 +33,16 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const rawProducts = await getFeaturedProducts().catch(() => []);
+  const [rawProducts, avis, boutique] = await Promise.all([
+    getFeaturedProducts().catch(() => []),
+    getAvis().catch(() => []),
+    getBoutique(),
+  ]);
 
   const heroProducts = rawProducts.map((p) => {
-    const first = p.images?.[0];
-    const media = first?.image;
-    const imageUrl =
-      !media || typeof media === 'number'
-        ? null
-        : toRelativeUrl((media as Media).sizes?.card?.url ?? (media as Media).url ?? null);
-    return { slug: p.slug, name: p.name, imageUrl };
+    const [media] = getProductMedia(p);
+    const imageUrl = toRelativeUrl(media?.sizes?.card?.url ?? media?.url);
+    return { slug: p.slug ?? '', name: p.name, imageUrl };
   });
 
   return (
@@ -54,7 +54,11 @@ export default async function Home() {
       <HeroSection products={heroProducts} />
       <BrandsSection />
       <ServicesPreviewSection />
-      <TestimonialsSection />
+      <TestimonialsSection
+        avis={avis}
+        googleNote={boutique.googleNote}
+        googleAvis={boutique.googleAvis}
+      />
       <CtaSection />
     </main>
   );

@@ -5,10 +5,10 @@ export const metadata: Metadata = {
   title: 'Politique de Confidentialité',
   description:
     'Politique de confidentialité et de protection des données personnelles de la Papeterie Anglaise, conformément au RGPD et à la législation belge.',
-  robots: { index: false, follow: false },
+  robots: { index: false, follow: true },
 };
 
-const LAST_UPDATE = '3 mars 2026';
+const LAST_UPDATE = '11 décembre 2026';
 
 export default function PolitiqueDeConfidentialitePage() {
   return (
@@ -117,7 +117,7 @@ export default function PolitiqueDeConfidentialitePage() {
             <div className="flex flex-col gap-4">
               <LegalRow
                 purpose="Données du formulaire de contact"
-                basis="Durée nécessaire au traitement de la demande, puis suppression"
+                basis="12 mois maximum après réception, puis suppression"
               />
               <LegalRow
                 purpose="Données Umami"
@@ -143,6 +143,12 @@ export default function PolitiqueDeConfidentialitePage() {
                 purpose="Google Maps (affichage cartographique)"
                 country="États-Unis"
                 privacy="https://policies.google.com/privacy"
+              />
+              <ProcessorRow
+                name="Resend"
+                purpose="Envoi des e-mails du formulaire de contact"
+                country="États-Unis"
+                privacy="https://resend.com/legal/privacy-policy"
               />
               <ProcessorRow
                 name="Umami"

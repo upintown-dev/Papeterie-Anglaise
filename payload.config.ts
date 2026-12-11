@@ -11,6 +11,10 @@ import { Users } from './collections/Users';
 import { Products } from './collections/Products';
 import { Categories } from './collections/Categories';
 import { Media } from './collections/Media';
+import { Messages } from './collections/Messages';
+import { Avis } from './collections/Avis';
+import { Boutique } from './globals/Boutique';
+import { migrations } from './migrations';
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
@@ -56,23 +60,56 @@ export default buildConfig({
         Logo: '@/components/admin/Logo',
         Icon: '@/components/admin/Icon',
       },
+      views: {
+        dashboard: { Component: '@/components/admin/Dashboard' },
+      },
     },
     meta: {
-      titleSuffix: process.env.NODE_ENV === 'production' ? '— Papeterie Anglaise' : '— Papeterie Anglaise (dev)',
+      titleSuffix:
+        process.env.NODE_ENV === 'production'
+          ? '— Papeterie Anglaise'
+          : '— Papeterie Anglaise (dev)',
     },
     theme: 'light',
+    avatar: 'default',
+    dateFormat: "d MMMM yyyy 'à' HH:mm",
   },
-  collections: [Users, Products, Categories, Media],
+  collections: [Products, Categories, Media, Messages, Avis, Users],
+  globals: [Boutique],
   editor: lexicalEditor({}),
   secret: payloadSecret,
   db: postgresAdapter({
     pool: {
       connectionString: process.env.DATABASE_URI || '',
     },
+    // Apply pending migrations when the production server starts
+    prodMigrations: migrations,
   }),
   i18n: {
     supportedLanguages: { fr },
     fallbackLanguage: 'fr',
+    translations: {
+      fr: {
+        general: {
+          createNew: 'Ajouter',
+          createNewLabel: 'Ajouter : {{label}}',
+          addNewLabel: 'Ajouter {{label}}',
+          addLabel: 'Ajouter {{label}}',
+          creatingNewLabel: 'Nouveau : {{label}}',
+          untitled: 'Nouveau',
+        },
+        fields: {
+          addLabel: 'Ajouter {{label}}',
+          chooseFromExisting: 'Choisir une photo déjà envoyée',
+        },
+        version: {
+          publish: 'Publier sur le site',
+          publishChanges: 'Publier sur le site',
+          saveDraft: 'Garder en brouillon',
+          unpublish: 'Retirer du site',
+        },
+      },
+    },
   },
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),

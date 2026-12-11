@@ -2,20 +2,17 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import type { Product, Media } from '@/payload-types';
-import { toRelativeUrl } from '@/lib/product-utils';
-
-function getMediaUrl(media: Media | number | null): string | null {
-  if (!media || typeof media === 'number') return null;
-  return toRelativeUrl(
-    media.sizes?.tablet?.url ?? media.sizes?.card?.url ?? media.url ?? null
-  );
-}
+import type { Product } from '@/payload-types';
+import { getProductMedia, toRelativeUrl } from '@/lib/product-utils';
 
 export function ProductImageGallery({ product }: { product: Product }) {
-  const images = product.images.filter(
-    (img) => img.image && typeof img.image !== 'number'
-  );
+  const images = getProductMedia(product).map((media) => ({
+    id: media.id,
+    alt: media.alt || product.name,
+    url: toRelativeUrl(
+      media.sizes?.tablet?.url ?? media.sizes?.card?.url ?? media.url
+    ),
+  }));
   const [activeIndex, setActiveIndex] = useState(0);
 
   if (images.length === 0) {
@@ -28,9 +25,7 @@ export function ProductImageGallery({ product }: { product: Product }) {
     );
   }
 
-  const activeImage = images[activeIndex];
-  const activeUrl = getMediaUrl(activeImage.image as Media);
-  const activeAlt = activeImage.alt ?? product.name;
+  const { url: activeUrl, alt: activeAlt } = images[activeIndex];
 
   return (
     <>
@@ -38,11 +33,10 @@ export function ProductImageGallery({ product }: { product: Product }) {
       <div className="flex gap-3 xl:gap-4">
         {images.length > 1 && (
           <div className="hidden lg:flex flex-col gap-2 w-16 xl:w-[4.5rem] shrink-0">
-            {images.map((img, i) => {
-              const url = getMediaUrl(img.image as Media);
+            {images.map(({ id, url, alt }, i) => {
               return (
                 <button
-                  key={img.id ?? i}
+                  key={id}
                   onClick={() => setActiveIndex(i)}
                   aria-label={`Image ${i + 1}`}
                   className={`relative aspect-square overflow-hidden bg-zinc-100 transition-all duration-200 ${
@@ -54,7 +48,7 @@ export function ProductImageGallery({ product }: { product: Product }) {
                   {url && (
                     <Image
                       src={url}
-                      alt={img.alt ?? product.name}
+                      alt={alt}
                       fill
                       className="object-cover"
                       sizes="72px"
@@ -91,11 +85,10 @@ export function ProductImageGallery({ product }: { product: Product }) {
       {/* Mobile: horizontal thumbnail strip */}
       {images.length > 1 && (
         <div className="lg:hidden flex gap-2 mt-3 overflow-x-auto no-scrollbar pb-0.5">
-          {images.map((img, i) => {
-            const url = getMediaUrl(img.image as Media);
+          {images.map(({ id, url, alt }, i) => {
             return (
               <button
-                key={img.id ?? i}
+                key={id}
                 onClick={() => setActiveIndex(i)}
                 aria-label={`Image ${i + 1}`}
                 className={`relative aspect-square w-14 shrink-0 overflow-hidden bg-zinc-100 transition-all duration-200 ${
@@ -107,7 +100,7 @@ export function ProductImageGallery({ product }: { product: Product }) {
                 {url && (
                   <Image
                     src={url}
-                    alt={img.alt ?? product.name}
+                    alt={alt}
                     fill
                     className="object-cover"
                     sizes="56px"

@@ -4,11 +4,11 @@ import { useRef } from 'react';
 import { GradientOverlay } from '@/components/ui/GradientOverlay';
 import { useReveal } from '@/lib/useReveal';
 
-// Note relevée le 11/12/2026 — à mettre à jour avec la fiche Google
 const GOOGLE_LISTING_URL =
   'https://www.google.com/maps/search/?api=1&query=Papeterie+Anglaise+Place+Saint-Lambert+16+Woluwe-Saint-Lambert';
 
-const reviews = [
+// Shown until reviews are added from the dashboard
+const DEFAULT_REVIEWS = [
   {
     name: 'Isabelle M.',
     text: "J'ai découvert un endroit merveilleux, où l'on trouve des articles d'une grande qualité et d'une belle élégance, et où les propriétaires vous accueillent avec une gentillesse et un professionnalisme remarquables. J'ai été ravie de ma visite et ne manquerai pas d'y retourner !",
@@ -41,7 +41,18 @@ function Stars() {
   );
 }
 
-export function TestimonialsSection() {
+type TestimonialsSectionProps = {
+  avis: { name: string; text: string }[];
+  googleNote: number | null;
+  googleAvis: number | null;
+};
+
+export function TestimonialsSection({
+  avis,
+  googleNote,
+  googleAvis,
+}: TestimonialsSectionProps) {
+  const reviews = avis.length > 0 ? avis : DEFAULT_REVIEWS;
   const headerRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
 
@@ -97,7 +108,9 @@ export function TestimonialsSection() {
               />
             </svg>
             <span className="text-[11px] tracking-[0.15em] uppercase">
-              4,5/5 — 49 avis sur Google
+              {googleNote && googleAvis
+                ? `${googleNote.toLocaleString('fr-BE')}/5 — ${googleAvis} avis sur Google`
+                : 'Voir nos avis sur Google'}
             </span>
           </a>
         </div>
@@ -109,7 +122,7 @@ export function TestimonialsSection() {
         >
           {reviews.map((review) => (
             <article
-              key={review.name}
+              key={review.text}
               className="flex flex-col gap-6 p-8 lg:p-10 bg-zinc-50 hover:bg-white transition-colors duration-500"
             >
               <Stars />

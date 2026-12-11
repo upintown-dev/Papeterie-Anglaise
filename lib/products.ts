@@ -41,7 +41,7 @@ export function getProducts(
   const hasCategory = Boolean(categoryId && !Number.isNaN(Number(categoryId)));
   const hasSearch = Boolean(search?.trim());
 
-  const publishedFilter: Where = { status: { equals: 'published' } };
+  const publishedFilter: Where = { _status: { equals: 'published' } };
 
   const contentFilter: Where | undefined =
     hasCategory && hasSearch
@@ -108,7 +108,7 @@ export function getFeaturedProducts(): Promise<Product[]> {
         sort: '-createdAt',
         where: {
           and: [
-            { status: { equals: 'published' } },
+            { _status: { equals: 'published' } },
             { featured: { equals: true } },
           ],
         },
@@ -121,7 +121,7 @@ export function getFeaturedProducts(): Promise<Product[]> {
         depth: 1,
         limit: 3,
         sort: '-createdAt',
-        where: { status: { equals: 'published' } },
+        where: { _status: { equals: 'published' } },
       });
 
       return latest.docs as Product[];
@@ -140,7 +140,12 @@ export function getProductBySlug(slug: string): Promise<Product | null> {
         collection: 'products',
         depth: 2,
         limit: 1,
-        where: { and: [{ slug: { equals: slug } }, { status: { equals: 'published' } }] },
+        where: {
+          and: [
+            { slug: { equals: slug } },
+            { _status: { equals: 'published' } },
+          ],
+        },
       });
       return (result.docs[0] as Product) ?? null;
     },
@@ -159,9 +164,9 @@ export const getAllProductSlugs = unstable_cache(
       depth: 0,
       limit: 1000,
       pagination: false,
-      where: { status: { equals: 'published' } },
+      where: { _status: { equals: 'published' } },
     });
-    return (result.docs as Product[]).map((p) => p.slug);
+    return (result.docs as Product[]).flatMap((p) => p.slug ?? []);
   },
   ['product-slugs'],
   { revalidate: 3600, tags: ['products'] }
@@ -176,10 +181,10 @@ export const getAllProductsForSitemap = unstable_cache(
       depth: 0,
       limit: 1000,
       pagination: false,
-      where: { status: { equals: 'published' } },
+      where: { _status: { equals: 'published' } },
     });
     return (result.docs as Product[]).map((p) => ({
-      slug: p.slug,
+      slug: p.slug ?? '',
       updatedAt: p.updatedAt,
     }));
   },

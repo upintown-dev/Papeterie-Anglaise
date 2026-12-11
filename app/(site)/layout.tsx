@@ -4,7 +4,10 @@ import Script from 'next/script';
 import '../globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/layout/Footer';
+import { jsonLd } from '@/lib/json-ld';
 import { getCategories } from '@/lib/categories';
+import { getBoutique, getNotices } from '@/lib/boutique';
+import { horairesJsonLd } from '@/lib/horaires';
 import { CookieConsentProvider } from '@/lib/cookie-consent';
 import { CookieBanner } from '@/components/CookieBanner';
 
@@ -109,7 +112,6 @@ const localBusinessSchema = {
   description:
     'Papeterie fine et impressions artisanales à Woluwe-Saint-Lambert, Bruxelles. Faire-part, cartes de visite, typographie, taille douce depuis 1872.',
   url: SITE_URL,
-  telephone: '+32 2 512 18 71',
   email: 'info@papeterieanglaise.com',
   foundingDate: '1872',
   priceRange: '€€',
@@ -128,34 +130,6 @@ const localBusinessSchema = {
     latitude: 50.841353,
     longitude: 4.4359725,
   },
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: [
-        'Monday',
-        'Tuesday',
-        'Wednesday',
-        'Thursday',
-        'Friday',
-        'Saturday',
-      ],
-      opens: '10:00',
-      closes: '13:00',
-    },
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: [
-        'Monday',
-        'Tuesday',
-        'Wednesday',
-        'Thursday',
-        'Friday',
-        'Saturday',
-      ],
-      opens: '14:00',
-      closes: '18:00',
-    },
-  ],
   sameAs: [
     'https://www.instagram.com/papeterieanglaise',
     'https://www.facebook.com/papeterieanglaise',
@@ -175,7 +149,11 @@ export default async function SiteLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const categories = await getCategories();
+  const [categories, boutique] = await Promise.all([
+    getCategories(),
+    getBoutique(),
+  ]);
+  const notices = getNotices(boutique);
 
   return (
     <html
@@ -187,13 +165,17 @@ export default async function SiteLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(websiteSchema),
+            __html: jsonLd(websiteSchema),
           }}
         />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(localBusinessSchema),
+            __html: jsonLd({
+              ...localBusinessSchema,
+              telephone: boutique.telephone,
+              openingHoursSpecification: horairesJsonLd(boutique.horaires),
+            }),
           }}
         />
         <meta name="apple-mobile-web-app-title" content="Papeterie Anglaise" />
@@ -208,6 +190,16 @@ export default async function SiteLayout({
         />
         <CookieConsentProvider>
           <div className="bg-zinc-50 text-zinc-900">
+            {notices.length > 0 && (
+              <div
+                role="status"
+                className="bg-primary text-white text-center text-sm px-6 py-3 space-y-1"
+              >
+                {notices.map((notice) => (
+                  <p key={notice}>{notice}</p>
+                ))}
+              </div>
+            )}
             <Navbar categories={categories} />
             {children}
             <Footer />

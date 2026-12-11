@@ -2,7 +2,10 @@ import type { CollectionConfig } from 'payload';
 
 export const Users: CollectionConfig = {
   slug: 'users',
+  labels: { singular: 'Utilisateur', plural: 'Utilisateurs' },
   admin: {
+    group: 'Administration',
+    hideAPIURL: true,
     useAsTitle: 'email',
     hidden: ({ user }) => user?.role !== 'admin',
   },
@@ -30,6 +33,7 @@ export const Users: CollectionConfig = {
   fields: [
     {
       name: 'role',
+      label: 'Rôle',
       type: 'select',
       options: [
         { label: 'Admin', value: 'admin' },

@@ -10,7 +10,10 @@ import {
 } from '@payloadcms/next/routes';
 import { type NextRequest } from 'next/server';
 
-type RouteHandler = (req: NextRequest, ctx: { params: Promise<{ slug: string[] }> }) => Promise<Response>;
+type RouteHandler = (
+  req: NextRequest,
+  ctx: { params: Promise<{ slug: string[] }> }
+) => Promise<Response>;
 
 function withLogging(handler: RouteHandler): RouteHandler {
   return async (req, ctx) => {
@@ -20,7 +23,10 @@ function withLogging(handler: RouteHandler): RouteHandler {
       const clone = response.clone();
       try {
         const body = await clone.json();
-        console.error(`[API] ${method} ${url} → ${response.status}`, JSON.stringify(body, null, 2));
+        console.error(
+          `[API] ${method} ${url} → ${response.status}`,
+          JSON.stringify(body, null, 2)
+        );
       } catch {
         console.error(`[API] ${method} ${url} → ${response.status}`);
       }

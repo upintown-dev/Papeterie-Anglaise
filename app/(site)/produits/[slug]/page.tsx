@@ -1,3 +1,4 @@
+import { jsonLd } from '@/lib/json-ld';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import {
@@ -14,7 +15,8 @@ import { ProductDetailContent } from '@/components/Products/ProductDetailContent
 import { lexicalToPlainText, lexicalToHtml } from '@/lib/lexical-html';
 import ProductList from '@/components/Products/ProductList';
 import ProductsHeader from '@/components/Products/ProductsHeader';
-import type { Media, Category } from '@/payload-types';
+import { getProductMedia } from '@/lib/product-utils';
+import type { Category } from '@/payload-types';
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? 'https://papeterieanglaise.be';
@@ -65,11 +67,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = await getProductBySlug(slug);
   if (!product) notFound();
 
-  const firstImageEntry = product.images?.[0];
-  const firstImage =
-    firstImageEntry && typeof firstImageEntry.image !== 'number'
-      ? firstImageEntry.image
-      : null;
+  const [firstImage] = getProductMedia(product);
 
   const title = product.seoMetaTitle || product.name;
 
@@ -87,7 +85,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ogImageSource = seoOgImage ?? firstImage;
   const ogImageAlt = seoOgImage
     ? (seoOgImage.alt ?? product.name)
-    : (firstImageEntry?.alt ?? product.name);
+    : firstImage?.alt || product.name;
 
   const ogImages = ogImageSource?.url
     ? [
@@ -142,13 +140,8 @@ export default async function ProductOrCategoryPage({ params }: Props) {
       url: `${SITE_URL}/produits/${slug}`,
       numberOfItems: initialProducts.length,
       itemListElement: initialProducts.map((product, index) => {
-        const firstImage = product.images?.[0]?.image;
-        const imageUrl =
-          firstImage && typeof firstImage !== 'number'
-            ? ((firstImage as Media).sizes?.card?.url ??
-              (firstImage as Media).url ??
-              null)
-            : null;
+        const [media] = getProductMedia(product);
+        const imageUrl = media?.sizes?.card?.url ?? media?.url;
         return {
           '@type': 'ListItem',
           position: index + 1,
@@ -189,11 +182,11 @@ export default async function ProductOrCategoryPage({ params }: Props) {
       <>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(itemListSchema) }}
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }}
         />
         <main className="min-h-screen bg-zinc-50 pb-20">
           <div className="container mx-auto max-w-[1920px]">
@@ -219,12 +212,9 @@ export default async function ProductOrCategoryPage({ params }: Props) {
   const productCategory =
     typeof product.category !== 'number' ? product.category : null;
 
-  const productImages = (product.images ?? [])
-    .map((entry) => {
-      const img = entry.image;
-      return img && typeof img !== 'number' ? (img as Media).url : null;
-    })
-    .filter(Boolean) as string[];
+  const productImages = getProductMedia(product)
+    .map(({ url }) => url)
+    .filter(Boolean);
 
   const productSchema = {
     '@context': 'https://schema.org',
@@ -282,11 +272,11 @@ export default async function ProductOrCategoryPage({ params }: Props) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(productSchema) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbSchema) }}
       />
       <main className="min-h-screen bg-zinc-50">
         <div className="container mx-auto max-w-[1400px] px-4 md:px-8 lg:px-12 pt-8 pb-24">

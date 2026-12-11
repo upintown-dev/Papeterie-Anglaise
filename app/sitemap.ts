@@ -11,7 +11,6 @@ const STATIC_DATES = {
   produits: new Date('2026-03-24'),
   services: new Date('2026-03-24'),
   contact: new Date('2026-03-24'),
-  legal: new Date('2026-03-01'),
 };
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -65,18 +64,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: STATIC_DATES.contact,
       changeFrequency: 'monthly',
       priority: 0.5,
-    },
-    {
-      url: `${BASE_URL}/mentions-legales`,
-      lastModified: STATIC_DATES.legal,
-      changeFrequency: 'yearly',
-      priority: 0.2,
-    },
-    {
-      url: `${BASE_URL}/politique-de-confidentialite`,
-      lastModified: STATIC_DATES.legal,
-      changeFrequency: 'yearly',
-      priority: 0.2,
     },
     ...categoryEntries,
     ...productEntries,

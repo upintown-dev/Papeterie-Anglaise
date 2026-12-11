@@ -3,12 +3,9 @@
    Surcharge des variables CSS de Payload CMS
 ───────────────────────────────────────────────────────────── */
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap');
-
 /* ── Typographie globale ─────────────────────────────────── */
 :root {
   font-family:
-    'Inter',
     system-ui,
     -apple-system,
     sans-serif;
@@ -17,7 +14,7 @@
 h1,
 h2,
 h3 {
-  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-family: Georgia, 'Times New Roman', serif;
   letter-spacing: -0.02em;
 }
 
@@ -81,4 +78,190 @@ h3 {
   .admin-logo {
     height: 32px;
   }
+}
+
+/* ── Icône du fil d'Ariane ───────────────────────────────── */
+.pa-icon {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--color-blue-500);
+  color: #fff;
+  font:
+    600 9px/1 Georgia,
+    serif;
+}
+
+/* ── Lisibilité : textes et boutons plus grands ──────────── */
+.field-label,
+.field-description,
+.nav__link {
+  font-size: 15px;
+}
+.btn--style-primary {
+  --bg-color: var(--color-blue-500);
+  --hover-bg: var(--color-blue-600);
+  --color: #fff;
+}
+
+/* ── Accueil ─────────────────────────────────────────────── */
+.pa-home {
+  max-width: 1100px;
+  padding-block: 32px 64px;
+}
+.pa-home__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.pa-home__header h1 {
+  margin: 0;
+  font-size: 34px;
+}
+.pa-home__header p {
+  margin: 6px 0 0;
+  font-size: 18px;
+}
+.pa-home__primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 26px;
+  border-radius: 10px;
+  background: var(--color-blue-500);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.pa-home__primary:hover {
+  background: var(--color-blue-600);
+}
+.pa-home__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.pa-home__card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 10px;
+  background: var(--theme-input-bg, #fff);
+  color: var(--theme-text);
+  text-decoration: none;
+}
+.pa-home__card strong {
+  font-size: 19px;
+}
+.pa-home__card span {
+  font-size: 15px;
+  color: var(--theme-elevation-650);
+}
+.pa-home__card:hover,
+.pa-home__card--alert {
+  border-color: var(--color-blue-500);
+}
+.pa-home__card--alert span {
+  color: var(--color-blue-600);
+  font-weight: 600;
+}
+.pa-home__admin {
+  margin-top: 28px;
+  color: var(--theme-elevation-600);
+}
+.pa-home a:focus-visible {
+  outline: 3px solid var(--color-blue-300);
+  outline-offset: 2px;
+}
+
+/* ── Horaires ────────────────────────────────────────────── */
+.pa-hours {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.pa-hours legend {
+  font-size: 15px;
+  padding: 0;
+}
+.pa-hours__day {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  min-height: 56px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--theme-elevation-100);
+  font-size: 15px;
+}
+.pa-hours__name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 130px;
+  cursor: pointer;
+}
+.pa-hours__name input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-blue-500);
+}
+.pa-hours__closed {
+  color: var(--theme-elevation-600);
+}
+.pa-hours__slot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pa-hours__slot input {
+  padding: 8px 10px;
+  border: 1px solid var(--theme-elevation-200);
+  border-radius: 6px;
+  background: var(--theme-input-bg, #fff);
+  color: var(--theme-text);
+  font: inherit;
+}
+.pa-hours__day button {
+  padding: 6px 10px;
+  border: 0;
+  background: none;
+  color: var(--color-blue-600);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Champs en lecture seule : garder un texte lisible */
+.field-type input:disabled,
+.field-type textarea:disabled,
+.field-type.read-only textarea {
+  color: var(--theme-text);
+  -webkit-text-fill-color: var(--theme-text);
+  opacity: 1;
+}
+
+/* ── Messages ────────────────────────────────────────────── */
+.pa-reply {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.pa-reply a {
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: var(--color-blue-500);
+  color: #fff;
+  font-size: 16px;
+  text-decoration: none;
 }
