@@ -67,10 +67,12 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
     products: Product;
     categories: Category;
     media: Media;
+    messages: Message;
+    avis: Avi;
+    users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -78,10 +80,12 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
     products: ProductsSelect<false> | ProductsSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    messages: MessagesSelect<false> | MessagesSelect<true>;
+    avis: AvisSelect<false> | AvisSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -91,8 +95,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    boutique: Boutique;
+  };
+  globalsSelect: {
+    boutique: BoutiqueSelect<false> | BoutiqueSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -122,42 +130,20 @@ export interface UserAuthOperations {
   };
 }
 /**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
- */
-export interface User {
-  id: number;
-  role: 'admin' | 'client';
-  updatedAt: string;
-  createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
-    | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
-      }[]
-    | null;
-  password?: string | null;
-  collection: 'users';
-}
-/**
+ * Les produits « Publié » sont visibles sur le site. Les « Brouillon » ne sont visibles que par vous.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "products".
  */
 export interface Product {
   id: number;
-  name: string;
   /**
-   * URL du produit — généré automatiquement à la création. À mettre à jour manuellement si vous renommez le produit.
+   * Glissez vos photos ici (10 maximum). La première est la photo principale.
    */
-  slug: string;
+  images: (number | Media)[];
+  name: string;
+  price?: number | null;
+  category: number | Category;
   description: {
     root: {
       type: string;
@@ -173,103 +159,51 @@ export interface Product {
     };
     [k: string]: unknown;
   };
-  category: number | Category;
-  /**
-   * First image will be used as the main product image
-   */
-  images: {
-    image: number | Media;
-    /**
-     * Alt text for accessibility (optional, defaults to product name)
-     */
-    alt?: string | null;
-    id?: string | null;
-  }[];
-  /**
-   * Titre affiché dans les résultats de recherche. Par défaut : nom du produit. Maximum 60 caractères recommandés.
-   */
-  seoMetaTitle?: string | null;
-  /**
-   * Description affichée dans les résultats de recherche. Par défaut : début de la description. Maximum 155 caractères.
-   */
-  seoMetaDescription?: string | null;
-  /**
-   * Image affichée lors du partage sur les réseaux sociaux. Par défaut : première image du produit.
-   */
-  seoOgImage?: (number | null) | Media;
-  /**
-   * Brouillon = invisible sur le site. Publié = visible par les visiteurs.
-   */
-  status: 'draft' | 'published';
-  /**
-   * Affiche ce produit dans le carrousel de la page d'accueil (section principale). ⚠️ Le produit doit être en statut "Publié" pour apparaître. Maximum 3 produits à la fois.
-   */
-  featured?: boolean | null;
-  /**
-   * Activer si ce produit existe en plusieurs déclinaisons (taille, couleur…)
-   */
   hasVariants?: boolean | null;
   /**
-   * Prix affiché sur le site.
-   */
-  price?: number | null;
-  /**
-   * Définissez les différentes options (taille, couleur, quantité…). Le prix de base sera automatiquement défini sur le prix le plus bas.
+   * Le site affichera « À partir de » avec le prix le plus bas.
    */
   variants?:
     | {
-        /**
-         * ex. "A4 - 100 feuilles", "Bleu", "Grand"
-         */
         name: string;
-        /**
-         * Code de référence unique. Généré automatiquement si laissé vide.
-         */
-        sku?: string | null;
-        /**
-         * Prix pour cette déclinaison spécifique
-         */
         price: number;
         /**
-         * Sélectionnée par défaut sur la page produit. Une seule déclinaison peut être par défaut — les doublons sont supprimés automatiquement.
+         * Générée automatiquement si laissée vide.
          */
+        sku?: string | null;
         isDefault?: boolean | null;
         id?: string | null;
       }[]
     | null;
+  /**
+   * L'accueil montre les 3 derniers produits mis en avant.
+   */
+  featured?: boolean | null;
+  /**
+   * Générée à la création. La modifier casse les liens existants.
+   */
+  slug?: string | null;
+  seoMetaTitle?: string | null;
+  /**
+   * Maximum 155 caractères.
+   */
+  seoMetaDescription?: string | null;
+  seoOgImage?: (number | null) | Media;
   updatedAt: string;
   createdAt: string;
+  deletedAt?: string | null;
+  _status?: ('draft' | 'published') | null;
 }
 /**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "categories".
- */
-export interface Category {
-  id: number;
-  name: string;
-  /**
-   * URL de la catégorie — généré automatiquement à la création. À mettre à jour manuellement si vous renommez la catégorie.
-   */
-  slug: string;
-  /**
-   * Détermine l'ordre dans les filtres et la navigation (1 = premier). Par défaut : 100.
-   */
-  order?: number | null;
-  /**
-   * Image affichée dans le menu de navigation lors du survol de cette catégorie.
-   */
-  image?: (number | null) | Media;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
+ * Toutes les photos du site. Vous pouvez aussi les ajouter directement depuis un produit.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
 export interface Media {
   id: number;
   /**
-   * Texte alternatif pour l'accessibilité. Généré automatiquement depuis le nom de fichier si laissé vide.
+   * Facultatif. Lue aux personnes malvoyantes ; le nom du produit est utilisé si ce champ est vide.
    */
   alt?: string | null;
   updatedAt: string;
@@ -311,6 +245,85 @@ export interface Media {
   };
 }
 /**
+ * Faites glisser les lignes pour changer l’ordre dans le menu. Une catégorie sans produit publié n’apparaît pas sur le site.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories".
+ */
+export interface Category {
+  id: number;
+  _order?: string | null;
+  name: string;
+  /**
+   * Affichée dans le menu « Nos produits » du site.
+   */
+  image?: (number | null) | Media;
+  /**
+   * Générée à la création. La modifier casse les liens existants.
+   */
+  slug?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Les demandes envoyées depuis la page Contact du site. Elles sont effacées après 12 mois.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "messages".
+ */
+export interface Message {
+  id: number;
+  name?: string | null;
+  projectType?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  message?: string | null;
+  handled?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Les avis affichés sur la page d'accueil (les 6 premiers). N'ajoutez que de vrais avis, avec l'accord du client.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "avis".
+ */
+export interface Avi {
+  id: number;
+  _order?: string | null;
+  name: string;
+  text: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users".
+ */
+export interface User {
+  id: number;
+  role: 'admin' | 'client';
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'users';
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -335,10 +348,6 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'users';
-        value: number | User;
-      } | null)
-    | ({
         relationTo: 'products';
         value: number | Product;
       } | null)
@@ -349,6 +358,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'messages';
+        value: number | Message;
+      } | null)
+    | ({
+        relationTo: 'avis';
+        value: number | Avi;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: number | User;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -394,71 +415,43 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users_select".
- */
-export interface UsersSelect<T extends boolean = true> {
-  role?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
-  sessions?:
-    | T
-    | {
-        id?: T;
-        createdAt?: T;
-        expiresAt?: T;
-      };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "products_select".
  */
 export interface ProductsSelect<T extends boolean = true> {
+  images?: T;
   name?: T;
-  slug?: T;
-  description?: T;
-  category?: T;
-  images?:
-    | T
-    | {
-        image?: T;
-        alt?: T;
-        id?: T;
-      };
-  seoMetaTitle?: T;
-  seoMetaDescription?: T;
-  seoOgImage?: T;
-  status?: T;
-  featured?: T;
-  hasVariants?: T;
   price?: T;
+  category?: T;
+  description?: T;
+  hasVariants?: T;
   variants?:
     | T
     | {
         name?: T;
-        sku?: T;
         price?: T;
+        sku?: T;
         isDefault?: T;
         id?: T;
       };
+  featured?: T;
+  slug?: T;
+  seoMetaTitle?: T;
+  seoMetaDescription?: T;
+  seoOgImage?: T;
   updatedAt?: T;
   createdAt?: T;
+  deletedAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "categories_select".
  */
 export interface CategoriesSelect<T extends boolean = true> {
+  _order?: T;
   name?: T;
-  slug?: T;
-  order?: T;
   image?: T;
+  slug?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -516,6 +509,55 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "messages_select".
+ */
+export interface MessagesSelect<T extends boolean = true> {
+  name?: T;
+  projectType?: T;
+  email?: T;
+  phone?: T;
+  message?: T;
+  handled?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "avis_select".
+ */
+export interface AvisSelect<T extends boolean = true> {
+  _order?: T;
+  name?: T;
+  text?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users_select".
+ */
+export interface UsersSelect<T extends boolean = true> {
+  role?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  resetPasswordRequestedAt?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
+    | T
+    | {
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -553,6 +595,64 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * Ces informations se mettent à jour partout sur le site dès que vous enregistrez.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "boutique".
+ */
+export interface Boutique {
+  id: number;
+  /**
+   * Un bandeau prévient les visiteurs 14 jours avant, puis disparaît tout seul à la fin.
+   */
+  fermetures?:
+    | {
+        du: string;
+        au: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Facultatif. Videz ce champ pour retirer l'annonce.
+   */
+  annonce?: string | null;
+  horaires?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  telephone: string;
+  googleNote?: number | null;
+  googleAvis?: number | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "boutique_select".
+ */
+export interface BoutiqueSelect<T extends boolean = true> {
+  fermetures?:
+    | T
+    | {
+        du?: T;
+        au?: T;
+        id?: T;
+      };
+  annonce?: T;
+  horaires?: T;
+  telephone?: T;
+  googleNote?: T;
+  googleAvis?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

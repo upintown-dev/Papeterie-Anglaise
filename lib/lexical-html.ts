@@ -30,6 +30,13 @@ function extractText(node: LexicalNode): string {
   return node.children.map(extractText).join(' ');
 }
 
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
+}
+
 function renderNode(node: LexicalNode): string {
   const inner = () => node.children?.map(renderNode).join('') ?? '';
 
@@ -42,7 +49,7 @@ function renderNode(node: LexicalNode): string {
       return `<p>${content}</p>`;
     }
     case 'text': {
-      let text = node.text ?? '';
+      let text = escapeHtml(node.text ?? '');
       if (!text) return '';
       const f = node.format ?? 0;
       if (f & 2) text = `<em>${text}</em>`;

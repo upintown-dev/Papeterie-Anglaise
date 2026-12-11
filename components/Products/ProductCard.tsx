@@ -1,16 +1,15 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import type { Product } from '@/payload-types';
-import { toRelativeUrl } from '@/lib/product-utils';
+import { getProductMedia, toRelativeUrl } from '@/lib/product-utils';
 
 function getMainImage(product: Product): { url: string; alt: string } | null {
-  const first = product.images?.[0];
-  if (!first) return null;
-  const media = first.image;
-  if (!media || typeof media === 'number') return null;
-  const url = toRelativeUrl(media.sizes?.card?.url ?? media.sizes?.tablet?.url ?? media.url);
-  if (!url) return null;
-  return { url, alt: first.alt ?? product.name };
+  const [media] = getProductMedia(product);
+  if (!media) return null;
+  const url = toRelativeUrl(
+    media.sizes?.card?.url ?? media.sizes?.tablet?.url ?? media.url
+  );
+  return url ? { url, alt: media.alt || product.name } : null;
 }
 
 function getCategoryName(product: Product): string | null {

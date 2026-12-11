@@ -25,12 +25,33 @@ function getImageUrl(image: Category['image']): string | null {
   return toRelativeUrl(typeof url === 'string' && url ? url : null);
 }
 
+/** Ids of the categories that contain at least one published product. */
+async function getUsedCategoryIds(): Promise<number[]> {
+  const payload = await getPayload({ config });
+  const { docs } = await payload.find({
+    collection: 'products',
+    depth: 0,
+    pagination: false,
+    select: { category: true },
+    where: { _status: { equals: 'published' } },
+  });
+  return [
+    ...new Set(
+      docs
+        .map(({ category }) =>
+          typeof category === 'object' ? category?.id : category
+        )
+        .filter((id): id is number => typeof id === 'number')
+    ),
+  ];
+}
+
 /** Converts a Payload Category to NavCategory */
 function toNavCategory(cat: Category): NavCategory {
   return {
     id: String(cat.id),
     name: cat.name,
-    slug: cat.slug,
+    slug: cat.slug ?? '',
     image: getImageUrl(cat.image),
   };
 }
@@ -45,7 +66,7 @@ export const getAllCategorySlugs = unstable_cache(
       limit: 1000,
       pagination: false,
     });
-    return (result.docs as Category[]).map((c) => c.slug);
+    return (result.docs as Category[]).flatMap((c) => c.slug ?? []);
   },
   ['category-slugs'],
   { revalidate: 3600, tags: ['categories'] }
@@ -58,11 +79,11 @@ export const getAllCategoriesForSitemap = unstable_cache(
     const result = await payload.find({
       collection: 'categories',
       depth: 0,
-      limit: 1000,
       pagination: false,
+      where: { id: { in: await getUsedCategoryIds() } },
     });
     return (result.docs as Category[]).map((c) => ({
-      slug: c.slug,
+      slug: c.slug ?? '',
       updatedAt: c.updatedAt,
     }));
   },
@@ -94,12 +115,14 @@ export const getCategories = unstable_cache(
   async (): Promise<NavCategory[]> => {
     try {
       const payload = await getPayload({ config });
+      // An empty category would lead visitors to an empty page
+      const ids = await getUsedCategoryIds();
       const result = await payload.find({
         collection: 'categories',
         depth: 1,
-        limit: 100,
-        sort: 'order',
+        sort: '_order',
         pagination: false,
+        where: { id: { in: ids } },
       });
       return (result.docs as Category[]).map(toNavCategory);
     } catch (err) {

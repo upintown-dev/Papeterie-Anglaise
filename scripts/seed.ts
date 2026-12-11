@@ -5,11 +5,11 @@
  *   npm run seed
  *
  * ⚠ Supprime tous les produits, catégories et médias existants.
- *    Les utilisateurs sont conservés.
+ *    Les utilisateurs sont conservés. Refuse de tourner hors base locale.
  *
  * Les images sont téléchargées depuis picsum.photos (seeds déterministes —
  * même seed = même image à chaque exécution). Aucune dépendance aux fichiers
- * locaux, fonctionne en dev comme en production.
+ * locaux, réservé au développement.
  */
 
 import { getPayload } from 'payload';
@@ -60,10 +60,19 @@ async function fetchImage(
       size: buffer.length,
     },
     overrideAccess: true,
+    // Same names at every run: replace the previous files instead of renaming
+    overwriteExistingFiles: true,
   }) as Promise<{ id: number }>;
 }
 
 async function main(): Promise<void> {
+  const { hostname } = new URL(process.env.DATABASE_URI ?? '');
+  if (!['localhost', '127.0.0.1'].includes(hostname)) {
+    throw new Error(
+      `Refusé : le seed efface tout le catalogue et ne tourne que sur une base locale (base visée : ${hostname}).`
+    );
+  }
+
   const payload = await getPayload({ config });
 
   // ── 1. Nettoyage ────────────────────────────────────────────
@@ -156,54 +165,38 @@ async function main(): Promise<void> {
   // ── 3. Catégories ────────────────────────────────────────────
   console.log('📂 Création des catégories…');
 
-  const [catCahiers, catStylos, catPapier, catSceaux, catAgendas] =
-    await Promise.all([
-      payload.create({
-        collection: 'categories',
-        data: {
-          name: 'Cahiers & Carnets',
-          slug: 'cahiers-carnets',
-          image: imgCatCahiers.id,
-        },
-        overrideAccess: true,
-      }),
-      payload.create({
-        collection: 'categories',
-        data: {
-          name: 'Stylos & Écriture',
-          slug: 'stylos-ecriture',
-          image: imgCatStylos.id,
-        },
-        overrideAccess: true,
-      }),
-      payload.create({
-        collection: 'categories',
-        data: {
-          name: 'Papier & Enveloppes',
-          slug: 'papier-enveloppes',
-          image: imgCatPapier.id,
-        },
-        overrideAccess: true,
-      }),
-      payload.create({
-        collection: 'categories',
-        data: {
-          name: 'Sceaux & Cachets',
-          slug: 'sceaux-cachets',
-          image: imgCatSceaux.id,
-        },
-        overrideAccess: true,
-      }),
-      payload.create({
-        collection: 'categories',
-        data: {
-          name: 'Agendas & Planners',
-          slug: 'agendas-planners',
-          image: imgCatAgendas.id,
-        },
-        overrideAccess: true,
-      }),
-    ]);
+  // One at a time: each category takes the position after the previous one
+  const category = (name: string, slug: string, image: number) =>
+    payload.create({
+      collection: 'categories',
+      data: { name, slug, image },
+      overrideAccess: true,
+    });
+  const catCahiers = await category(
+    'Cahiers & Carnets',
+    'cahiers-carnets',
+    imgCatCahiers.id
+  );
+  const catStylos = await category(
+    'Stylos & Écriture',
+    'stylos-ecriture',
+    imgCatStylos.id
+  );
+  const catPapier = await category(
+    'Papier & Enveloppes',
+    'papier-enveloppes',
+    imgCatPapier.id
+  );
+  const catSceaux = await category(
+    'Sceaux & Cachets',
+    'sceaux-cachets',
+    imgCatSceaux.id
+  );
+  const catAgendas = await category(
+    'Agendas & Planners',
+    'agendas-planners',
+    imgCatAgendas.id
+  );
 
   console.log('  ✓ 5 catégories créées');
 
@@ -215,9 +208,9 @@ async function main(): Promise<void> {
     name: string;
     slug: string;
     description: ReturnType<typeof toRichText>;
-    status: 'published';
+    _status: 'published';
     category: number;
-    images: { image: number; alt: string }[];
+    images: number[];
     hasVariants: boolean;
     price: number;
     variants?: Variant[];
@@ -228,14 +221,12 @@ async function main(): Promise<void> {
     {
       name: 'Carnet à couverture rigide',
       slug: 'carnet-couverture-rigide',
-      status: 'published',
+      _status: 'published',
       description: toRichText(
         'Carnet en papier ivoire 90 g/m² avec couverture rigide, couture Smyth pour une ouverture à plat parfaite. Idéal pour les notes du quotidien, les croquis ou la prise de notes en réunion. Dos toilé et fermeture à élastique.'
       ),
       category: catCahiers.id,
-      images: [
-        { image: imgCarnetRigide.id, alt: 'Carnet à couverture rigide' },
-      ],
+      images: [imgCarnetRigide.id],
       hasVariants: true,
       price: 18.5,
       variants: [
@@ -247,29 +238,24 @@ async function main(): Promise<void> {
     {
       name: 'Cahier en toile de lin naturel',
       slug: 'cahier-toile-lin-naturel',
-      status: 'published',
+      _status: 'published',
       description: toRichText(
         "Cahier artisanal recouvert d'une toile de lin naturel non teintée, avec 200 pages en papier vergé crème 80 g/m². La reliure cousue main garantit une tenue exceptionnelle dans la durée. Signet intégré et pochette intérieure."
       ),
       category: catCahiers.id,
-      images: [
-        { image: imgCahierLin.id, alt: 'Cahier en toile de lin naturel' },
-      ],
+      images: [imgCahierLin.id],
       hasVariants: false,
       price: 34.0,
     },
     {
       name: 'Carnet en cuir pleine fleur',
       slug: 'carnet-cuir-pleine-fleur',
-      status: 'published',
+      _status: 'published',
       description: toRichText(
         "Carnet de luxe en cuir pleine fleur tanné à l'ancienne, intérieur en papier 100 g/m². Chaque exemplaire est unique grâce aux variations naturelles du cuir. Fermeture par lanière, marque-pages et élastique de maintien. Format A5."
       ),
       category: catCahiers.id,
-      images: [
-        { image: imgCarnetCuir1.id, alt: 'Carnet en cuir pleine fleur' },
-        { image: imgCarnetCuir2.id, alt: 'Détail de la couverture en cuir' },
-      ],
+      images: [imgCarnetCuir1.id, imgCarnetCuir2.id],
       hasVariants: true,
       price: 62.0,
       variants: [
@@ -283,29 +269,24 @@ async function main(): Promise<void> {
     {
       name: "Porte-plume en bois d'érable",
       slug: 'porte-plume-bois-erable',
-      status: 'published',
+      _status: 'published',
       description: toRichText(
         "Porte-plume tourné à la main dans un bois d'érable massif, compatible avec les plumes Leonardt et Gillot. Sa forme ergonomique assure un maintien confortable pour de longues sessions d'écriture ou de calligraphie. Livré avec une plume medium."
       ),
       category: catStylos.id,
-      images: [
-        { image: imgPortePlume.id, alt: "Porte-plume en bois d'érable" },
-      ],
+      images: [imgPortePlume.id],
       hasVariants: false,
       price: 42.0,
     },
     {
       name: 'Stylo plume à piston',
       slug: 'stylo-plume-piston',
-      status: 'published',
+      _status: 'published',
       description: toRichText(
         "Stylo plume de qualité supérieure équipé d'un mécanisme à piston en résine acrylique noire avec garnitures en or 23K. Compatible avec toutes les encres standards. Corps hexagonal antidérapant, capuchon à visser. Écriture fluide et régulière."
       ),
       category: catStylos.id,
-      images: [
-        { image: imgStyloPlume1.id, alt: 'Stylo plume à piston' },
-        { image: imgStyloPlume2.id, alt: 'Détail de la plume' },
-      ],
+      images: [imgStyloPlume1.id, imgStyloPlume2.id],
       hasVariants: true,
       price: 78.0,
       variants: [
@@ -318,15 +299,12 @@ async function main(): Promise<void> {
     {
       name: 'Coffret initiation à la calligraphie',
       slug: 'coffret-initiation-calligraphie',
-      status: 'published',
+      _status: 'published',
       description: toRichText(
         "Coffret complet pour débuter la calligraphie anglaise et gothique : 3 porte-plumes en bois, 12 plumes Leonardt assorties, 1 flacon d'encre noire de Chine 30 ml, 5 feuilles de papier calligraphie A4 et un guide d'apprentissage illustré. Idéal comme cadeau."
       ),
       category: catStylos.id,
-      images: [
-        { image: imgCoffretCalli1.id, alt: 'Coffret initiation calligraphie' },
-        { image: imgCoffretCalli2.id, alt: 'Plumes incluses dans le coffret' },
-      ],
+      images: [imgCoffretCalli1.id, imgCoffretCalli2.id],
       hasVariants: false,
       price: 54.0,
     },
@@ -335,12 +313,12 @@ async function main(): Promise<void> {
     {
       name: 'Papier vélin ivoire 100 g/m²',
       slug: 'papier-velin-ivoire-100g',
-      status: 'published',
+      _status: 'published',
       description: toRichText(
         "Papier vélin de haute qualité, teinte ivoire naturelle, 100 g/m², fabriqué en France. Surface lisse idéale pour l'écriture à la plume, l'impression laser ou jet d'encre. Sans acide pour une conservation exceptionnelle. Ramette de 100 feuilles."
       ),
       category: catPapier.id,
-      images: [{ image: imgVelin.id, alt: 'Papier vélin ivoire' }],
+      images: [imgVelin.id],
       hasVariants: true,
       price: 16.0,
       variants: [
@@ -352,26 +330,24 @@ async function main(): Promise<void> {
     {
       name: 'Coffret de correspondance premium',
       slug: 'coffret-correspondance-premium',
-      status: 'published',
+      _status: 'published',
       description: toRichText(
         'Coffret élégant contenant 20 feuilles de papier vélin blanc cassé 120 g/m² et 10 enveloppes doublées soie format C5, présenté dans un étui cartonné toilé. Parfait pour une correspondance personnelle ou professionnelle de prestige.'
       ),
       category: catPapier.id,
-      images: [
-        { image: imgCoffretCorro.id, alt: 'Coffret de correspondance premium' },
-      ],
+      images: [imgCoffretCorro.id],
       hasVariants: false,
       price: 38.0,
     },
     {
       name: 'Enveloppes doublées soie',
       slug: 'enveloppes-doublees-soie',
-      status: 'published',
+      _status: 'published',
       description: toRichText(
         "Enveloppes de prestige en papier vergé 100 g/m², doublées intérieurement d'une soie de couleur assortie. Rabat gommé traditionnel. Idéales pour invitations de mariage, correspondance formelle ou envois de vœux. Boîte de 25 enveloppes."
       ),
       category: catPapier.id,
-      images: [{ image: imgEnveloppes.id, alt: 'Enveloppes doublées soie' }],
+      images: [imgEnveloppes.id],
       hasVariants: true,
       price: 14.0,
       variants: [
@@ -385,12 +361,12 @@ async function main(): Promise<void> {
     {
       name: 'Bâtonnets de cire à cacheter',
       slug: 'batonnets-cire-cacheter',
-      status: 'published',
+      _status: 'published',
       description: toRichText(
         'Cire à cacheter artisanale sans acide, formulée pour une fusion optimale à basse température. Idéale pour sceller enveloppes, décorer invitations et cartes. Finition brillante et cassante authentique. Boîte de 10 bâtonnets.'
       ),
       category: catSceaux.id,
-      images: [{ image: imgCire.id, alt: 'Bâtonnets de cire à cacheter' }],
+      images: [imgCire.id],
       hasVariants: true,
       price: 12.0,
       variants: [
@@ -403,26 +379,24 @@ async function main(): Promise<void> {
     {
       name: 'Sceau en laiton massif',
       slug: 'sceau-laiton-massif',
-      status: 'published',
+      _status: 'published',
       description: toRichText(
         'Sceau artisanal en laiton massif coulé et gravé à la main, monté sur manche en bois de rosewood. Motifs disponibles : initiales, fleur de lys, armoiries classiques, étoile à cinq branches. Diamètre : 2,5 cm. Fabriqué sur commande.'
       ),
       category: catSceaux.id,
-      images: [{ image: imgSceau.id, alt: 'Sceau en laiton massif' }],
+      images: [imgSceau.id],
       hasVariants: false,
       price: 68.0,
     },
     {
       name: 'Pistolet à colle pour cire',
       slug: 'pistolet-colle-cire',
-      status: 'published',
+      _status: 'published',
       description: toRichText(
         "Alternative moderne à la cire traditionnelle : pistolet à colle chaude conçu pour les bâtonnets de cire à cacheter. Température d'application précisément contrôlée pour une fusion parfaite et sans brûlures. Livré sans bâtonnet."
       ),
       category: catSceaux.id,
-      images: [
-        { image: imgPistolet.id, alt: 'Pistolet à colle pour cire à cacheter' },
-      ],
+      images: [imgPistolet.id],
       hasVariants: false,
       price: 28.0,
     },
@@ -431,12 +405,12 @@ async function main(): Promise<void> {
     {
       name: 'Agenda annuel en cuir souple',
       slug: 'agenda-annuel-cuir-souple',
-      status: 'published',
+      _status: 'published',
       description: toRichText(
         "Agenda annuel de prestige en cuir souple grainé, présentation une semaine sur deux pages. Papier ivoire 90 g/m² résistant à l'encre des plumes. Comprend un répertoire, des pages de notes et une pochette. Fermeture à élastique et porte-stylo intégré."
       ),
       category: catAgendas.id,
-      images: [{ image: imgAgenda1.id, alt: 'Agenda annuel en cuir souple' }],
+      images: [imgAgenda1.id],
       hasVariants: true,
       price: 52.0,
       variants: [
@@ -447,35 +421,24 @@ async function main(): Promise<void> {
     {
       name: 'Bullet Journal édition prestige',
       slug: 'bullet-journal-prestige',
-      status: 'published',
+      _status: 'published',
       description: toRichText(
         'Bullet journal format A5, papier pointillé 120 g/m² blanc chamois. 240 pages numérotées, index intégré, 3 marque-pages, pochette extensible et fermeture à élastique. Couverture souple au grain discret.'
       ),
       category: catAgendas.id,
-      images: [
-        { image: imgBulletJournal1.id, alt: 'Bullet journal prestige' },
-        {
-          image: imgBulletJournal2.id,
-          alt: 'Intérieur pointillé du bullet journal',
-        },
-      ],
+      images: [imgBulletJournal1.id, imgBulletJournal2.id],
       hasVariants: false,
       price: 38.0,
     },
     {
       name: 'Carnet de planification hebdomadaire',
       slug: 'carnet-planification-hebdomadaire',
-      status: 'published',
+      _status: 'published',
       description: toRichText(
         "Carnet de 52 semaines non daté pour s'adapter à votre rythme. Chaque double page propose une vue hebdomadaire structurée : liste de priorités, planning horaire et suivi d'habitudes. Format A5, papier 90 g/m²."
       ),
       category: catAgendas.id,
-      images: [
-        {
-          image: imgCarnetPlan.id,
-          alt: 'Carnet de planification hebdomadaire',
-        },
-      ],
+      images: [imgCarnetPlan.id],
       hasVariants: false,
       price: 24.0,
     },

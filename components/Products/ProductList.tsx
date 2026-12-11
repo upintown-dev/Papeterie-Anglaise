@@ -1,14 +1,13 @@
 'use client';
 
-import { useState, useEffect, useRef, useCallback, Suspense } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useState, useEffect, useRef, useCallback } from 'react';
+import { useRouter } from 'next/navigation';
 import type { Product } from '@/payload-types';
 import type { NavCategory } from '@/lib/categories';
 import { PRODUCTS_PER_PAGE } from '@/lib/constants';
 import { ProductCard } from './ProductCard';
 import { CategoryFilter } from './CategoryFilter';
 import { ProductsEmptyState } from './ProductsEmptyState';
-import { ProductSkeleton } from './ProductSkeleton';
 
 type ProductListProps = {
   categories?: NavCategory[];
@@ -25,29 +24,15 @@ export default function ProductList({
   activeCategoryId: initialCategoryId = null,
   initialSearch = null,
 }: ProductListProps) {
+  // Rendered on the server: search engines see the products of each category
   return (
-    <Suspense
-      fallback={
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-10 px-6">
-          <ProductSkeleton />
-          <ProductSkeleton />
-          <ProductSkeleton />
-          <ProductSkeleton />
-          <ProductSkeleton />
-          <ProductSkeleton />
-          <ProductSkeleton />
-          <ProductSkeleton />
-        </div>
-      }
-    >
-      <ProductListContent
-        key={`${initialCategoryId ?? 'all'}-${initialSearch ?? ''}`}
-        categories={categories}
-        initialProducts={initialProducts}
-        initialHasNextPage={initialHasNextPage}
-        activeCategoryId={initialCategoryId}
-      />
-    </Suspense>
+    <ProductListContent
+      key={`${initialCategoryId ?? 'all'}-${initialSearch ?? ''}`}
+      categories={categories}
+      initialProducts={initialProducts}
+      initialHasNextPage={initialHasNextPage}
+      activeCategoryId={initialCategoryId}
+    />
   );
 }
 
@@ -63,7 +48,6 @@ function ProductListContent({
   activeCategoryId: string | null;
 }) {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const [displayedProducts, setDisplayedProducts] =
     useState<Product[]>(initialProducts);
   const [loading, setLoading] = useState(false);
@@ -81,7 +65,7 @@ function ProductListContent({
         limit: String(PRODUCTS_PER_PAGE),
       });
       if (activeCategoryId) params.set('category', activeCategoryId);
-      const q = searchParams.get('q');
+      const q = new URLSearchParams(window.location.search).get('q');
       if (q) params.set('q', q);
 
       const res = await fetch(`/api/store/products?${params}`);
@@ -96,7 +80,7 @@ function ProductListContent({
     } finally {
       setLoading(false);
     }
-  }, [loading, hasMore, page, activeCategoryId, searchParams]);
+  }, [loading, hasMore, page, activeCategoryId]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(

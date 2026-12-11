@@ -15,12 +15,12 @@ const GOOGLE_MAPS_EMBED =
 const OSM_EMBED =
   'https://www.openstreetmap.org/export/embed.html?bbox=4.4308%2C50.8384%2C4.4412%2C50.8444&layer=mapnik&marker=50.84135%2C4.43597';
 
-const hours = [
-  { day: 'Lundi — Samedi', time: '10h – 13h & 14h – 18h', muted: false },
-  { day: 'Dimanche', time: 'Fermé', muted: true },
-];
+type ContactInfoProps = {
+  hours: { day: string; time: string; closed: boolean }[];
+  telephone: string;
+};
 
-export function ContactInfo() {
+export function ContactInfo({ hours, telephone }: ContactInfoProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const { consent } = useCookieConsent();
 
@@ -53,10 +53,10 @@ export function ContactInfo() {
             Téléphone
           </p>
           <Link
-            href="tel:+3225121871"
+            href={`tel:${telephone.replace(/[^\d+]/g, '')}`}
             className="text-sm text-zinc-700 hover:text-primary transition-colors duration-200"
           >
-            +32 2 512 18 71
+            {telephone}
           </Link>
         </div>
 
@@ -79,18 +79,18 @@ export function ContactInfo() {
             Horaires
           </p>
           <div className="flex flex-col border-t border-zinc-100">
-            {hours.map(({ day, time, muted }) => (
+            {hours.map(({ day, time, closed }) => (
               <div
                 key={day}
                 className="flex items-center justify-between py-1.5 border-b border-zinc-100"
               >
                 <span
-                  className={`text-sm ${muted ? 'text-zinc-400' : 'text-zinc-700'}`}
+                  className={`text-sm ${closed ? 'text-zinc-400' : 'text-zinc-700'}`}
                 >
                   {day}
                 </span>
                 <span
-                  className={`text-sm ${muted ? 'text-zinc-400' : 'text-zinc-700'}`}
+                  className={`text-sm ${closed ? 'text-zinc-400' : 'text-zinc-700'}`}
                 >
                   {time}
                 </span>

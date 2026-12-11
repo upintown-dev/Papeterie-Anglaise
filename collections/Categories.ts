@@ -1,44 +1,52 @@
 import type { CollectionConfig } from 'payload';
 import { APIError } from 'payload';
-import { revalidateCategories } from '../lib/revalidate';
-
-function toSlug(value: string): string {
-  return value
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-}
+import { adminOnlyField, isStaff } from '../lib/access';
+import { revalidateCatalogue } from '../lib/revalidate';
+import { uniqueSlug } from '../lib/slug';
 
 export const Categories: CollectionConfig = {
   slug: 'categories',
+  labels: { singular: 'Catégorie', plural: 'Catégories' },
+  orderable: true,
   admin: {
     useAsTitle: 'name',
+    group: 'Mon catalogue',
+    hideAPIURL: true,
+    defaultColumns: ['name', 'image'],
+    description:
+      'Faites glisser les lignes pour changer l’ordre dans le menu. Une catégorie sans produit publié n’apparaît pas sur le site.',
   },
   access: {
     read: () => true,
-    create: ({ req: { user } }) =>
-      ['admin', 'client'].includes(user?.role || ''),
-    update: ({ req: { user } }) =>
-      ['admin', 'client'].includes(user?.role || ''),
-    delete: ({ req: { user } }) =>
-      ['admin', 'client'].includes(user?.role || ''),
+    create: isStaff,
+    update: isStaff,
+    delete: isStaff,
   },
   hooks: {
-    afterChange: [() => revalidateCategories()],
-    afterDelete: [() => revalidateCategories()],
+    afterChange: [() => revalidateCatalogue()],
+    afterDelete: [() => revalidateCatalogue()],
+    beforeValidate: [
+      async ({ data, originalDoc, req }) => {
+        const name = data?.name ?? originalDoc?.name;
+        if (data && !(data.slug ?? originalDoc?.slug) && name) {
+          data.slug = await uniqueSlug(req.payload, name, {
+            collection: 'categories',
+            id: originalDoc?.id,
+          });
+        }
+        return data;
+      },
+    ],
     beforeDelete: [
       async ({ req, id }) => {
-        const products = await req.payload.find({
+        const { totalDocs } = await req.payload.count({
           collection: 'products',
           where: { category: { equals: id } },
-          limit: 1,
+          trash: true,
         });
-
-        if (products.docs.length > 0) {
+        if (totalDocs > 0) {
           throw new APIError(
-            'Impossible de supprimer cette catégorie : des produits y sont attachés. Réassignez ou supprimez ces produits en premier.',
+            `Cette catégorie contient encore ${totalDocs} produit(s), corbeille comprise. Changez d'abord leur catégorie.`,
             400,
             undefined,
             true
@@ -51,47 +59,28 @@ export const Categories: CollectionConfig = {
     {
       name: 'name',
       type: 'text',
+      label: 'Nom de la catégorie',
       required: true,
-    },
-    {
-      name: 'slug',
-      type: 'text',
-      required: true,
-      unique: true,
-      admin: {
-        position: 'sidebar',
-        description:
-          'URL de la catégorie — généré automatiquement à la création. À mettre à jour manuellement si vous renommez la catégorie.',
-      },
-      hooks: {
-        beforeValidate: [
-          ({ value, data }) => {
-            if (!value && data?.name) {
-              return toSlug(data.name);
-            }
-            return value;
-          },
-        ],
-      },
-    },
-    {
-      name: 'order',
-      type: 'number',
-      label: "Ordre d'affichage",
-      defaultValue: 100,
-      admin: {
-        position: 'sidebar',
-        description:
-          "Détermine l'ordre dans les filtres et la navigation (1 = premier). Par défaut : 100.",
-      },
+      admin: { placeholder: 'Ex. : Stylos & Écriture' },
     },
     {
       name: 'image',
       type: 'upload',
+      label: 'Photo',
       relationTo: 'media',
+      admin: { description: 'Affichée dans le menu « Nos produits » du site.' },
+    },
+    {
+      name: 'slug',
+      type: 'text',
+      label: 'Adresse web (slug)',
+      unique: true,
+      index: true,
       admin: {
+        position: 'sidebar',
+        condition: adminOnlyField,
         description:
-          'Image affichée dans le menu de navigation lors du survol de cette catégorie.',
+          'Générée à la création. La modifier casse les liens existants.',
       },
     },
   ],

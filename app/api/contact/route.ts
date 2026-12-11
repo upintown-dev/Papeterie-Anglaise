@@ -1,5 +1,8 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { PROJECT_TYPES } from '@/lib/contact';
+import { getPayload } from 'payload';
+import config from '@/payload.config';
 
 // ── Security headers ─────────────────────────────────────────────────────────
 const secureHeaders = {
@@ -34,17 +37,7 @@ function checkRateLimit(ip: string): boolean {
 }
 
 // ── Validation ───────────────────────────────────────────────────────────────
-const ALLOWED_PROJECT_TYPES = [
-  'Faire-part de mariage',
-  'Faire-part de naissance',
-  "Cartons d'invitation",
-  'Cartes de visite',
-  'Livrets de messe',
-  'Menus & cartons de table',
-  'Cartes de correspondance',
-  'Souvenirs de communion',
-  'Autre',
-] as const;
+const ALLOWED_PROJECT_TYPES = PROJECT_TYPES;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const CONTACT_FROM = 'Papeterie Anglaise <contact@papeterieanglaise.be>';
@@ -117,6 +110,37 @@ function validate(
   return null;
 }
 
+// ── Storage ──────────────────────────────────────────────────────────────────
+type ContactRequest = {
+  name: string;
+  email: string;
+  phone?: string;
+  projectType: string;
+  message: string;
+};
+
+const RETENTION_MS = 365 * 24 * 60 * 60 * 1000; // as stated in the privacy policy
+
+/** Keeps the request in the dashboard, so it survives an email failure. */
+async function saveMessage(data: ContactRequest): Promise<boolean> {
+  try {
+    const payload = await getPayload({ config });
+    await payload.create({ collection: 'messages', data });
+    await payload.delete({
+      collection: 'messages',
+      where: {
+        createdAt: {
+          less_than: new Date(Date.now() - RETENTION_MS).toISOString(),
+        },
+      },
+    });
+    return true;
+  } catch (error) {
+    console.error('[contact] message not saved:', error);
+    return false;
+  }
+}
+
 // ── Handler ──────────────────────────────────────────────────────────────────
 export async function POST(req: Request) {
   // IP rate limiting
@@ -168,20 +192,15 @@ export async function POST(req: Request) {
     );
   }
 
+  const { name, email, phone, projectType, message } = body as ContactRequest;
+  const saved = await saveMessage({ name, email, phone, projectType, message });
+
   // Send email via Resend
   try {
     const apiKey = process.env.RESEND_API_KEY;
     if (!apiKey) throw new Error('RESEND_API_KEY is not configured');
 
     const resend = new Resend(apiKey);
-
-    const { name, email, phone, projectType, message } = body as {
-      name: string;
-      email: string;
-      phone?: string;
-      projectType: string;
-      message: string;
-    };
 
     const { error } = await resend.emails.send({
       from: CONTACT_FROM,
@@ -277,6 +296,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ success: true }, { headers: secureHeaders });
   } catch (error) {
     console.error('[contact] resend error:', error);
+    if (saved) {
+      return NextResponse.json({ success: true }, { headers: secureHeaders });
+    }
     return NextResponse.json(
       {
         field: 'root',
