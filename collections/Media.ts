@@ -15,35 +15,6 @@ export const Media: CollectionConfig = {
       ['admin', 'client'].includes(user?.role || ''),
   },
   hooks: {
-    afterRead: [
-      ({ doc }) => {
-        const toStaticPath = (url: unknown): string | null => {
-          if (typeof url !== 'string' || !url) return null;
-          const match = url.match(/\/api\/media\/file\/(.+)$/);
-          return match ? `/media/${match[1]}` : null;
-        };
-
-        if (doc.url) {
-          const rewritten = toStaticPath(doc.url);
-          if (rewritten) doc.url = rewritten;
-        }
-        if (doc.thumbnailURL) {
-          const rewritten = toStaticPath(doc.thumbnailURL);
-          if (rewritten) doc.thumbnailURL = rewritten;
-        }
-        if (doc.sizes && typeof doc.sizes === 'object') {
-          for (const size of Object.values(
-            doc.sizes as Record<string, { url?: string }>
-          )) {
-            if (size?.url) {
-              const rewritten = toStaticPath(size.url);
-              if (rewritten) size.url = rewritten;
-            }
-          }
-        }
-        return doc;
-      },
-    ],
     beforeOperation: [
       ({ operation, req }) => {
         if ((operation === 'create' || operation === 'update') && req.file) {
@@ -81,7 +52,9 @@ export const Media: CollectionConfig = {
     },
   ],
   upload: {
-    staticDir: 'public/media',
+    // Outside public/: Next only serves public files present at build time, and
+    // production mounts its persistent volume on /app/media.
+    staticDir: 'media',
     imageSizes: [
       {
         name: 'thumbnail',

@@ -67,18 +67,6 @@ const nextConfig = {
       { protocol: 'https', hostname: 'papeterieanglaise.be', pathname: '/**' },
     ],
   },
-  async rewrites() {
-    return {
-      beforeFiles: [
-        {
-          source: '/api/media/file/:path*',
-          destination: '/media/:path*',
-        },
-      ],
-      afterFiles: [],
-      fallback: [],
-    };
-  },
   async redirects() {
     return [
       // ── All /en/* routes → French equivalents ────────────────────────

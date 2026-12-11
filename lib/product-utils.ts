@@ -5,15 +5,19 @@
 
 import type { Product } from '@/payload-types';
 
+const SERVER_HOST = process.env.NEXT_PUBLIC_SERVER_URL
+  ? new URL(process.env.NEXT_PUBLIC_SERVER_URL).host
+  : null;
+
 /**
- * Strips the origin from localhost URLs so Next.js Image doesn't try to
- * fetch them as remote images (which fails because localhost is a private IP).
+ * Strips our own origin (or localhost) from media URLs so Next.js Image reads
+ * them locally instead of fetching them back as remote images.
  */
 export function toRelativeUrl(url: string | null | undefined): string | null {
   if (!url) return null;
   try {
     const parsed = new URL(url);
-    if (parsed.hostname === 'localhost') {
+    if (parsed.hostname === 'localhost' || parsed.host === SERVER_HOST) {
       return parsed.pathname + parsed.search;
     }
   } catch {
