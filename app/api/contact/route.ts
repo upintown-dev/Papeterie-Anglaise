@@ -41,7 +41,7 @@ const ALLOWED_PROJECT_TYPES = PROJECT_TYPES;
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const CONTACT_FROM = 'Papeterie Anglaise <contact@papeterieanglaise.be>';
-const CONTACT_TO = 'info@papeterieanglaise.com';
+const CONTACT_TO = 'papeterieanglaise@gmail.com';
 
 function escapeHtml(value: string): string {
   return value
