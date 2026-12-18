@@ -66,10 +66,10 @@ export function ContactInfo({ hours, telephone }: ContactInfoProps) {
             Email
           </p>
           <Link
-            href="mailto:info@papeterieanglaise.com"
+            href="mailto:papeterieanglaise@gmail.com"
             className="text-sm text-zinc-700 hover:text-primary transition-colors duration-200"
           >
-            info@papeterieanglaise.com
+            papeterieanglaise@gmail.com
           </Link>
         </div>
 

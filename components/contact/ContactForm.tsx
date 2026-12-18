@@ -302,10 +302,10 @@ function ContactFormFields({
               <p className="text-sm text-zinc-500 leading-relaxed">
                 {errors.root}{' '}
                 <Link
-                  href="mailto:info@papeterieanglaise.com"
+                  href="mailto:papeterieanglaise@gmail.com"
                   className="text-zinc-900 underline underline-offset-2 hover:text-zinc-600 transition-colors"
                 >
-                  info@papeterieanglaise.com
+                  papeterieanglaise@gmail.com
                 </Link>
               </p>
             </div>

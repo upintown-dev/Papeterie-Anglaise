@@ -58,8 +58,8 @@ export default function MentionsLegalesPage() {
               <InfoRow label="Téléphone" value="02 512 18 71" />
               <InfoRow
                 label="E-mail"
-                value="info@papeterieanglaise.com"
-                href="mailto:info@papeterieanglaise.com"
+                value="papeterieanglaise@gmail.com"
+                href="mailto:papeterieanglaise@gmail.com"
               />
               <InfoRow
                 label="Site web"
@@ -76,10 +76,10 @@ export default function MentionsLegalesPage() {
               La responsable de la publication est la Papeterie Anglaise,
               joignable à{' '}
               <Link
-                href="mailto:info@papeterieanglaise.com"
+                href="mailto:papeterieanglaise@gmail.com"
                 className="text-zinc-800 underline underline-offset-2 hover:text-zinc-950 transition-colors"
               >
-                info@papeterieanglaise.com
+                papeterieanglaise@gmail.com
               </Link>
               .
             </p>

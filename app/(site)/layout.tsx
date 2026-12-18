@@ -112,7 +112,7 @@ const localBusinessSchema = {
   description:
     'Papeterie fine et impressions artisanales à Woluwe-Saint-Lambert, Bruxelles. Faire-part, cartes de visite, typographie, taille douce depuis 1872.',
   url: SITE_URL,
-  email: 'info@papeterieanglaise.com',
+  email: 'papeterieanglaise@gmail.com',
   foundingDate: '1872',
   priceRange: '€€',
   image: `${SITE_URL}/og-default.png`,
