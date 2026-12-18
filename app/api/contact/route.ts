@@ -252,7 +252,7 @@ export async function POST(req: Request) {
                     </div>
 
                     <p style="margin:20px 0 0;font-size:14px;line-height:1.7;color:#57534e;">Ceci est un email automatique, merci de ne pas y répondre directement.</p>
-                    <p style="margin:8px 0 0;font-size:14px;line-height:1.7;color:#57534e;">Pour toute information complémentaire: <a href="mailto:info@papeterieanglaise.com" style="color:#1c1917;text-decoration:underline;">info@papeterieanglaise.com</a></p>
+                    <p style="margin:8px 0 0;font-size:14px;line-height:1.7;color:#57534e;">Pour toute information complémentaire: <a href="mailto:papeterieanglaise@gmail.com" style="color:#1c1917;text-decoration:underline;">papeterieanglaise@gmail.com</a></p>
                   </div>
 
                   <div style="padding:16px 28px;background:#fafaf9;border-top:1px solid #e7e5e4;">
@@ -277,7 +277,7 @@ export async function POST(req: Request) {
         message,
         '',
         'Ceci est un email automatique, merci de ne pas y répondre directement.',
-        'Pour toute information complémentaire, vous pouvez nous écrire à info@papeterieanglaise.com.',
+        'Pour toute information complémentaire, vous pouvez nous écrire à papeterieanglaise@gmail.com.',
         '',
         'Papeterie Anglaise',
       ]

@@ -44,10 +44,10 @@ export default function PolitiqueDeConfidentialitePage() {
               <p>
                 E-mail&nbsp;:{' '}
                 <a
-                  href="mailto:info@papeterieanglaise.com"
+                  href="mailto:papeterieanglaise@gmail.com"
                   className="underline underline-offset-2 hover:text-zinc-900 transition-colors"
                 >
-                  info@papeterieanglaise.com
+                  papeterieanglaise@gmail.com
                 </a>
               </p>
               <p>Tél.&nbsp;: 02 512 18 71</p>
@@ -204,10 +204,10 @@ export default function PolitiqueDeConfidentialitePage() {
             <p className="mt-5">
               Pour exercer vos droits, contactez-nous à{' '}
               <a
-                href="mailto:info@papeterieanglaise.com"
+                href="mailto:papeterieanglaise@gmail.com"
                 className="text-zinc-800 underline underline-offset-2 hover:text-zinc-950 transition-colors"
               >
-                info@papeterieanglaise.com
+                papeterieanglaise@gmail.com
               </a>
               . Nous répondrons dans un délai d&#39;un mois.
             </p>
