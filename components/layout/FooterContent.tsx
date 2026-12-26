@@ -6,6 +6,7 @@ import { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { UpInTownCredit } from './UpInTownCredit';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -281,7 +282,7 @@ export function FooterContent({ categories }: FooterContentProps) {
             &copy; {new Date().getFullYear()} Papeterie Anglaise. Tous droits
             réservés &nbsp;·&nbsp; BE 0403 526 532
           </p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
             <Link
               href="/mentions-legales"
               className="text-xs text-zinc-400 hover:text-black transition-colors duration-200"
@@ -294,15 +295,9 @@ export function FooterContent({ categories }: FooterContentProps) {
             >
               Confidentialité
             </Link>
-            <span className="text-zinc-200 select-none">·</span>
-            <Link
-              href="https://upintown.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs text-zinc-500 hover:text-black transition-colors duration-200"
-            >
-              Site réalisé par Upintown.dev
-            </Link>
+            <div className="text-xs text-zinc-500">
+              <UpInTownCredit label="Site par" />
+            </div>
           </div>
         </div>
       </div>
